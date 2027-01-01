@@ -7,29 +7,29 @@
     },
     "description": {
       "en": "Choose rules or learning from the available evidence.",
-      "fr": "Choisir entre règles et apprentissage selon les données disponibles."
+      "fr": "Décider quand utiliser une règle écrite à la main et quand entraîner un modèle à partir d’exemples."
     }
   },
   {
     "id": "inference",
     "title": {
       "en": "LLM engineering",
-      "fr": "Ingénierie des LLM"
+      "fr": "Fonctionnement des modèles de langage"
     },
     "description": {
       "en": "Relate model behaviour to inference settings.",
-      "fr": "Relier le comportement du modèle aux réglages d’inférence."
+      "fr": "Expliquer comment un modèle de langage (LLM) génère une réponse et comment ses réglages influencent le résultat."
     }
   },
   {
     "id": "context",
     "title": {
       "en": "Prompt & context design",
-      "fr": "Conception du contexte"
+      "fr": "Consignes et contexte"
     },
     "description": {
       "en": "Define verifiable instructions and isolate untrusted inputs.",
-      "fr": "Définir des consignes vérifiables et isoler les entrées non fiables."
+      "fr": "Formuler une demande dont on peut vérifier le résultat et séparer les consignes des données à analyser."
     }
   },
   {
@@ -40,51 +40,51 @@
     },
     "description": {
       "en": "Find current, authorized evidence and trace each claim.",
-      "fr": "Retrouver des sources à jour et autorisées et justifier chaque affirmation."
+      "fr": "Sélectionner des sources à jour que l’analyste a le droit de consulter et relier chaque affirmation à un extrait précis."
     }
   },
   {
     "id": "tools",
     "title": {
       "en": "Tool integration",
-      "fr": "Intégration d’outils"
+      "fr": "Utilisation des outils"
     },
     "description": {
       "en": "Validate tool calls under narrow grants.",
-      "fr": "Valider les appels avec des droits restreints."
+      "fr": "Contrôler chaque appel d’outil et limiter les droits aux opérations nécessaires à la tâche."
     }
   },
   {
     "id": "agents",
     "title": {
       "en": "Agent engineering",
-      "fr": "Ingénierie des agents"
+      "fr": "Conception d’agents IA"
     },
     "description": {
       "en": "Bound autonomous work and recover safely.",
-      "fr": "Encadrer le travail autonome et maîtriser la reprise."
+      "fr": "Définir les actions qu’un agent peut effectuer seul et prévoir la marche à suivre en cas d’échec."
     }
   },
   {
     "id": "local",
     "title": {
       "en": "Local AI",
-      "fr": "IA locale"
+      "fr": "Exécution en local"
     },
     "description": {
       "en": "Size and isolate a local inference service.",
-      "fr": "Dimensionner et isoler un service d’inférence local."
+      "fr": "Estimer les ressources nécessaires pour exécuter un modèle sur place et isoler le service du reste du réseau."
     }
   },
   {
     "id": "security",
     "title": {
       "en": "AI security",
-      "fr": "Sécurité de l’IA"
+      "fr": "Sécurité des applications d’IA"
     },
     "description": {
       "en": "Model threats and enforce boundaries outside the model.",
-      "fr": "Modéliser les menaces et imposer des contrôles externes au modèle."
+      "fr": "Repérer les menaces et mettre en place des contrôles que le modèle ne peut pas désactiver."
     }
   },
   {
@@ -95,7 +95,7 @@
     },
     "description": {
       "en": "Test a hypothesis against labelled telemetry.",
-      "fr": "Tester une hypothèse sur une télémétrie annotée."
+      "fr": "À partir d’un bulletin de menace, formuler une hypothèse et la tester sur des événements déjà classés par des analystes."
     }
   },
   {
@@ -106,7 +106,7 @@
     },
     "description": {
       "en": "Distinguish observations from inference while preserving evidence.",
-      "fr": "Séparer constats et déductions en préservant les preuves."
+      "fr": "Distinguer ce que les traces permettent d’établir de ce qui reste à confirmer, tout en préservant les preuves."
     }
   },
   {
@@ -117,7 +117,7 @@
     },
     "description": {
       "en": "Measure errors, costs and readiness for release.",
-      "fr": "Mesurer les erreurs et les coûts pour décider de la mise en service."
+      "fr": "Mesurer les erreurs et les coûts pour décider si l’application est prête à être mise en service."
     }
   }
 ]

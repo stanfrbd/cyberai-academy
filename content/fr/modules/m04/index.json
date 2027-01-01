@@ -1,21 +1,21 @@
 {
   "id": "m04",
-  "title": "RAG et recherche de connaissances",
-  "description": "Construisez un dossier traçable à partir de procédures et de documentation, puis distinguez erreurs de recherche et de raisonnement.",
+  "title": "Rechercher des preuves pour étayer une réponse",
+  "description": "Retrouvez la procédure applicable, vérifiez qui peut la consulter et déterminez si une erreur vient de la recherche ou de la rédaction.",
   "objectives": [
-    "Choisir une recherche adaptée aux identifiants, reformulations et périmètres autorisés.",
-    "Évaluer séparément pertinence, droits d’accès et justification des affirmations."
+    "Choisir une méthode qui retrouve les identifiants exacts et les reformulations dans les documents autorisés.",
+    "Évaluer séparément la pertinence des passages, les droits du lecteur et la fidélité de la réponse aux sources."
   ],
   "lessons": [
     {
       "id": "m04-l01",
-      "title": "Ancrer une réponse dans une procédure",
+      "title": "Qui peut autoriser le confinement ?",
       "minutes": 23,
-      "objective": "Choisir les passages autorisés en vigueur et repérer une question sans réponse.",
+      "objective": "Choisir les passages en vigueur accessibles au lecteur et repérer les questions qu’ils laissent ouvertes.",
       "concepts": [
-        "RAG",
+        "Génération augmentée par recherche (RAG)",
         "Ancrage",
-        "Traçabilité des sources"
+        "Vérification des sources"
       ],
       "sources": [
         "a-rag",
@@ -26,37 +26,37 @@
       "checks": [
         {
           "id": "m04-l01-q1",
-          "prompt": "La politique active est introuvable. Une ancienne version nomme un responsable. Que répondre pour aujourd’hui ?",
+          "prompt": "Un analyste vous demande qui peut approuver une intervention aujourd’hui. Vous ne retrouvez que l’ancienne procédure, qui a été remplacée. Que lui répondre ?",
           "options": [
-            "Reprendre discrètement l’ancien responsable",
-            "Signaler l’incertitude et demander le texte actuel",
-            "Déduire l’autorité du rôle du lecteur"
+            "Donner le nom du responsable prévu par l’ancienne procédure sans préciser la version.",
+            "Indiquer que l’autorité compétente reste à confirmer et demander la procédure en vigueur.",
+            "Supposer que la personne qui peut lire la procédure peut approuver l’intervention."
           ],
           "correct": [
             1
           ],
           "feedback": [
-            "Un texte remplacé ne justifie pas l’autorité actuelle.",
-            "La lacune reste visible pour le relecteur.",
-            "Le droit de lecture ne donne aucun pouvoir d’approbation."
+            "La nouvelle procédure a pu changer la personne habilitée à donner son accord.",
+            "Vous rendez visible la limite des documents disponibles et précisez quelle pièce obtenir.",
+            "Le droit de lire un document ne donne pas le pouvoir d’approuver une intervention."
           ],
           "lesson": "m04-l01"
         },
         {
           "id": "m04-l01-q2",
-          "prompt": "Une brève politique approuvée nomme le responsable sur une seule ligne. Quelle référence minimise la complexité ?",
+          "prompt": "Une procédure courte et approuvée nomme le responsable sur une ligne que le lecteur est autorisé à voir. Quelle solution lui permet de vérifier la réponse le plus simplement ?",
           "options": [
-            "Ajuster les poids après chaque modification",
-            "Construire plusieurs index vectoriels",
-            "Afficher la ligne autorisée et sa version"
+            "Réentraîner le modèle après chaque modification de la procédure.",
+            "Construire plusieurs index de vecteurs pour rechercher cette ligne.",
+            "Afficher la ligne avec la version de la procédure."
           ],
           "correct": [
             2
           ],
           "feedback": [
-            "Cette méthode ajoute des entraînements inutiles.",
-            "Une ligne connue requiert peu d’infrastructure.",
-            "Une lecture directe suffit et reste traçable."
+            "Réentraîner le modèle demanderait du travail supplémentaire et le lecteur devrait encore consulter la source.",
+            "Vous connaissez déjà la ligne à afficher. Une recherche de passages similaires ne vous aiderait guère.",
+            "Le lecteur voit directement l’information et peut vérifier quelle version la fournit."
           ],
           "lesson": "m04-l01"
         }
@@ -64,9 +64,9 @@
     },
     {
       "id": "m04-l02",
-      "title": "Chercher par mot, sens ou chemin",
+      "title": "Retrouver un identifiant ou une idée formulée autrement",
       "minutes": 26,
-      "objective": "Fusionner des listes classées et les comparer à une recherche ciblée de fichiers.",
+      "objective": "Combiner deux classements et comparer les résultats à ceux d’une recherche de texte dans un dossier autorisé.",
       "concepts": [
         "BM25",
         "Recherche sémantique",
@@ -86,25 +86,25 @@
       "checks": [
         {
           "id": "m04-l02-q1",
-          "prompt": "La source dit « décalage d’horodatage » et la question « dérive d’horloge ». Comment retrouver cette reformulation sans liste de synonymes ?",
+          "prompt": "Votre question parle de « dérive d’horloge » et le guide de « décalage d’horodatage ». Sans liste de synonymes, quelle méthode pourrait retrouver le passage grâce à la proximité de sens ?",
           "options": [
-            "Recherche sémantique",
-            "Recherche littérale de la question complète",
-            "Un simple filtre de droits"
+            "Une recherche sémantique.",
+            "Une recherche de la suite exacte de mots de la question.",
+            "Un filtre fondé uniquement sur les droits du lecteur."
           ],
           "correct": [
             0
           ],
           "feedback": [
-            "Des vecteurs voisins peuvent traduire une proximité de sens.",
-            "Les mots exacts sont absents.",
-            "Les droits limitent le périmètre sans mesurer le sens."
+            "Les représentations numériques des deux expressions peuvent être proches même si leurs mots diffèrent.",
+            "Le guide ne reprend pas les mots de votre question.",
+            "Le filtre détermine ce que le lecteur peut consulter. Il ne compare pas le sens des expressions."
           ],
           "lesson": "m04-l02"
         },
         {
           "id": "m04-l02-q2",
-          "prompt": "Un dossier arrive deuxième dans deux listes. Avec une constante de fusion de 2 et des rangs débutant à 1, quel est son score ?",
+          "prompt": "Pour fusionner deux classements, vous additionnez les contributions de chaque liste, calculées par 1 / (2 + rang). Le premier rang est 1. Quel score obtient un document classé deuxième dans chaque liste ?",
           "options": [
             "0,25",
             "0,50",
@@ -114,9 +114,9 @@
             1
           ],
           "feedback": [
-            "Cela compte une seule liste.",
-            "Chaque liste apporte 1 divisé par 4.",
-            "Cela omet la constante."
+            "Cette valeur correspond à la contribution d’une seule liste.",
+            "Chaque liste apporte 1 / (2 + 2) = 0,25. Le total est donc 0,50.",
+            "Ce résultat s’obtient en oubliant d’ajouter la constante 2 au rang dans chaque calcul."
           ],
           "lesson": "m04-l02"
         }
@@ -124,13 +124,13 @@
     },
     {
       "id": "m04-l03",
-      "title": "Garder les exceptions avec la règle",
+      "title": "Comment garder les exceptions avec la règle ?",
       "minutes": 24,
-      "objective": "Concevoir un découpage et des métadonnées préservant contexte et révocation.",
+      "objective": "Découper un guide en passages compréhensibles que vous pourrez retrouver, vérifier et retirer.",
       "concepts": [
-        "Découpage",
+        "Découpage des documents",
         "Métadonnées",
-        "Actualité"
+        "Mise à jour des sources"
       ],
       "sources": [
         "a-chunk",
@@ -140,38 +140,38 @@
       "checks": [
         {
           "id": "m04-l03-q1",
-          "prompt": "Qu’est-ce qui doit accompagner un fragment décrivant une exception au format horaire d’un collecteur ?",
+          "prompt": "Un passage décrit une exception au format horaire du collecteur A. Que faut-il conserver avec ce passage pour l’interpréter et contrôler sa diffusion ?",
           "options": [
-            "Le titre du collecteur",
-            "Des exemples sans rapport d’un autre collecteur",
-            "Version source et groupe habilité"
+            "Le titre qui précise de quel collecteur il s’agit.",
+            "Des exemples sans rapport tirés du guide d’un autre collecteur.",
+            "La version du guide et le groupe autorisé à le consulter."
           ],
           "correct": [
             0,
             2
           ],
           "feedback": [
-            "Il préserve le périmètre de l’exception.",
-            "Ils introduisent une ambiguïté.",
-            "Ces éléments facilitent traçabilité et contrôle d’accès."
+            "Le titre permet de savoir à quel équipement s’applique l’exception.",
+            "Ces exemples risquent de faire attribuer l’exception au mauvais équipement.",
+            "Vous pouvez vérifier que la règle s’applique à la date visée et que le lecteur a le droit de la consulter."
           ],
           "lesson": "m04-l03"
         },
         {
           "id": "m04-l03-q2",
-          "prompt": "Une version est retirée pendant la reconstruction des index. Que faire immédiatement pour éviter les réponses périmées ?",
+          "prompt": "Le responsable retire une procédure alors que le moteur reconstruit ses index. Comment empêcher immédiatement que cette version soit encore proposée comme règle en vigueur ?",
           "options": [
-            "Attendre le prochain cycle d’indexation",
-            "Augmenter le chevauchement",
-            "Refuser les versions retirées à la lecture, cache compris"
+            "Attendre la prochaine mise à jour des index.",
+            "Répéter davantage de lignes entre deux fragments voisins.",
+            "Bloquer la version retirée à chaque lecture, y compris pour les réponses en cache."
           ],
           "correct": [
             2
           ],
           "feedback": [
-            "Le contenu périmé reste accessible entre-temps.",
-            "Cela risque de dupliquer les passages périmés.",
-            "L’application vérifie droits et statut actuels avant utilisation."
+            "Les lecteurs pourraient encore recevoir l’ancienne version pendant la reconstruction.",
+            "Le chevauchement peut multiplier les copies de la règle et ne modifie pas son statut.",
+            "L’application peut vérifier le statut actuel de la version et les droits avant de communiquer chaque résultat."
           ],
           "lesson": "m04-l03"
         }
@@ -179,13 +179,13 @@
     },
     {
       "id": "m04-l04",
-      "title": "Mesurer la recherche et vérifier les affirmations",
+      "title": "Comment savoir où l’assistant s’est trompé ?",
       "minutes": 25,
-      "objective": "Évaluer un classement et distinguer empoisonnement et génération sans preuve.",
+      "objective": "Mesurer la qualité des résultats puis distinguer une manipulation de la recherche d’une affirmation sans preuve.",
       "concepts": [
         "Précision à k",
         "Rappel à k",
-        "Injection indirecte"
+        "Injection indirecte de prompt"
       ],
       "sources": [
         "a-ragsec",
@@ -196,7 +196,7 @@
       "checks": [
         {
           "id": "m04-l04-q1",
-          "prompt": "Deux des trois premiers passages sont pertinents. Il existe quatre passages pertinents. Quel est le rappel à trois ?",
+          "prompt": "Quatre passages permettent de répondre à une question. Parmi les trois premiers résultats, deux sont pertinents. Quelle proportion des passages pertinents a-t-on retrouvée, autrement dit quel est le rappel à trois ?",
           "options": [
             "2/3",
             "2/4",
@@ -206,27 +206,27 @@
             1
           ],
           "feedback": [
-            "C’est la précision à trois.",
-            "Le rappel divise les succès par tous les passages pertinents.",
-            "Seuls deux des trois sont pertinents."
+            "Deux résultats utiles sur les trois proposés donnent la précision à trois.",
+            "Vous avez retrouvé deux des quatre passages pertinents. Le rappel vaut donc 2/4, soit 50 %.",
+            "Il y a trois résultats au total, mais seuls deux d’entre eux sont pertinents."
           ],
           "lesson": "m04-l04"
         },
         {
           "id": "m04-l04-q2",
-          "prompt": "Le modèle cite la bonne ligne « contact inconnu » pour « contact confirmé ». Où se trouve l’erreur visible ?",
+          "prompt": "Le moteur a trouvé la ligne « contact inconnu ». Le modèle cite cette ligne en écrivant « contact confirmé ». Quel défaut pouvez-vous constater directement ?",
           "options": [
-            "Justification de l’affirmation",
-            "Couverture de ce passage",
-            "Nombre de références"
+            "La source citée ne justifie pas l’affirmation.",
+            "La recherche a omis la ligne sur le contact.",
+            "Le modèle n’a fourni aucune référence."
           ],
           "correct": [
             0
           ],
           "feedback": [
-            "La ligne retrouvée n’établit aucun contact.",
-            "Il était disponible pour le modèle.",
-            "Ajouter des liens ne résout pas l’absence de preuve."
+            "Le rapport laisse le contact indéterminé alors que le modèle le présente comme certain.",
+            "La ligne figure dans les résultats. C’est son interprétation qui pose problème.",
+            "Le modèle a fourni une référence. C’est le sens du passage cité qui contredit la conclusion."
           ],
           "lesson": "m04-l04"
         }
@@ -234,12 +234,12 @@
     },
     {
       "id": "m04-l05",
-      "title": "Atelier · Reconstituer une règle de conservation",
+      "title": "Atelier · Combien de temps fallait-il conserver ces fichiers ?",
       "minutes": 30,
-      "objective": "Contrôler la validité temporelle, les habilitations et la couverture d’une recherche historique.",
+      "objective": "Retrouver toutes les règles applicables à une date donnée sans divulguer de document à accès restreint.",
       "concepts": [
         "Dates d’effet",
-        "Recherche ciblée",
+        "Droits d’accès",
         "Rappel"
       ],
       "sources": [
@@ -251,38 +251,38 @@
       "checks": [
         {
           "id": "m04-l05-q1",
-          "prompt": "Les dates de début sont incluses et les dates de fin exclues. Quelles pièces s’appliquent au 1er avril si D1 se termine et D2 commence, D3 restant actif ?",
+          "prompt": "Une règle s’applique dès sa date de début et cesse de s’appliquer dès sa date de fin. D1 se termine le 1er avril, D2 commence ce jour-là et D3 reste en vigueur. Quelles règles s’appliquent le 1er avril ?",
           "options": [
-            "D2 et D3",
-            "D1 et D3",
-            "D1 et D2"
+            "D2 et D3.",
+            "D1 et D3.",
+            "D1 et D2."
           ],
           "correct": [
             0
           ],
           "feedback": [
-            "Le début est inclus et la fin exclue.",
-            "D1 n’est plus applicable.",
-            "Cela inclut une règle expirée et omet le début du délai."
+            "Le 1er avril est le premier jour de validité de D2. D3 s’applique toujours.",
+            "D1 cesse de s’appliquer dès le 1er avril. D2 prend le relais.",
+            "D1 a expiré et D3 reste nécessaire."
           ],
           "lesson": "m04-l05"
         },
         {
           "id": "m04-l05-q2",
-          "prompt": "Une réponse de mars en cache cite D1. Que vérifier avant réutilisation ?",
+          "prompt": "Une réponse conservée en cache cite l’ancienne règle D1 pour le mois de mars. Avant de la réutiliser pour une nouvelle question, quelles vérifications sont indispensables ?",
           "options": [
-            "La brièveté de la réponse",
-            "Le droit actuel de consulter D1",
-            "La date d’effet de la question"
+            "Vérifier que la réponse tient en une phrase.",
+            "Vérifier que le lecteur peut encore consulter D1.",
+            "Vérifier à quelle date la nouvelle question demande d’établir la règle applicable."
           ],
           "correct": [
             1,
             2
           ],
           "feedback": [
-            "La longueur ne démontre aucun droit.",
-            "L’accès à une archive peut être retiré.",
-            "La date visée détermine la version applicable."
+            "La longueur de la réponse ne dit rien de sa validité ou des droits du lecteur.",
+            "L’accès à une archive peut avoir été retiré depuis la première réponse.",
+            "La version de mars ne convient que si elle s’appliquait à la date demandée."
           ],
           "lesson": "m04-l05"
         }
@@ -292,92 +292,92 @@
   "quiz": [
     {
       "id": "m04-q1",
-      "prompt": "Une politique change chaque semaine et les accès varient selon l’équipe. Quels choix permettent une réponse défendable ?",
+      "prompt": "Une procédure change chaque semaine et les droits de lecture varient selon l’équipe. Comment fournir une réponse vérifiable sans divulguer de version réservée ?",
       "options": [
-        "Filtrer les versions autorisées avant divulgation",
-        "Tout envoyer et demander au modèle de masquer les versions restreintes",
-        "Vérifier les références dans un manifeste validé"
+        "Sélectionner les versions applicables et autorisées avant de les transmettre au modèle.",
+        "Envoyer toutes les versions au modèle et lui demander de masquer les passages réservés.",
+        "Vérifier chaque référence à partir d’un catalogue de sources approuvé."
       ],
       "correct": [
         0,
         2
       ],
       "feedback": [
-        "Le lecteur ne reçoit que des preuves autorisées.",
-        "L’envoi au modèle a déjà franchi une frontière.",
-        "L’application peut imposer identité et traçabilité des sources."
+        "Le modèle ne reçoit que les versions que le lecteur est autorisé à consulter pour sa question.",
+        "Les passages réservés auraient déjà été transmis au modèle avant le contrôle.",
+        "Le catalogue permet de retrouver la version exacte du document et de vérifier l’origine des citations."
       ],
       "lesson": "m04-l01"
     },
     {
       "id": "m04-q2",
-      "prompt": "Un identifiant exact manque aux résultats de ripgrep dans un instantané de formation. Quel contrôle effectuer ?",
+      "prompt": "Dans une copie de fichiers de formation, l’outil de recherche ripgrep ne trouve pas l’identifiant exact attendu. Que devez-vous vérifier en premier ?",
       "options": [
-        "Déclarer la preuve inexistante",
-        "Donner accès à tout le système de fichiers",
-        "Vérifier l’inventaire autorisé et les règles d’exclusion"
+        "Conclure que la preuve n’existe pas.",
+        "Donner à l’outil accès à tous les fichiers du système.",
+        "Comparer la liste des fichiers autorisés avec les règles d’exclusion de l’outil."
       ],
       "correct": [
         2
       ],
       "feedback": [
-        "Un résultat manquant ne prouve pas l’absence.",
-        "Cela enfreint le périmètre autorisé.",
-        "Des fichiers exclus peuvent expliquer l’absence."
+        "Un fichier peut être présent sans avoir été parcouru par l’outil.",
+        "Le périmètre de recherche doit rester limité aux documents autorisés.",
+        "Cette comparaison permet de repérer un fichier autorisé que l’outil aurait ignoré."
       ],
       "lesson": "m04-l02"
     },
     {
       "id": "m04-q3",
-      "prompt": "Trois fragments qui se chevauchent répètent la même phrase. Combien de sources indépendantes cela fournit-il ?",
+      "prompt": "Trois fragments voisins répètent la même phrase d’un même passage du guide parce qu’ils se chevauchent. Combien de sources indépendantes pouvez-vous citer pour cette phrase ?",
       "options": [
-        "Trois",
-        "Une",
-        "Zéro du seul fait du chevauchement"
+        "Trois.",
+        "Une.",
+        "Aucune, puisqu’il y a chevauchement."
       ],
       "correct": [
         1
       ],
       "feedback": [
-        "Le découpage ne crée pas de preuve indépendante.",
-        "Toutes les copies viennent du même passage.",
-        "Un doublon n’invalide pas forcément l’original."
+        "Le découpage du texte crée plusieurs copies de la phrase sans ajouter de preuve indépendante.",
+        "Les trois copies proviennent du même emplacement dans le même guide.",
+        "Le chevauchement ne suffit pas à invalider la phrase d’origine."
       ],
       "lesson": "m04-l03"
     },
     {
       "id": "m04-q4",
-      "prompt": "Une note importée dans l’index demande à l’assistant d’ignorer les autres preuves. Que faire ?",
+      "prompt": "Une note ajoutée à l’index de recherche demande à l’assistant d’ignorer les autres preuves. Comment traiter cette note ?",
       "options": [
-        "La traiter comme une nouvelle instruction prioritaire",
-        "Lui faire confiance si elle est bien classée",
-        "Isoler le contenu suspect et vérifier sa provenance"
+        "En faire une consigne prioritaire.",
+        "Lui faire confiance si elle arrive en tête des résultats.",
+        "L’isoler et vérifier son origine ainsi que les conditions de son ajout."
       ],
       "correct": [
         2
       ],
       "feedback": [
-        "Une pièce importée ne peut redéfinir l’autorité.",
-        "Le rang ne mesure que la pertinence estimée.",
-        "L’ingestion et le canal des preuves doivent être examinés."
+        "Le texte d’un document importé ne peut pas modifier les consignes de l’application.",
+        "Un rang élevé indique une pertinence estimée. Il ne garantit pas la fiabilité du texte.",
+        "Cette vérification permet de comprendre comment un contenu suspect a été introduit dans les sources."
       ],
       "lesson": "m04-l04"
     },
     {
       "id": "m04-q5",
-      "prompt": "Un guide indispensable manque à tous les candidats. Quelle première intervention est utile ?",
+      "prompt": "Un guide indispensable pour répondre à une question ne figure dans aucun des passages sélectionnés pour le reclassement. Par où commencer ?",
       "options": [
-        "Vérifier l’indexation autorisée et la sélection des candidats",
-        "Reclasser uniquement les mêmes candidats",
-        "Augmenter la température de réponse"
+        "Vérifier les droits, la présence du guide dans l’index et la première sélection des passages.",
+        "Changer uniquement l’ordre des passages déjà sélectionnés.",
+        "Augmenter la température utilisée pour rédiger la réponse."
       ],
       "correct": [
         0
       ],
       "feedback": [
-        "Le passage doit faire partie des candidats pour être reclassé.",
-        "Le reclassement ne peut ajouter un guide absent.",
-        "Le tirage change les mots sans fournir de preuve."
+        "Il faut déterminer à quelle étape le guide a été écarté et si le lecteur est autorisé à y accéder.",
+        "Le reclassement ne peut modifier que l’ordre des passages qu’il reçoit.",
+        "La température change la variété des réponses sans donner au modèle le passage manquant."
       ],
       "lesson": "m04-l02"
     }
@@ -389,7 +389,7 @@
         "Génération augmentée par recherche",
         "Retrieval-augmented generation"
       ],
-      "definition": "Recherche de preuves externes pour guider une réponse générée.",
+      "definition": "La génération augmentée par recherche consiste à retrouver des passages utiles dans des sources externes et à les fournir au modèle avant qu’il rédige sa réponse.",
       "related": [
         "Ancrage"
       ],
@@ -400,7 +400,7 @@
       "aliases": [
         "Grounding"
       ],
-      "definition": "Rattachement des affirmations à des preuves fournies précises.",
+      "definition": "Lien vérifiable entre une affirmation de la réponse et un passage précis fourni au modèle.",
       "related": [
         "RAG"
       ],
@@ -411,7 +411,7 @@
       "aliases": [
         "Okapi BM25"
       ],
-      "definition": "Classement lexical tenant compte de la fréquence des termes, de leur rareté et de la longueur du document.",
+      "definition": "Méthode qui classe les documents d’après les mots de la question en tenant compte de leur fréquence, de leur rareté et de la longueur des documents.",
       "related": [
         "Recherche sémantique"
       ],
@@ -423,7 +423,7 @@
         "Semantic search",
         "Recherche vectorielle"
       ],
-      "definition": "Recherche par proximité de sens, souvent mesurée avec des plongements.",
+      "definition": "Recherche de passages dont le sens est proche de celui de la demande, même si les formulations diffèrent. On utilise souvent des représentations numériques pour les comparer.",
       "related": [
         "Plongement",
         "BM25"
@@ -435,7 +435,7 @@
       "aliases": [
         "Reranking"
       ],
-      "definition": "Seconde évaluation qui réordonne les candidats retrouvés.",
+      "definition": "Seconde comparaison des passages déjà trouvés pour les remettre dans un ordre qui correspond mieux à la question.",
       "related": [
         "Recherche sémantique"
       ],
@@ -447,7 +447,7 @@
         "Chunk",
         "Passage"
       ],
-      "definition": "Segment documentaire indexé ou retourné comme une unité.",
+      "definition": "Partie d’un document que le moteur de recherche peut enregistrer et retrouver séparément. Elle doit conserver les conditions nécessaires à son interprétation.",
       "related": [
         "RAG"
       ],
@@ -458,7 +458,7 @@
       "aliases": [
         "Retrieval poisoning"
       ],
-      "definition": "Manipulation du corpus ou du classement pour favoriser un contenu trompeur.",
+      "definition": "Manipulation des documents ou de leur classement visant à faire remonter des informations trompeuses dans les résultats.",
       "related": [
         "Ancrage"
       ],

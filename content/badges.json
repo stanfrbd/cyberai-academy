@@ -12,7 +12,7 @@
     "module": "m02",
     "title": {
       "en": "Inference Analyst",
-      "fr": "Analyse de l’inférence"
+      "fr": "Fonctionnement des modèles de langage"
     }
   },
   {
@@ -20,7 +20,7 @@
     "module": "m03",
     "title": {
       "en": "Context Engineer",
-      "fr": "Ingénierie du contexte"
+      "fr": "Rédaction de consignes"
     }
   },
   {
@@ -28,7 +28,7 @@
     "module": "m04",
     "title": {
       "en": "Evidence Curator",
-      "fr": "Sélection des sources"
+      "fr": "Vérification des sources"
     }
   },
   {
@@ -36,7 +36,7 @@
     "module": "m05",
     "title": {
       "en": "MCP Explorer",
-      "fr": "Exploration MCP"
+      "fr": "Prise en main de MCP"
     }
   },
   {
@@ -44,7 +44,7 @@
     "module": "m06",
     "title": {
       "en": "Workflow Designer",
-      "fr": "Conception de processus"
+      "fr": "Conception d’agents IA"
     }
   },
   {
@@ -52,7 +52,7 @@
     "module": "m07",
     "title": {
       "en": "Local AI Practitioner",
-      "fr": "Pratique de l’IA locale"
+      "fr": "Exécution d’un modèle en local"
     }
   },
   {
@@ -60,7 +60,7 @@
     "module": "m08",
     "title": {
       "en": "AI Security Defender",
-      "fr": "Défense des systèmes d’IA"
+      "fr": "Sécurisation d’une application d’IA"
     }
   },
   {
@@ -76,7 +76,7 @@
     "module": "m10",
     "title": {
       "en": "DFIR Practitioner",
-      "fr": "Pratique DFIR"
+      "fr": "Investigation numérique"
     }
   },
   {
@@ -84,7 +84,7 @@
     "module": "m11",
     "title": {
       "en": "Evaluation Engineer",
-      "fr": "Ingénierie de l’évaluation"
+      "fr": "Évaluation d’un système d’IA"
     }
   },
   {
@@ -92,7 +92,7 @@
     "module": "m12",
     "title": {
       "en": "Capstone Builder",
-      "fr": "Projet réalisé"
+      "fr": "Projet de fin de parcours"
     }
   }
 ]

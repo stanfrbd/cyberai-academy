@@ -2,7 +2,7 @@
   {
     "id": "final-q01",
     "lesson": "m01-l01",
-    "prompt": "Un classifieur déterministe donne toujours le même score au même message. Peut-il utiliser des paramètres appris ?",
+    "prompt": "Un outil de détection attribue toujours le même score au même courriel. Peut-il s’agir d’un modèle entraîné à partir d’exemples ?",
     "correct": [
       0
     ],
@@ -11,14 +11,14 @@
       "Non"
     ],
     "feedback": [
-      "La règle peut être apprise avant une inférence à paramètres fixes.",
-      "La répétabilité ne révèle pas comment la règle a été obtenue."
+      "Le modèle peut apprendre ses paramètres pendant l’entraînement, puis les garder fixes lorsqu’il analyse un courriel.",
+      "Un score reproductible indique que le résultat est stable. Cela ne permet pas de savoir si une personne a écrit la règle ou si le modèle l’a apprise."
     ]
   },
   {
     "id": "final-q02",
     "lesson": "m02-l03",
-    "prompt": "Une réponse à basse température est reproduite trois fois. L’accord établit-il son exactitude ?",
+    "prompt": "Vous réglez la température du modèle sur une valeur basse et lui posez trois fois la même question. Il donne trois fois la même réponse. Cela suffit-il à prouver qu’elle est exacte ?",
     "correct": [
       1
     ],
@@ -27,32 +27,32 @@
       "Non"
     ],
     "feedback": [
-      "La même erreur plausible peut se répéter.",
-      "Vérifiez une source indépendante avant de vous y fier."
+      "Une température basse réduit la diversité des réponses. Le modèle peut répéter trois fois la même erreur.",
+      "Vous avez vérifié que la réponse se répète. Pour vérifier les faits, comparez-la à une source indépendante."
     ]
   },
   {
     "id": "final-q03",
     "lesson": "m03-l02",
-    "prompt": "La synthèse respecte JSON Schema. Une référence cite un événement absent du dossier. Que doit faire l’intermédiaire ?",
+    "prompt": "Un résumé respecte le format JSON demandé, mais cite un événement absent du dossier. Que doit faire l’application avant de transmettre le résumé à l’analyste ?",
     "correct": [
       2
     ],
     "options": [
-      "Prendre le numéro suivant",
-      "Publier si le format correspond",
-      "Suspendre l’affirmation et vérifier l’événement dans les sources autorisées"
+      "Remplacer l’identifiant manquant par le suivant dans la liste.",
+      "Transmettre le résumé puisque sa structure est valide.",
+      "Écarter l’affirmation le temps de vérifier l’événement dans les sources autorisées."
     ],
     "feedback": [
-      "Un événement voisin peut être sans rapport.",
-      "Le format ne garantit pas l’appartenance au dossier.",
-      "Il faut vérifier la provenance et le fondement de l’affirmation."
+      "Deux identifiants consécutifs peuvent désigner des événements sans rapport. Ce remplacement créerait une fausse référence.",
+      "Le contrôle du format ne vérifie ni l’existence de l’événement ni son lien avec le dossier.",
+      "Retrouvez d’abord l’événement dans une source à laquelle l’analyste a accès. Vérifiez ensuite que son contenu justifie l’affirmation."
     ]
   },
   {
     "id": "final-q04",
     "lesson": "m04-l01",
-    "prompt": "Faut-il exclure les documents inaccessibles avant de fournir les preuves au modèle ?",
+    "prompt": "Le moteur de recherche trouve un document pertinent que l’analyste n’a pas le droit de consulter. Faut-il l’exclure avant d’envoyer les extraits au modèle ?",
     "correct": [
       0
     ],
@@ -61,14 +61,14 @@
       "Non"
     ],
     "feedback": [
-      "Appliquez les droits du lecteur avant toute divulgation.",
-      "Filtrer uniquement la réponse expose le modèle à des données réservées."
+      "L’application doit vérifier les droits de l’analyste avant de transmettre le moindre extrait au modèle.",
+      "Si vous attendez de filtrer la réponse finale, le modèle aura déjà reçu le document confidentiel."
     ]
   },
   {
     "id": "final-q05",
     "lesson": "m05-l02",
-    "prompt": "La découverte d’un outil distant autorise-t-elle son appel pour le dossier courant ?",
+    "prompt": "Un serveur MCP indique qu’il propose un outil de consultation. Cette annonce suffit-elle à autoriser l’agent à consulter le dossier en cours ?",
     "correct": [
       1
     ],
@@ -77,32 +77,32 @@
       "Non"
     ],
     "feedback": [
-      "L’annonce d’une capacité ne donne aucun droit.",
-      "Vérifiez le périmètre et l’identité à l’exécution."
+      "L’annonce décrit une fonction disponible sur le serveur. Elle n’accorde aucun droit sur un dossier précis.",
+      "Le serveur doit vérifier l’identité du demandeur et son droit de consulter ce dossier avant d’exécuter la demande."
     ]
   },
   {
     "id": "final-q06",
     "lesson": "m06-l03",
-    "prompt": "Le délai de réponse à une mise à jour du dossier est dépassé. Chaque appel ajoute une note. Quelle est la suite ?",
+    "prompt": "L’agent demande au serveur d’ajouter une note à un dossier. Le serveur ne répond pas dans le délai prévu. Chaque nouvelle demande ajoute une note. Que faire en premier ?",
     "correct": [
       0
     ],
     "options": [
-      "Vérifier le résultat avant toute reprise",
-      "Renvoyer la note avec un nouvel identifiant",
-      "Consigner un échec certain"
+      "Vérifier si la première demande a déjà ajouté la note.",
+      "Renvoyer la même note avec un nouvel identifiant de requête.",
+      "Enregistrer la première demande comme un échec certain."
     ],
     "feedback": [
-      "Un succès tardif pourrait entraîner un doublon.",
-      "Un nouvel identifiant ne permet pas de dédupliquer la requête initiale.",
-      "Le délai décrit l’attente, sans établir le résultat distant."
+      "Le serveur a pu ajouter la note avant que le délai expire. Vérifier le dossier évite de créer un doublon.",
+      "Avec un nouvel identifiant, le serveur risque de traiter la seconde demande comme une nouvelle opération.",
+      "Vous savez seulement que la réponse n’est pas arrivée à temps. Vous ignorez encore si le serveur a ajouté la note."
     ]
   },
   {
     "id": "final-q07",
     "lesson": "m07-l02",
-    "prompt": "Des poids sur quatre bits tiennent en mémoire GPU avec 100 Mio libres. Cela garantit-il le traitement d’un long contexte ?",
+    "prompt": "Après avoir chargé les poids du modèle sur la carte graphique, il reste 100 Mio de mémoire vidéo. Les poids sont codés sur 4 bits. Peut-on garantir que le modèle pourra traiter un très long rapport ?",
     "correct": [
       1
     ],
@@ -111,14 +111,14 @@
       "Non"
     ],
     "feedback": [
-      "Les poids ne sont qu’une allocation parmi d’autres.",
-      "Prévoyez cache, tampons et moteur puis mesurez le pic."
+      "Le chargement des poids ne tient pas compte de toute la mémoire nécessaire au traitement du rapport.",
+      "Il faut encore prévoir de la mémoire pour le cache, les calculs intermédiaires et le moteur d’inférence. Mesurez le pic de consommation avec un rapport de la longueur prévue."
     ]
   },
   {
     "id": "final-q08",
     "lesson": "m08-l02",
-    "prompt": "Un modèle de page fiable peut-il afficher sans risque du HTML brut généré par IA puisque la source était interne ?",
+    "prompt": "Un modèle résume des tickets internes et produit du code HTML. Le fait que les tickets viennent de votre organisation suffit-il pour afficher ce HTML tel quel dans le navigateur ?",
     "correct": [
       1
     ],
@@ -127,14 +127,14 @@
       "Non"
     ],
     "feedback": [
-      "Des données internes peuvent contenir du balisage non fiable.",
-      "Encodez selon le contexte de sortie et interdisez l’exécution."
+      "Un ticket interne peut contenir du texte copié depuis une source externe. Le modèle peut le reprendre dans sa réponse et le navigateur peut l’interpréter comme du code.",
+      "Pour afficher un résumé sous forme de texte, insérez-le comme du texte brut. Le navigateur ne doit pas interpréter les balises que le modèle a pu produire."
     ]
   },
   {
     "id": "final-q09",
     "lesson": "m09-l03",
-    "prompt": "Une détection sur l’image cible doit-elle inclure un test négatif où seul le processus parent porte ce nom ?",
+    "prompt": "Une règle doit repérer le démarrage de PowerShell. Faut-il vérifier qu’elle ne signale rien quand PowerShell lance un éditeur de texte ?",
     "correct": [
       0
     ],
@@ -143,14 +143,14 @@
       "Non"
     ],
     "feedback": [
-      "Il révèle une confusion de champs malgré une syntaxe valide.",
-      "Des exemples positifs seuls peuvent masquer une confusion."
+      "Ce cas permet de repérer une confusion entre le nom du processus lancé et celui de son parent, même si la requête est syntaxiquement correcte.",
+      "Si tous les tests portent sur des cas où la règle doit se déclencher, on risque de passer à côté de cette fausse alerte."
     ]
   },
   {
     "id": "final-q10",
     "lesson": "m10-l03",
-    "prompt": "Deux synthèses reprennent la même entrée de journal. Apportent-elles une confirmation indépendante ?",
+    "prompt": "Deux comptes rendus citent la même ligne d’un journal pour expliquer un incident. Avez-vous deux confirmations indépendantes ?",
     "correct": [
       1
     ],
@@ -159,26 +159,26 @@
       "Non"
     ],
     "feedback": [
-      "Toutes deux héritent de la même erreur éventuelle.",
-      "Remontez à l’unique observation d’origine."
+      "Les deux comptes rendus reposent sur une seule observation. Si elle est erronée, tous deux peuvent reprendre la même erreur.",
+      "En remontant à la source, on ne trouve qu’une seule observation. Il faudrait une autre trace indépendante pour la confirmer."
     ]
   },
   {
     "id": "final-q11",
     "lesson": "m11-l02",
-    "prompt": "Le détecteur produit huit vrais positifs, deux faux positifs et deux faux négatifs. Une révision ajoute uniquement six faux positifs. Quelles sont la précision et le rappel ?",
+    "prompt": "Sur un jeu de test, un détecteur repère 8 menaces, en manque 2 et déclenche 2 fausses alertes. Après une modification, il déclenche 6 fausses alertes de plus. Rien d’autre ne change. Quelles sont désormais sa précision et son rappel ?",
     "correct": [
       1
     ],
     "options": [
-      "80 %, 50 %",
-      "50 %, 80 %",
-      "80 %, 80 %"
+      "Précision de 80 %, rappel de 50 %",
+      "Précision de 50 %, rappel de 80 %",
+      "Précision de 80 %, rappel de 80 %"
     ],
     "feedback": [
-      "Les dénominateurs sont inversés.",
-      "8 des 16 alertes sont justes. Le détecteur trouve toujours 8 des 10 cas positifs.",
-      "Ce sont les résultats avant l’ajout de six fausses alertes."
+      "Vous avez inversé les deux mesures. La précision se calcule sur les alertes déclenchées et le rappel sur les menaces réellement présentes.",
+      "Sur les 16 alertes, 8 correspondent à une menace, soit 50 % de précision. Le détecteur repère toujours 8 des 10 menaces, soit 80 % de rappel.",
+      "Ces deux valeurs correspondent au détecteur avant la modification. Les 6 fausses alertes supplémentaires font baisser la précision."
     ]
   }
 ]

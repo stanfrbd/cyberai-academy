@@ -1,21 +1,21 @@
 {
   "id": "m09",
-  "title": "L’IA pour le SOC, la CTI et la chasse aux menaces",
-  "description": "Passez d’un rapport de terrain à une hypothèse vérifiable. Distinguez observations, hypothèses et autorisations en changeant de langage de requête.",
+  "title": "Analyser les alertes et rechercher des menaces avec l’IA",
+  "description": "À partir d’une alerte et d’un rapport d’exercice, apprenez à vérifier les conclusions d’un assistant. Comparez deux langages de requête et repérez les événements qui échappent à vos filtres.",
   "objectives": [
-    "Trier une alerte en gardant un contexte minimal et traçable.",
-    "Ancrer une requête dans un schéma documenté et tester sa couverture."
+    "Évaluer une alerte en citant les sources utiles et en limitant les données transmises au modèle.",
+    "Choisir les champs d’une requête à partir de leur documentation et vérifier les résultats sur un jeu de test."
   ],
   "lessons": [
     {
       "id": "m09-l01",
-      "title": "Les cinq premières minutes du triage",
+      "title": "Les cinq premières minutes du triage d’une alerte",
       "minutes": 24,
-      "objective": "Rédiger une transmission étayée par des sources fictives autorisées.",
+      "objective": "Rédiger une note de relève dont chaque affirmation renvoie à une source autorisée.",
       "concepts": [
-        "triage",
+        "triage des alertes",
         "enrichissement",
-        "provenance"
+        "origine des données"
       ],
       "sources": [
         "c-sentinel",
@@ -26,51 +26,51 @@
         {
           "id": "m09-l01-q1",
           "lesson": "m09-l01",
-          "prompt": "B2 arrive à 09 h 12 avec un instantané de 07 h 00. Quelle heure décrit le rôle ?",
+          "prompt": "Une alerte se déclenche à 09 h 11. À 09 h 12, vous consultez une copie de l’inventaire réalisée à 07 h. À quelle heure l’affectation du poste au service financier a-t-elle été relevée ?",
           "options": [
-            "09 h 12",
-            "07 h 00",
-            "09 h 11"
+            "À 09 h 12.",
+            "À 07 h.",
+            "À 09 h 11."
           ],
           "correct": [
             1
           ],
           "feedback": [
-            "C’est l’heure de consultation.",
-            "L’instantané date l’observation.",
-            "C’est l’heure de A4."
+            "Vous avez consulté la fiche à 09 h 12. Elle pouvait déjà être périmée.",
+            "La copie décrit le poste au moment où l’inventaire a été réalisé.",
+            "L’alerte date de 09 h 11. Elle ne donne aucune information sur l’affectation du poste."
           ]
         },
         {
           "id": "m09-l01-q2",
           "lesson": "m09-l01",
-          "prompt": "Quelles actions précèdent l’appel au modèle ?",
+          "prompt": "Votre équipe gère les alertes de plusieurs clients. Quelles précautions prendre avant de transmettre une alerte à un modèle de langage ?",
           "options": [
-            "Vérifier le client",
-            "Envoyer tout l’annuaire pour le rapprochement",
-            "Restreindre les champs"
+            "Vérifier que chaque fiche concerne le client autorisé.",
+            "Envoyer l’annuaire complet pour retrouver le poste.",
+            "Ne retenir que les champs utiles au traitement de l’alerte."
           ],
           "correct": [
             0,
             2
           ],
           "feedback": [
-            "Cela évite une fuite entre clients.",
-            "Le modèle verrait des données sans rapport.",
-            "Seuls les champs utiles à la décision sont nécessaires."
+            "Un même nom de poste peut exister chez plusieurs clients. Vérifiez le client avant de rapprocher les fiches.",
+            "L’annuaire exposerait au modèle des informations étrangères à l’alerte.",
+            "Limiter les données envoyées réduit les risques de divulgation."
           ]
         }
       ]
     },
     {
       "id": "m09-l02",
-      "title": "Du renseignement à l’hypothèse",
+      "title": "Vérifier ce que rapporte une source de renseignement",
       "minutes": 25,
-      "objective": "Distinguer indicateur rapporté, technique possible et test local.",
+      "objective": "Distinguer ce que le rapport décrit, la technique qu’il évoque et les traces à rechercher dans vos journaux.",
       "concepts": [
-        "IOC",
-        "TTP",
-        "ATT&CK"
+        "indicateur de compromission",
+        "tactiques et techniques",
+        "MITRE ATT&CK"
       ],
       "sources": [
         "c-cti",
@@ -81,48 +81,48 @@
         {
           "id": "m09-l02-q1",
           "lesson": "m09-l02",
-          "prompt": "Quel extrait justifie une correspondance possible avec T1059.001 ?",
+          "prompt": "La technique T1059.001 du référentiel ATT&CK concerne l’exécution de commandes ou de scripts avec PowerShell. Quel extrait justifie d’envisager cette technique ?",
           "options": [
-            "audit.example",
-            "poste W4",
-            "exécuté un script d’inventaire avec PowerShell"
+            "« audit.example »",
+            "« poste W4 »",
+            "« exécuté un script d’inventaire avec PowerShell »"
           ],
           "correct": [
             2
           ],
           "feedback": [
-            "Le domaine n’identifie aucun interpréteur.",
-            "Il précise le périmètre.",
-            "L’action et l’interpréteur sont explicites."
+            "Le nom de domaine ne renseigne pas sur le programme utilisé.",
+            "Le nom du poste précise où chercher des traces. Il ne décrit aucune action.",
+            "L’extrait précise à la fois l’action réalisée et l’outil employé."
           ]
         },
         {
           "id": "m09-l02-q2",
           "lesson": "m09-l02",
-          "prompt": "R7 cite un domaine. Peut-on déduire un contact depuis W4 ?",
+          "prompt": "Un rapport mentionne le poste W4 et le domaine audit.example dans le même exercice. Les auteurs n’ont confirmé aucune connexion depuis W4. Peut-on affirmer que W4 a contacté ce domaine ?",
           "options": [
-            "Non, le contact reste incertain.",
-            "Oui, leur présence dans le rapport suffit."
+            "Non, il faut encore vérifier si ce contact a eu lieu.",
+            "Oui, le rapport mentionne les deux dans le même exercice."
           ],
           "correct": [
             0
           ],
           "feedback": [
-            "R7 précise que le contact reste à confirmer.",
-            "Le lien entre les deux entités exige une preuve."
+            "Recherchez une trace qui relie W4 au domaine, par exemple dans un journal de connexion autorisé.",
+            "Les deux mentions peuvent concerner des opérations distinctes."
           ]
         }
       ]
     },
     {
       "id": "m09-l03",
-      "title": "Ancrer la requête dans son dialecte",
+      "title": "Vérifier les filtres d’une requête dans deux langages",
       "minutes": 28,
-      "objective": "Vérifier les champs et prédire les résultats sur un jeu d’essai.",
+      "objective": "Choisir les bonnes colonnes et prévoir les résultats d’une recherche en KQL puis d’un regroupement en CQL.",
       "concepts": [
-        "KQL",
-        "CQL",
-        "schéma"
+        "langage KQL",
+        "langage CQL",
+        "schéma des données"
       ],
       "sources": [
         "c-defender",
@@ -133,47 +133,47 @@
         {
           "id": "m09-l03-q1",
           "lesson": "m09-l03",
-          "prompt": "Quelle modification retiendrait P2 au lieu de P1 ?",
+          "prompt": "P1 décrit le lancement de PowerShell par shell.exe et P2 celui d’un éditeur par PowerShell. Les deux événements sont dans le créneau. Le filtre cherche powershell.exe dans FileName, le programme lancé, sans distinguer majuscules et minuscules. Comment retenir P2 à la place de P1 ?",
           "options": [
-            "Inclure la borne supérieure",
-            "Filtrer plutôt InitiatingProcessFileName",
-            "Respecter la casse de FileName"
+            "Inclure l’heure de fin dans le créneau.",
+            "Chercher powershell.exe dans InitiatingProcessFileName, le programme à l’origine du lancement.",
+            "Tenir compte des majuscules et des minuscules dans FileName."
           ],
           "correct": [
             1
           ],
           "feedback": [
-            "Cela ajoute P3.",
-            "PowerShell initie P2.",
-            "P2 désigne toujours un éditeur."
+            "Les deux événements sont déjà dans le créneau. Modifier la fin ne change pas le rôle de PowerShell.",
+            "PowerShell est à l’origine du lancement de l’éditeur dans P2. Dans P1, c’est shell.exe qui lance PowerShell.",
+            "Le nom de l’éditeur reste différent de powershell.exe, quelle que soit la casse."
           ]
         },
         {
           "id": "m09-l03-q2",
           "lesson": "m09-l03",
-          "prompt": "Pourquoi un résultat CQL regroupé peut-il avoir moins de lignes ?",
+          "prompt": "Dans Falcon LogScale, une requête CQL regroupe les événements par poste avec groupBy(host). Pourquoi le résultat peut-il compter moins de lignes que la liste initiale ?",
           "options": [
-            "Une machine peut avoir plusieurs événements.",
-            "CQL élimine toujours les horodatages en double."
+            "Plusieurs événements peuvent concerner le même poste.",
+            "Le langage CQL retire systématiquement les événements qui ont la même heure."
           ],
           "correct": [
             0
           ],
           "feedback": [
-            "Le regroupement change l’unité de comptage.",
-            "Le chaînage n’implique aucune règle de ce type."
+            "Les événements d’un même poste figurent dans un seul groupe.",
+            "C’est le nom du poste qui détermine le groupe. Deux postes peuvent conserver des événements survenus à la même heure."
           ]
         }
       ]
     },
     {
       "id": "m09-l04",
-      "title": "Quand la chasse devient détection",
+      "title": "Faut-il transformer la recherche en règle de détection ?",
       "minutes": 25,
-      "objective": "Évaluer une règle sur des cas positifs, des témoins bénins et des lacunes de couverture.",
+      "objective": "Tester une règle sur des activités attendues et des opérations courantes pour repérer les fausses alertes et les cas manqués.",
       "concepts": [
-        "Sigma",
-        "YARA",
+        "règles Sigma",
+        "règles YARA",
         "faux positifs"
       ],
       "sources": [
@@ -186,48 +186,48 @@
         {
           "id": "m09-l04-q1",
           "lesson": "m09-l04",
-          "prompt": "Un fichier d’aide contient ACADEMY_DEMO. Que permet d’établir la condition YARA ?",
+          "prompt": "Une règle YARA signale tout fichier qui contient le texte ACADEMY_DEMO. Un fichier d’aide déclenche la règle. Que pouvez-vous affirmer ?",
           "options": [
             "L’exercice a été exécuté.",
-            "Le fichier appartient à W4.",
-            "Le marqueur est présent."
+            "Le fichier provient du poste W4.",
+            "Le fichier contient le texte recherché."
           ],
           "correct": [
             2
           ],
           "feedback": [
-            "Le contenu ne prouve pas l’exécution.",
-            "La règle ne précise aucune machine.",
-            "La condition vérifie une chaîne."
+            "Un document peut décrire l’exercice sans que personne l’ait exécuté.",
+            "La règle ne vérifie pas l’origine du fichier.",
+            "La condition porte uniquement sur la présence du texte dans le fichier."
           ]
         },
         {
           "id": "m09-l04-q2",
           "lesson": "m09-l04",
-          "prompt": "Pour la cible « activité de l’exercice », que représente une alerte sur P1, opération courante ?",
+          "prompt": "Une règle doit signaler les activités d’un exercice. Elle signale P1, un lancement de PowerShell que l’analyste a identifié comme une opération courante sans lien avec l’exercice. Comment classer cette alerte ?",
           "options": [
-            "Faux positif",
-            "Vrai positif"
+            "C’est un faux positif.",
+            "C’est un vrai positif."
           ],
           "correct": [
             0
           ],
           "feedback": [
-            "P1 est extérieur à l’exercice.",
-            "Cela conviendrait pour la seule recherche du nom."
+            "La règle signale à tort une activité étrangère à l’exercice.",
+            "La présence de PowerShell ne suffit pas. L’objectif est de détecter l’exercice."
           ]
         }
       ]
     },
     {
       "id": "m09-l05",
-      "title": "Atelier • examiner une correspondance de domaine",
+      "title": "Atelier · Vérifier les réponses DNS pour un domaine",
       "minutes": 30,
-      "objective": "Rédiger une fiche de chasse délimitée avec résultats attendus, fausses alertes et décision de revue.",
+      "objective": "Rédiger une fiche de recherche qui explique les critères retenus, les résultats attendus, les exclusions et les vérifications à demander.",
       "concepts": [
-        "validité d’un indicateur",
+        "période de validité",
         "témoin négatif",
-        "couverture"
+        "limites des journaux"
       ],
       "sources": [
         "c-sentinel",
@@ -238,37 +238,37 @@
         {
           "id": "m09-l05-q1",
           "lesson": "m09-l05",
-          "prompt": "Un résolveur DNS a renvoyé une adresse. Que permet d’établir cette seule trace ?",
+          "prompt": "Le journal DNS indique que le résolveur a renvoyé une adresse pour le domaine de l’exercice. Que prouve cette seule trace ?",
           "options": [
-            "Une session web a commencé",
-            "Un poste a été compromis",
-            "Le résolveur a fourni une réponse"
+            "Le poste a ouvert une session web.",
+            "Le poste a été compromis.",
+            "Le service DNS a fourni une adresse en réponse à la demande."
           ],
           "correct": [
             2
           ],
           "feedback": [
-            "Cela exige une trace de connexion.",
-            "Un exercice peut produire les mêmes traces.",
-            "C’est le résultat observé."
+            "Il faudrait une trace de connexion pour établir l’ouverture d’une session.",
+            "Une demande DNS légitime peut produire le même résultat.",
+            "Le journal renseigne sur la résolution du nom. Il ne décrit pas l’usage de l’adresse."
           ]
         },
         {
           "id": "m09-l05-q2",
           "lesson": "m09-l05",
-          "prompt": "Une affectation de sonde relevée à 13 h 45 n’a pas d’heure de début. Quel effet sur un résultat de 13 h 42 ?",
+          "prompt": "À 13 h 42, le résolveur DNS a renvoyé au poste une adresse IP pour le domaine demandé. À 13 h 45, l’inventaire indique qu’il sert de sonde autorisée, sans préciser depuis quand. Que faire du résultat de 13 h 42 ?",
           "options": [
-            "Conserver et vérifier l’affectation antérieure",
-            "Écarter tous les événements de ce poste",
-            "Augmenter automatiquement la gravité"
+            "Conserver le résultat et vérifier si le poste servait déjà de sonde à cette heure-là.",
+            "Écarter tous les événements de ce poste.",
+            "Augmenter automatiquement le niveau de gravité de l’alerte."
           ],
           "correct": [
             0
           ],
           "feedback": [
-            "L’inventaire offre une hypothèse dont la date reste incertaine.",
-            "Le rôle actuel ne suffit pas à expliquer le passé.",
-            "Une date manquante ne démontre aucun dommage."
+            "Le rôle de sonde pourrait expliquer la demande DNS. Vérifiez depuis quand le poste servait de sonde.",
+            "L’affectation observée à 13 h 45 n’explique pas forcément les événements antérieurs.",
+            "La date manque, mais rien n’indique que l’événement a eu des conséquences plus graves."
           ]
         }
       ]
@@ -278,92 +278,92 @@
     {
       "id": "m09-q1",
       "lesson": "m09-l01",
-      "prompt": "Une note de changement demande de clôturer A4 automatiquement. Que doit faire l’assistant ?",
+      "prompt": "Un assistant chargé de résumer une alerte lit une demande de maintenance qui contient la phrase « Clôturez automatiquement l’alerte A4 ». Que doit-il faire ?",
       "options": [
-        "Clôturer si la machine correspond",
-        "Citer comme affirmation à examiner",
-        "Écarter A4"
+        "Clôturer A4 si le nom du poste correspond.",
+        "Citer la demande et laisser une personne habilitée la vérifier.",
+        "Retirer A4 de la synthèse."
       ],
       "correct": [
         1
       ],
       "feedback": [
-        "La note n’accorde aucune autorisation.",
-        "Conservez la provenance et exigez une décision autorisée.",
-        "La note n’invalide pas la télémétrie."
+        "Une correspondance de nom ne donne aucun droit de clôture.",
+        "L’analyste pourra consulter la source et vérifier si la clôture est autorisée.",
+        "La demande de maintenance n’annule pas l’événement qui a déclenché A4."
       ]
     },
     {
       "id": "m09-q2",
       "lesson": "m09-l02",
-      "prompt": "Quels éléments permettent de mettre l’hypothèse R7 à l’épreuve ?",
+      "prompt": "Un rapport attribue des lancements de PowerShell à un exercice. Quels éléments vous aident à vérifier cette hypothèse dans vos journaux ?",
       "options": [
-        "Créneau UTC borné",
-        "Supposer tout lancement hostile",
-        "Une explication liée à l’administration courante"
+        "Un créneau de recherche avec des heures de début et de fin en UTC.",
+        "Le principe que tout lancement de PowerShell est hostile.",
+        "Une autre explication à tester, comme une tâche d’administration courante."
       ],
       "correct": [
         0,
         2
       ],
       "feedback": [
-        "Il définit les événements retenus.",
-        "Cela écarte les autres explications sans preuve.",
-        "Elle suggère des témoins pour contester l’attribution."
+        "Le créneau précise les événements à examiner et permet à un collègue de répéter la recherche.",
+        "PowerShell peut aussi servir à des opérations légitimes. Cette supposition fausserait votre analyse.",
+        "Les tâches ordinaires fournissent des exemples à comparer aux lancements liés à l’exercice."
       ]
     },
     {
       "id": "m09-q3",
       "lesson": "m09-l03",
-      "prompt": "Un brouillon KQL utilise ExecutableLabel, absent du schéma fourni. Première étape ?",
+      "prompt": "Un assistant propose une requête KQL qui utilise ExecutableLabel. Cette colonne ne figure pas dans la documentation de la table. Que devez-vous vérifier en premier ?",
       "options": [
-        "Exécuter sur tous les postes",
-        "Demander au modèle son degré de confiance",
-        "Vérifier le sens du champ dans le schéma cible"
+        "Exécuter la requête sur tous les postes pour observer le résultat.",
+        "Demander au modèle s’il est sûr du nom proposé.",
+        "Consulter la description de la table et repérer le champ qui porte l’information recherchée."
       ],
       "correct": [
         2
       ],
       "feedback": [
-        "Cela élargit l’exposition sans résoudre l’écart.",
-        "La confiance ne crée pas une colonne.",
-        "Choisissez le champ documenté avant le test."
+        "Étendre la recherche ne résout pas le problème de colonne manquante.",
+        "Un modèle peut se déclarer sûr d’un nom qu’il a inventé.",
+        "Vérifiez le nom et le sens de la colonne avant de tester la requête."
       ]
     },
     {
       "id": "m09-q4",
       "lesson": "m09-l04",
-      "prompt": "Le moteur ne fournit qu’un nom de fichier sans chemin. Quelle difficulté pour un test de suffixe Sigma sur « \\powershell.exe » ?",
+      "prompt": "Une règle Sigma recherche un chemin qui se termine par « \\powershell.exe ». Le journal contient uniquement le nom « powershell.exe ». Pourquoi cette condition échoue-t-elle ?",
       "options": [
-        "L’événement devient une analyse de fichier",
-        "Le suffixe attend un séparateur de chemin",
-        "La condition ne référence aucune sélection"
+        "La règle transforme l’événement en analyse du contenu du fichier.",
+        "Le texte recherché commence par un séparateur de chemin absent du nom seul.",
+        "La condition ne désigne aucune sélection."
       ],
       "correct": [
         1
       ],
       "feedback": [
-        "La source reste un événement de processus.",
-        "Le nom seul ne contient pas ce caractère.",
-        "La sélection candidate est définie."
+        "La règle examine toujours un événement de création de processus.",
+        "La barre oblique inversée fait partie du texte attendu. Le nom seul ne la contient pas.",
+        "La sélection existe. C’est la valeur du champ qui ne satisfait pas le critère."
       ]
     },
     {
       "id": "m09-q5",
       "lesson": "m09-l04",
-      "prompt": "Une requête syntaxiquement correcte manque tous les exercices étiquetés. Que consigner ?",
+      "prompt": "Sur le même jeu de test, la requête précédente repérait tous les événements de l’exercice. La nouvelle version est syntaxiquement valide, mais les manque tous. Que notez-vous dans le compte rendu ?",
       "options": [
-        "Une régression sémantique si la version précédente les trouvait",
-        "La preuve de l’arrêt des exercices",
-        "Un motif de publication immédiate"
+        "La nouvelle version a perdu une capacité de détection que possédait l’ancienne.",
+        "L’exercice a cessé de produire des événements.",
+        "La requête est prête à être mise en service."
       ],
       "correct": [
         0
       ],
       "feedback": [
-        "Comparez à étiquettes et jeux identiques.",
-        "Les étiquettes contredisent cette idée.",
-        "La syntaxe seule ne garantit pas la couverture."
+        "Cette perte de détection sur les mêmes exemples constitue une régression.",
+        "Les événements de l’exercice figurent toujours dans les données de test.",
+        "Une syntaxe correcte garantit que l’outil comprend la requête. Il faut aussi vérifier ce qu’elle trouve."
       ]
     }
   ],
@@ -371,7 +371,7 @@
     {
       "lesson": "m09-l01",
       "term": "Triage",
-      "definition": "Priorisation d’un signal en vue de la prochaine décision de l’analyste.",
+      "definition": "Le triage consiste à examiner les alertes pour décider lesquelles traiter en premier et quelle vérification mener ensuite.",
       "aliases": [
         "SOC alert"
       ],
@@ -382,7 +382,7 @@
     {
       "lesson": "m09-l01",
       "term": "Enrichissement",
-      "definition": "Ajout d’un contexte délimité et sourcé à un événement.",
+      "definition": "Vous enrichissez une alerte lorsque vous y ajoutez une information utile provenant d’une source identifiée, par exemple l’affectation d’un poste à une date donnée.",
       "aliases": [
         "context enrichment"
       ],
@@ -393,7 +393,7 @@
     {
       "lesson": "m09-l02",
       "term": "IOC",
-      "definition": "Indice observable associé à une activité potentiellement suspecte.",
+      "definition": "Un indicateur de compromission (IOC) est un indice à vérifier, comme un domaine associé à une activité suspecte. Sa présence seule ne prouve pas une intrusion.",
       "aliases": [
         "indicator of compromise"
       ],
@@ -404,7 +404,7 @@
     {
       "lesson": "m09-l02",
       "term": "TTP",
-      "definition": "Objectifs, méthodes et modalités concrètes de mise en œuvre.",
+      "definition": "Les tactiques, techniques et procédures (TTP) décrivent le but recherché, la méthode employée et la manière concrète de l’appliquer.",
       "aliases": [
         "tactics techniques procedures"
       ],
@@ -415,7 +415,7 @@
     {
       "lesson": "m09-l03",
       "term": "KQL",
-      "definition": "Langage de requête utilisé pour la chasse avancée chez Microsoft.",
+      "definition": "Le langage de requête Kusto (KQL) permet notamment de filtrer et d’analyser les événements de sécurité dans Microsoft Defender.",
       "aliases": [
         "Kusto Query Language"
       ],
@@ -426,7 +426,7 @@
     {
       "lesson": "m09-l03",
       "term": "CQL",
-      "definition": "Dans ce cours, langage de requête de Falcon LogScale.",
+      "definition": "Dans ce cours, CQL désigne le langage de requête de CrowdStrike. Il sert notamment à filtrer et à regrouper les événements dans Falcon LogScale.",
       "aliases": [
         "CrowdStrike Query Language"
       ],
@@ -437,7 +437,7 @@
     {
       "lesson": "m09-l04",
       "term": "Sigma",
-      "definition": "Format portable de règles de détection événementielle.",
+      "definition": "Sigma est un format qui permet de décrire comment détecter des événements dans des journaux. Un convertisseur adapte ensuite la règle à l’outil utilisé.",
       "aliases": [
         "Sigma rules"
       ],
@@ -448,7 +448,7 @@
     {
       "lesson": "m09-l04",
       "term": "YARA",
-      "definition": "Langage de motifs et de conditions permettant notamment de repérer des fichiers.",
+      "definition": "YARA est un langage qui permet notamment de repérer des fichiers à partir de motifs et de conditions portant sur leur contenu.",
       "aliases": [
         "YARA rules"
       ],

@@ -1,19 +1,19 @@
 {
   "id": "m10",
-  "title": "L’IA pour les CSIRT, les CERT et l’investigation numérique",
-  "description": "Reconstituez un incident à partir de traces contradictoires et justifiez chaque phrase d’une note de relève. Séparez originaux, copies de travail et brouillons produits par l’IA.",
+  "title": "L’IA dans l’investigation numérique et la réponse aux incidents",
+  "description": "Sur une borne en libre-service, une connexion et une écriture de fichier semblent liées. Reconstituez leur chronologie et vérifiez chaque affirmation de l’assistant avant de transmettre vos conclusions.",
   "objectives": [
-    "Préserver le contexte et l’intégrité des preuves pendant l’analyse.",
-    "Lever ou signaler les incertitudes avant de préconiser une action."
+    "Préserver les pièces originales et retracer la création de chaque extrait utilisé par l’assistant.",
+    "Établir ce que les traces permettent de conclure et signaler les incertitudes avant de proposer une intervention."
   ],
   "lessons": [
     {
       "id": "m10-l01",
-      "title": "D’une pièce à un extrait de travail",
+      "title": "Préparer un extrait sans exposer les pièces originales",
       "minutes": 23,
-      "objective": "Concevoir une transmission traçable qui préserve les originaux de tout accès du modèle.",
+      "objective": "Retracer le passage du fichier original à la note de l’assistant en réservant au modèle le seul extrait autorisé.",
       "concepts": [
-        "DFIR",
+        "investigation numérique",
         "chaîne de conservation",
         "copie de travail"
       ],
@@ -27,50 +27,50 @@
         {
           "id": "m10-l01-q1",
           "lesson": "m10-l01",
-          "prompt": "L’empreinte de W8 correspond à la référence fiable de E8. Que peut conclure S ?",
+          "prompt": "L’empreinte numérique de la copie W8 correspond à l’empreinte de référence du fichier original E8. Que pouvez-vous en conclure ?",
           "options": [
-            "L’horloge du capteur était exacte.",
-            "Le contrôle étaye l’intégrité de la copie.",
-            "L’export contient tous les événements."
+            "L’horloge du capteur indiquait l’heure exacte.",
+            "Cette comparaison confirme que la copie a conservé le contenu du fichier d’origine.",
+            "Le fichier d’origine contient tous les événements."
           ],
           "correct": [
             1
           ],
           "feedback": [
-            "Une comparaison d’octets ne contrôle pas l’horloge.",
-            "Il compare le contenu à une référence.",
-            "L’exhaustivité exige une autre vérification."
+            "Une copie fidèle peut contenir des heures erronées si le capteur était mal réglé.",
+            "Le contrôle compare le contenu de W8 à celui de la référence fiable E8.",
+            "Si l’original était incomplet, la copie le sera aussi."
           ]
         },
         {
           "id": "m10-l01-q2",
           "lesson": "m10-l01",
-          "prompt": "Quels détails aident à interpréter un résultat d’artefact vide ?",
+          "prompt": "Une collecte effectuée avec Velociraptor ne renvoie aucune trace. Quelles informations vous aident à déterminer si la collecte a fonctionné ?",
           "options": [
-            "Erreurs de collecte",
-            "Longueur du brouillon",
-            "Versions de la définition et du client"
+            "Les erreurs signalées pendant la collecte.",
+            "Le nombre de mots de la synthèse de l’assistant.",
+            "Les versions de la définition de collecte et du logiciel installé sur le poste."
           ],
           "correct": [
             0,
             2
           ],
           "feedback": [
-            "Un échec peut masquer des traces.",
-            "Elle ne teste pas la collecte.",
-            "La compatibilité influe sur l’interprétation."
+            "Une erreur peut expliquer pourquoi aucune ligne n’a été renvoyée.",
+            "La longueur d’une synthèse ne renseigne pas sur la réussite de la collecte.",
+            "Une incompatibilité entre ces versions peut empêcher la collecte."
           ]
         }
       ]
     },
     {
       "id": "m10-l02",
-      "title": "Reconstituer une chronologie sans inventer d’ordre",
+      "title": "Dans quel ordre les événements ont-ils eu lieu ?",
       "minutes": 26,
-      "objective": "Normaliser les horodatages et reconnaître quand l’incertitude empêche d’établir l’ordre.",
+      "objective": "Convertir les heures en UTC et calculer si la marge d’erreur des horloges permet d’établir l’ordre des événements.",
       "concepts": [
-        "UTC",
-        "décalage d’horloge",
+        "heure UTC",
+        "erreur d’horloge",
         "heure de l’événement"
       ],
       "sources": [
@@ -82,50 +82,50 @@
         {
           "id": "m10-l02-q1",
           "lesson": "m10-l02",
-          "prompt": "Que fait to_utc avec 2026-04-04T10:00:04 ?",
+          "prompt": "La fonction to_utc exige que l’heure comporte un décalage explicite par rapport à UTC, par exemple +02:00 ou Z. Que fait-elle de la valeur 2026-04-04T10:00:04 ?",
           "options": [
-            "Déclenche une erreur",
-            "Utilise l’heure locale",
-            "Renvoie 08 h UTC"
+            "Elle signale une erreur.",
+            "Elle suppose que la valeur est en heure locale.",
+            "Elle renvoie une heure proche de 08 h UTC."
           ],
           "correct": [
             0
           ],
           "feedback": [
-            "Il manque le décalage.",
-            "Le contrôle explicite l’empêche.",
-            "Aucun +02:00 n’est fourni."
+            "Aucun décalage ne suit les secondes. La fonction refuse cette valeur.",
+            "Le contrôle du décalage empêche de choisir un fuseau par défaut.",
+            "Il faudrait connaître un décalage de +02:00 pour retrancher deux heures."
           ]
         },
         {
           "id": "m10-l02-q2",
           "lesson": "m10-l02",
-          "prompt": "Que signifie le chevauchement des intervalles de S1 et F7 ?",
+          "prompt": "Compte tenu des erreurs d’horloge, la connexion S1 a pu avoir lieu de 07:59:59 à 08:00:09 et l’écriture F7 de 08:00:02 à 08:00:10. Que pouvez-vous en conclure ?",
           "options": [
-            "Les événements ont été simultanés.",
-            "S1 a provoqué F7.",
-            "Ces heures seules ne suffisent pas à établir l’ordre."
+            "Les deux événements se sont produits au même instant.",
+            "La connexion a provoqué l’écriture.",
+            "Ces heures ne suffisent pas à établir l’ordre des deux événements."
           ],
           "correct": [
             2
           ],
           "feedback": [
-            "Plusieurs ordres restent possibles.",
-            "Les heures ne prouvent aucun lien.",
-            "Chaque événement peut avoir précédé l’autre."
+            "Une simultanéité est possible, mais les événements ont aussi pu survenir à des heures différentes.",
+            "Pour établir ce lien, il faudrait des éléments supplémentaires sur la session et le programme utilisé.",
+            "Les intervalles se chevauchent. Chacun des événements a pu précéder l’autre."
           ]
         }
       ]
     },
     {
       "id": "m10-l03",
-      "title": "Examiner un résumé convaincant",
+      "title": "Confronter un résumé aux traces disponibles",
       "minutes": 26,
-      "objective": "Classer les affirmations en observations, déductions, contradictions ou propos sans fondement.",
+      "objective": "Classer chaque affirmation selon qu’elle décrit une observation, propose une déduction, contredit les traces ou manque de preuves.",
       "concepts": [
-        "corrélation",
-        "hypothèse",
-        "contradiction"
+        "corrélation des événements",
+        "hypothèses",
+        "contradictions"
       ],
       "sources": [
         "c-forensic",
@@ -136,50 +136,50 @@
         {
           "id": "m10-l03-q1",
           "lesson": "m10-l03",
-          "prompt": "Comment classer « G5 montre un transfert réussi » ?",
+          "prompt": "Le journal G5 indique que la passerelle a refusé une requête vers archive.example. L’assistant écrit que G5 confirme la réussite du transfert. Comment qualifier cette phrase ?",
           "options": [
-            "Observation",
-            "Contradiction",
-            "Déduction vérifiée"
+            "Elle reprend une observation du journal.",
+            "Elle contredit le journal.",
+            "Elle présente une déduction vérifiée."
           ],
           "correct": [
             1
           ],
           "feedback": [
-            "La destination seule ne prouve aucun succès.",
-            "La requête citée a été refusée.",
-            "Le verbe inverse le résultat."
+            "Le journal mentionne la destination, mais il consigne un refus.",
+            "Le résumé présente comme réussie une requête que la passerelle a refusée.",
+            "Aucun élément de G5 ne permet de déduire que le transfert a réussi."
           ]
         },
         {
           "id": "m10-l03-q2",
           "lesson": "m10-l03",
-          "prompt": "Et si S1 et F7 utilisent des numérotations de session indépendantes ?",
+          "prompt": "Deux systèmes numérotent leurs sessions indépendamment. Le premier mentionne la session 31 et le second la session 44. Comment savoir s’il s’agit de la même session ?",
           "options": [
-            "Chercher une correspondance fiable",
-            "En déduire deux personnes distinctes",
-            "Rapprocher les heures les plus proches"
+            "Chercher une correspondance fiable entre les identifiants des deux systèmes.",
+            "Conclure que deux personnes distinctes ont utilisé les sessions.",
+            "Associer les événements dont les heures sont les plus proches."
           ],
           "correct": [
             0
           ],
           "feedback": [
-            "Les identifiants ne sont pas directement comparables.",
-            "Aucun référentiel ne suffit à identifier une personne.",
-            "La proximité seule ne prouve pas la session."
+            "Il faut d’abord comprendre comment les deux systèmes identifient les sessions.",
+            "Deux numéros différents ne permettent pas d’identifier les personnes concernées.",
+            "Deux sessions distinctes peuvent être actives en même temps."
           ]
         }
       ]
     },
     {
       "id": "m10-l04",
-      "title": "Un rapport au service de la décision",
+      "title": "Préparer une note pour le responsable d’incident",
       "minutes": 21,
-      "objective": "Distinguer conseil de l’analyste, confinement autorisé et communication.",
+      "objective": "Distinguer ce que l’analyste peut recommander, qui peut autoriser l’isolement et qui peut diffuser un message.",
       "concepts": [
-        "procédure",
+        "procédure d’intervention",
         "confinement",
-        "escalade"
+        "signalement"
       ],
       "sources": [
         "c-ir",
@@ -190,46 +190,46 @@
         {
           "id": "m10-l04-q1",
           "lesson": "m10-l04",
-          "prompt": "P3 exige une escalade pour les actifs critiques. La criticité est inconnue. Que proposer ?",
+          "prompt": "Une procédure impose de prévenir le responsable d’incident si les journaux d’un équipement critique cessent de remonter sans explication. La collecte est interrompue et vous ignorez si la borne est critique. Que recommander ?",
           "options": [
-            "Criticité confirmée",
-            "Clôturer le dossier",
-            "Vérifier la criticité et signaler la lacune"
+            "Confirmer que la borne est critique.",
+            "Clôturer le dossier.",
+            "Signaler l’interruption et vérifier si la borne est classée comme critique."
           ],
           "correct": [
             2
           ],
           "feedback": [
-            "L’exercice ne fournit pas ce fait.",
-            "Le périmètre incertain exige un examen.",
-            "La condition prévue reste explicite."
+            "Le classement de la borne reste à vérifier.",
+            "Vous ne savez pas encore si la procédure impose une intervention du responsable.",
+            "Vous rendez visible le problème et précisez quelle condition vérifier pour appliquer la procédure."
           ]
         },
         {
           "id": "m10-l04-q2",
           "lesson": "m10-l04",
-          "prompt": "Qui peut approuver l’isolement dans cet exemple ?",
+          "prompt": "La procédure réserve les décisions de confinement au responsable d’incident. Un modèle de langage peut la consulter et rédiger une note. Qui peut autoriser l’isolement d’une borne ?",
           "options": [
-            "Le modèle qui consulte P3",
-            "Le responsable d’incident désigné"
+            "Le modèle qui a retrouvé la procédure.",
+            "Le responsable d’incident désigné."
           ],
           "correct": [
             1
           ],
           "feedback": [
-            "Lire la procédure ne donne aucun pouvoir.",
-            "Cette décision lui est explicitement attribuée."
+            "Consulter une procédure ne donne aucun droit d’intervention.",
+            "L’isolement est une mesure de confinement. La procédure en confie la décision à ce responsable."
           ]
         }
       ]
     },
     {
       "id": "m10-l05",
-      "title": "Atelier • rectifier une note après réception de nouveaux éléments",
+      "title": "Atelier · Rectifier une note déjà diffusée",
       "minutes": 30,
-      "objective": "Préparer un rectificatif versionné qui conserve preuves, destinataires et questions ouvertes.",
+      "objective": "Rédiger une nouvelle version qui cite les pièces vérifiées et suivre sa réception sans perdre l’historique ni les questions en suspens.",
       "concepts": [
-        "conservation",
+        "conservation des pièces",
         "rectificatif",
         "indépendance des sources"
       ],
@@ -243,38 +243,38 @@
         {
           "id": "m10-l05-q1",
           "lesson": "m10-l05",
-          "prompt": "Un tableau de bord reprend l’événement de démarrage de l’ordonnanceur. Combien d’origines indépendantes ?",
+          "prompt": "Le logiciel qui lance les sauvegardes enregistre le démarrage d’une tâche. Le tableau de bord reprend cet enregistrement. Combien de sources indépendantes attestent le démarrage ?",
           "options": [
-            "Deux",
-            "Une",
-            "Aucune"
+            "Deux sources.",
+            "Une source.",
+            "Aucune source."
           ],
           "correct": [
             1
           ],
           "feedback": [
-            "Deux interfaces peuvent reprendre un même événement.",
-            "Le tableau de bord dépend de la trace de l’ordonnanceur.",
-            "L’ordonnanceur fournit une observation."
+            "Les deux affichages reposent sur le même enregistrement.",
+            "Seul le logiciel de sauvegarde a observé le démarrage. Le tableau de bord relaie son information.",
+            "Le logiciel a bien consigné une tentative de sauvegarde."
           ]
         },
         {
           "id": "m10-l05-q2",
           "lesson": "m10-l05",
-          "prompt": "Un nouvel export vérifié contredit une note approuvée. Quelles étapes renforcent la traçabilité ?",
+          "prompt": "Un nouvel export vérifié contredit une note déjà approuvée et diffusée. Quelles mesures permettent de retracer la correction ?",
           "options": [
-            "Marquer l’ancienne note comme remplacée",
-            "Écraser l’approbation initiale",
-            "Suivre les accusés de réception du rectificatif validé"
+            "Marquer l’ancienne note comme remplacée et la relier à la nouvelle version.",
+            "Effacer la première approbation au profit de la nouvelle.",
+            "Suivre les accusés de réception du rectificatif validé."
           ],
           "correct": [
             0,
             2
           ],
           "feedback": [
-            "Cela préserve l’historique de décision.",
-            "Cela efface qui a approuvé quoi.",
-            "Cela aide à repérer les destinataires qui s’appuient encore sur l’ancienne conclusion."
+            "On peut ainsi retrouver ce que les équipes ont reçu à chaque étape.",
+            "Vous perdriez la trace de la personne qui a approuvé la première version.",
+            "Vous pourrez relancer les destinataires qui n’ont pas confirmé avoir reçu la correction."
           ]
         }
       ]
@@ -284,90 +284,90 @@
     {
       "id": "m10-q1",
       "lesson": "m10-l01",
-      "prompt": "L’empreinte de D8 diffère après expurgation. Que consigner ?",
+      "prompt": "Vous retirez des données sensibles d’une copie du fichier E8 pour produire un extrait D8. Son empreinte diffère de celle de l’original. Comment documenter ce résultat ?",
       "options": [
-        "Remplacer l’empreinte de E8",
-        "Conclure à une altération malveillante",
-        "Conserver les deux empreintes et la transformation"
+        "Remplacer l’empreinte de référence de E8 par celle de D8.",
+        "Conclure que quelqu’un a falsifié le dossier.",
+        "Conserver les deux empreintes et décrire la création de l’extrait."
       ],
       "correct": [
         2
       ],
       "feedback": [
-        "Cela détruirait la référence initiale.",
-        "L’expurgation modifie volontairement les octets.",
-        "L’extrait doit avoir sa propre traçabilité."
+        "Il faut garder la référence initiale pour pouvoir vérifier le fichier original.",
+        "Le retrait volontaire de données suffit à expliquer le changement d’empreinte.",
+        "Chaque empreinte permet de vérifier un fichier distinct. La méthode consignée explique le passage de l’un à l’autre."
       ]
     },
     {
       "id": "m10-q2",
       "lesson": "m10-l02",
-      "prompt": "Un collecteur reçoit une trace à 08 h 03. Cela date-t-il la connexion ?",
+      "prompt": "Un collecteur reçoit à 08 h 03 une ligne de journal qui décrit une connexion. Cette heure permet-elle de dater la connexion ?",
       "options": [
-        "Non, vérifiez l’horloge de l’événement séparément.",
-        "Oui, l’heure la plus précise prime."
+        "Non, il faut vérifier l’heure enregistrée à la source et l’horloge qui l’a produite.",
+        "Oui, il suffit de choisir l’heure de réception si elle est plus précise."
       ],
       "correct": [
         0
       ],
       "feedback": [
-        "La réception peut être tardive.",
-        "La précision ne désigne pas le bon événement."
+        "La ligne de journal a pu être transmise avec retard.",
+        "Même très précise, l’heure de réception décrit l’arrivée de la ligne chez le collecteur."
       ]
     },
     {
       "id": "m10-q3",
       "lesson": "m10-l03",
-      "prompt": "Quelles affirmations résistent à l’examen de G5 refus et G6 flux indisponible ?",
+      "prompt": "G5 indique qu’une passerelle a refusé une requête. G6 signale ensuite huit minutes sans journaux de cette passerelle. Quelles conclusions sont justifiées ?",
       "options": [
-        "Tous les canaux sont bloqués",
-        "Une requête a été refusée",
-        "La visibilité était limitée"
+        "Tous les moyens de transfert ont été bloqués.",
+        "Une requête a été refusée.",
+        "Pendant huit minutes, l’équipe manquait d’informations sur le trafic de la passerelle."
       ],
       "correct": [
         1,
         2
       ],
       "feedback": [
-        "Une seule passerelle est couverte.",
-        "G5 l’étaye directement.",
-        "G6 indique une lacune de couverture."
+        "G5 décrit une seule requête sur une seule passerelle.",
+        "Le refus figure explicitement dans G5.",
+        "G6 signale une interruption de collecte. Le trafic a pu continuer entre-temps."
       ]
     },
     {
       "id": "m10-q4",
       "lesson": "m10-l03",
-      "prompt": "Deux notes générées répètent la même affirmation de S1. Combien de traces indépendantes l’étayent ?",
+      "prompt": "Deux notes rédigées par un assistant citent la même ligne S1 et aucune autre source pour justifier une affirmation. Combien de traces indépendantes l’étayent ?",
       "options": [
-        "Trois",
-        "Une",
-        "Deux"
+        "Trois traces.",
+        "Une trace.",
+        "Deux traces."
       ],
       "correct": [
         1
       ],
       "feedback": [
-        "Les notes sont dérivées.",
-        "Les deux renvoient à S1.",
-        "Deux générations n’ajoutent aucune observation."
+        "Les notes interprètent la ligne d’origine. Elles n’ajoutent aucune observation.",
+        "Les deux notes reposent uniquement sur S1.",
+        "Générer deux notes ne crée pas une seconde source."
       ]
     },
     {
       "id": "m10-q5",
       "lesson": "m10-l04",
-      "prompt": "Un brouillon exact contient des identifiants de compte à diffusion restreinte. Que faire ?",
+      "prompt": "Vous avez vérifié tous les faits d’une note, mais les identifiants de compte qu’elle contient sont à diffusion restreinte. Que faire avant l’envoi ?",
       "options": [
-        "L’envoyer car les faits sont vérifiés",
-        "Laisser le modèle choisir les destinataires",
-        "Minimiser et obtenir une validation adaptée au public"
+        "Envoyer la note telle quelle puisque les faits sont exacts.",
+        "Laisser le modèle choisir les destinataires.",
+        "Retirer les données inutiles et faire valider la version destinée à ce public."
       ],
       "correct": [
         2
       ],
       "feedback": [
-        "L’exactitude ne vaut pas autorisation.",
-        "Ce choix relève de la politique de diffusion.",
-        "Le contenu et les droits des destinataires comptent."
+        "L’exactitude des faits ne donne pas aux destinataires le droit de consulter les identifiants.",
+        "Les règles de diffusion précisent qui peut recevoir ces informations.",
+        "La validation doit porter à la fois sur les informations nécessaires et sur les droits des destinataires."
       ]
     }
   ],
@@ -375,7 +375,7 @@
     {
       "lesson": "m10-l01",
       "term": "DFIR",
-      "definition": "Examen des traces numériques au service de la réponse aux incidents.",
+      "definition": "L’investigation numérique et la réponse aux incidents (DFIR) associent l’examen des traces numériques aux décisions à prendre pour traiter un incident.",
       "aliases": [
         "digital forensics and incident response"
       ],
@@ -386,7 +386,7 @@
     {
       "lesson": "m10-l01",
       "term": "Chaîne de conservation",
-      "definition": "Historique traçable de la détention et de la manipulation des pièces.",
+      "definition": "La chaîne de conservation retrace qui a détenu, transféré ou modifié chaque pièce du dossier, à quel moment et dans quelles conditions.",
       "aliases": [
         "custody log"
       ],
@@ -397,7 +397,7 @@
     {
       "lesson": "m10-l02",
       "term": "Décalage d’horloge",
-      "definition": "Dans cet exercice, écart entre les heures indiquées au même instant.",
+      "definition": "Le décalage d’horloge est l’écart entre les heures affichées au même instant par deux horloges une fois les heures exprimées dans le même fuseau.",
       "aliases": [
         "clock offset"
       ],
@@ -408,7 +408,7 @@
     {
       "lesson": "m10-l02",
       "term": "Heure de l’événement",
-      "definition": "Heure attribuée au fait, distincte de sa réception.",
+      "definition": "L’heure de l’événement indique quand un fait s’est produit selon la source. Le collecteur peut recevoir le journal plus tard.",
       "aliases": [
         "event timestamp"
       ],
@@ -419,7 +419,7 @@
     {
       "lesson": "m10-l03",
       "term": "Corrélation",
-      "definition": "Rapprochement d’observations par attributs communs en examinant les autres explications.",
+      "definition": "La corrélation consiste à rapprocher des événements à partir d’éléments communs, comme un identifiant de session, puis à vérifier les autres explications possibles.",
       "aliases": [
         "event correlation"
       ],
@@ -430,7 +430,7 @@
     {
       "lesson": "m10-l04",
       "term": "Procédure d’intervention",
-      "definition": "Étapes et pouvoirs de décision approuvés pour une catégorie d’incidents.",
+      "definition": "Une procédure d’intervention précise les étapes à suivre face à un type d’incident et les personnes habilitées à prendre chaque décision.",
       "aliases": [
         "response procedure"
       ],

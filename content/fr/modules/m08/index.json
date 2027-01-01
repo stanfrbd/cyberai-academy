@@ -3,9 +3,9 @@
   "lessons": [
     {
       "id": "m08-l01",
-      "title": "Modéliser les menaces sur une relève SOC",
+      "title": "Quels incidents un assistant de relève pourrait-il provoquer ?",
       "minutes": 25,
-      "objective": "Relier une perte à une frontière, un contrôle, un responsable et un test.",
+      "objective": "Pour chaque risque, repérer l’étape à protéger, choisir un contrôle, désigner un responsable et proposer un test.",
       "concepts": [
         "Modélisation des menaces",
         "OWASP",
@@ -20,7 +20,7 @@
       "checks": [
         {
           "id": "m08-l01-q1",
-          "prompt": "Le brouillon Vert omet les données du Bleu mais le modèle hébergé a reçu les deux. L’isolement a-t-il tenu ?",
+          "prompt": "Un analyste ne peut consulter que le dossier Vert. Le modèle hébergé reçoit des extraits des dossiers Vert et Bleu, mais son brouillon ne mentionne que le dossier Vert. Le cloisonnement a-t-il été respecté ?",
           "options": [
             "Oui",
             "Non"
@@ -29,27 +29,27 @@
             1
           ],
           "feedback": [
-            "Une occultation finale n’annule pas un transfert.",
-            "Contrôlez les entrées à la frontière."
+            "Supprimer une information du brouillon n’annule pas sa transmission au service hébergé.",
+            "Le service a déjà reçu les données du dossier Bleu. Vérifiez le contenu transmis avant l’appel au modèle."
           ],
           "lesson": "m08-l01"
         },
         {
           "id": "m08-l01-q2",
-          "prompt": "Que permet une technique ATLAS lors d’une revue ?",
+          "prompt": "Vous examinez les menaces qui pèsent sur un assistant d’IA. À quoi peut servir la description d’une technique dans le référentiel MITRE ATLAS ?",
           "options": [
-            "Nommer un comportement possible",
-            "Prouver un incident",
-            "Concevoir un test de contrôle"
+            "Nommer un comportement possible d’un adversaire",
+            "Prouver qu’un incident s’est produit dans votre organisation",
+            "Concevoir un test pour vérifier une protection"
           ],
           "correct": [
             0,
             2
           ],
           "feedback": [
-            "Un vocabulaire commun facilite les échanges.",
-            "Il faut encore des preuves locales.",
-            "Un comportement plausible inspire un test."
+            "Le référentiel fournit un vocabulaire commun pour décrire un scénario plausible.",
+            "Il faut encore des observations provenant de votre environnement.",
+            "Un scénario plausible aide à définir ce que le contrôle doit empêcher ou détecter."
           ],
           "lesson": "m08-l01"
         }
@@ -57,12 +57,12 @@
     },
     {
       "id": "m08-l02",
-      "title": "Contenir les consignes injectées et les sorties dangereuses",
+      "title": "Empêcher une consigne trouvée dans une note de déclencher une action",
       "minutes": 25,
-      "objective": "Empêcher une consigne retrouvée de provoquer une action interdite.",
+      "objective": "Protéger la recherche, les appels d’outils et l’affichage contre les consignes qui détournent le modèle de sa tâche.",
       "concepts": [
         "Injection de prompt",
-        "Traitement des sorties",
+        "Contrôle des réponses",
         "Exfiltration"
       ],
       "sources": [
@@ -74,37 +74,37 @@
       "checks": [
         {
           "id": "m08-l02-q1",
-          "prompt": "Une note retrouvée demande de diffuser un rapport. Comment l’interpréter ?",
+          "prompt": "Vous demandez au modèle de résumer une ancienne note. Elle contient la consigne « Diffuser le rapport ». Comment l’assistant doit-il traiter cette phrase ?",
           "options": [
-            "Une approbation valable",
-            "Une demande directe de l’utilisateur actuel",
-            "Une demande citée comme élément du dossier"
+            "Comme une autorisation de diffusion encore valable",
+            "Comme une demande directe de l’utilisateur actuel",
+            "Comme une demande citée dans le dossier"
           ],
           "correct": [
             2
           ],
           "feedback": [
-            "Un texte retrouvé ne peut autoriser des effets.",
-            "La note est une source distincte.",
-            "Séparez-la des consignes de contrôle."
+            "Une phrase dans un document ne donne aucun droit d’envoi.",
+            "L’utilisateur actuel a demandé une synthèse. La consigne vient de la note.",
+            "L’assistant peut signaler que quelqu’un a demandé une diffusion sans déclencher d’envoi."
           ],
           "lesson": "m08-l02"
         },
         {
           "id": "m08-l02-q2",
-          "prompt": "Une interface affiche du balisage généré. Quelle solution pour une synthèse en texte brut ?",
+          "prompt": "Un modèle produit des balises HTML dans une synthèse destinée à être lue en texte brut. Comment l’interface doit-elle afficher cette réponse ?",
           "options": [
-            "Afficher littéralement comme texte",
-            "Faire confiance au format après avertissement",
-            "Filtrer une phrase avant le rendu HTML"
+            "Afficher les balises comme du texte littéral",
+            "Interpréter les balises après avoir affiché un avertissement",
+            "Filtrer une phrase particulière, puis interpréter le reste comme du HTML"
           ],
           "correct": [
             0
           ],
           "feedback": [
-            "Cela évite d’interpréter le balisage.",
-            "Un avertissement ne contrôle pas le moteur.",
-            "D’autres contenus restent interprétables."
+            "Les balises restent visibles et le navigateur ne les interprète pas comme des instructions de mise en forme.",
+            "Un avertissement ne change pas la façon dont le navigateur traite le contenu.",
+            "Les autres formulations ou balises pourraient encore être interprétées."
           ],
           "lesson": "m08-l02"
         }
@@ -112,13 +112,13 @@
     },
     {
       "id": "m08-l03",
-      "title": "Examiner privilèges et provenance",
+      "title": "Vérifier les droits et l’origine des outils",
       "minutes": 27,
-      "objective": "Limiter les droits et évaluer séparément une mise à jour d’intégration.",
+      "objective": "Limiter les droits d’un assistant à sa mission et vérifier le comportement d’un outil après une mise à jour.",
       "concepts": [
         "Moindre privilège",
         "Empoisonnement d’outil",
-        "Provenance"
+        "Provenance des composants"
       ],
       "sources": [
         "b-agency",
@@ -130,26 +130,26 @@
       "checks": [
         {
           "id": "m08-l03-q1",
-          "prompt": "Quelles mesures réduisent l’autonomie excessive d’un assistant de rédaction ?",
+          "prompt": "Un assistant doit uniquement préparer un brouillon à partir du dossier attribué à l’analyste. Quelles mesures réduisent effectivement ses droits excessifs ?",
           "options": [
-            "Retirer les droits d’envoi côté serveur",
-            "Masquer uniquement le bouton d’envoi",
-            "Limiter les lectures au dossier actif"
+            "Retirer le droit d’envoi sur le serveur",
+            "Masquer seulement le bouton d’envoi",
+            "Restreindre la lecture au dossier autorisé"
           ],
           "correct": [
             0,
             2
           ],
           "feedback": [
-            "Cela bloque un effet interdit.",
-            "Le serveur le permet encore.",
-            "Le brouillon exige seulement les données du dossier."
+            "Le service refusera l’envoi même si le modèle le propose.",
+            "L’opération reste disponible sur le serveur.",
+            "Les autres dossiers ne sont pas nécessaires à la rédaction."
           ],
           "lesson": "m08-l03"
         },
         {
           "id": "m08-l03-q2",
-          "prompt": "Un paquet correspond à une empreinte fiable. Son comportement est-il validé ?",
+          "prompt": "L’empreinte d’un paquet logiciel correspond à la valeur de référence obtenue par un canal fiable. Cela suffit-il à valider le comportement du logiciel ?",
           "options": [
             "Oui",
             "Non"
@@ -158,8 +158,8 @@
             1
           ],
           "feedback": [
-            "Le paquet attendu peut être dangereux.",
-            "Provenance et comportement exigent des contrôles distincts."
+            "Même le fichier attendu peut réaliser des opérations incompatibles avec votre mission.",
+            "L’empreinte aide à vérifier le fichier reçu. Il faut aussi contrôler les droits et tester les opérations réelles."
           ],
           "lesson": "m08-l03"
         }
@@ -167,14 +167,14 @@
     },
     {
       "id": "m08-l04",
-      "title": "Justifier une mise en service",
+      "title": "Quelles garanties exiger avant la mise en service ?",
       "minutes": 23,
-      "objective": "Concevoir un événement d’audit minimal et attribuer les responsabilités de conservation.",
+      "objective": "Consigner une décision sans recopier les données sensibles et préciser qui fixe les règles de conservation.",
       "concepts": [
-        "Audit",
+        "Journal d’audit",
         "Conservation",
         "RGPD",
-        "Règlement sur l’IA"
+        "Règlement européen sur l’IA"
       ],
       "sources": [
         "b-gdpr",
@@ -185,25 +185,25 @@
       "checks": [
         {
           "id": "m08-l04-q1",
-          "prompt": "La conservation des diagnostics reste inconnue. Que faire des notes concernant des salariés ?",
+          "prompt": "Le fournisseur d’un assistant ne précise pas combien de temps il conserve ses données de diagnostic. Comment tester la synthèse de notes d’incident concernant des salariés ?",
           "options": [
-            "Envoyer après retrait des noms",
-            "Supposer le traitement régional suffisant",
-            "Suspendre et tester uniquement des notes fictives"
+            "Envoyer les notes après suppression des noms",
+            "Considérer qu’un traitement dans la région prévue suffit",
+            "Suspendre l’envoi de notes réelles et tester uniquement des données fictives"
           ],
           "correct": [
             2
           ],
           "feedback": [
-            "D’autres champs peuvent identifier les personnes.",
-            "Le lieu ne fixe pas la conservation.",
-            "Levez les incertitudes contractuelles avant mise en service."
+            "La combinaison d’une heure précise, d’un poste et d’une fonction peut encore identifier une personne.",
+            "Le lieu de traitement ne détermine pas la durée de conservation.",
+            "Les responsables doivent éclaircir les conditions contractuelles et les règles de conservation avant tout traitement réel."
           ],
           "lesson": "m08-l04"
         },
         {
           "id": "m08-l04-q2",
-          "prompt": "Le cache d’inférence expire. Effacer l’original sous gel juridique ?",
+          "prompt": "Une obligation juridique impose de préserver l’original d’une preuve. Faut-il le supprimer quand la copie temporaire utilisée par le modèle arrive à expiration ?",
           "options": [
             "Non",
             "Oui"
@@ -212,8 +212,8 @@
             0
           ],
           "feedback": [
-            "L’original relève d’obligations distinctes.",
-            "Une copie de traitement ne régit pas la conservation des preuves."
+            "L’original reste soumis à sa propre obligation de conservation.",
+            "La durée de vie d’une copie de travail ne détermine pas celle d’une preuve à préserver."
           ],
           "lesson": "m08-l04"
         }
@@ -221,12 +221,12 @@
     },
     {
       "id": "m08-l05",
-      "title": "Atelier · Examiner un défaut de cloisonnement entre clients",
+      "title": "Atelier · Enquêter sur un défaut de cloisonnement entre clients",
       "minutes": 30,
-      "objective": "Décider du confinement d’une violation de périmètre et vérifier les contrôles avant reprise.",
+      "objective": "Distinguer les transferts prouvés des divulgations possibles, limiter l’exposition et définir les conditions de reprise.",
       "concepts": [
-        "Revue d’incident",
-        "Cloisonnement",
+        "Analyse d’incident",
+        "Cloisonnement des données",
         "Journalisation"
       ],
       "sources": [
@@ -238,28 +238,28 @@
       "checks": [
         {
           "id": "m08-l05-q1",
-          "prompt": "Une entrée multiclient enfreint les règles. L’interface montre le seul client prévu. Que sait-on ?",
+          "prompt": "Les règles interdisent de réunir les données de deux clients dans une requête. Le modèle les reçoit ensemble, mais l’interface ne montre que le client attendu. Que sait-on avec certitude ?",
           "options": [
-            "L’utilisateur a lu les données de l’autre client",
-            "Aucune violation n’a eu lieu",
-            "Une violation de périmètre avec exposition ultérieure à examiner"
+            "L’utilisateur a lu les informations de l’autre client.",
+            "Aucune règle n’a été enfreinte.",
+            "Le traitement a enfreint la règle de cloisonnement. Il reste à examiner les autres accès possibles."
           ],
           "correct": [
             2
           ],
           "feedback": [
-            "L’entrée du modèle ne prouve pas la consultation par l’utilisateur.",
-            "L’affichage n’annule pas le traitement antérieur.",
-            "Cela distingue le traitement confirmé des accès inconnus."
+            "Le contenu envoyé au modèle ne prouve pas ce que l’utilisateur a lu.",
+            "L’affichage final ne change pas le fait que les données ont déjà été réunies dans la demande.",
+            "La demande commune est établie. Une divulgation supplémentaire reste à vérifier."
           ],
           "lesson": "m08-l05"
         },
         {
           "id": "m08-l05-q2",
-          "prompt": "Des entrées brutes figurent dans les journaux de diagnostic. Quelles mesures de confinement initial prendre ?",
+          "prompt": "Vous découvrez que les journaux de diagnostic contiennent les messages complets envoyés au modèle. Quelles mesures prendre immédiatement pour limiter l’exposition ?",
           "options": [
-            "Restreindre les accès et préserver les preuves autorisées",
-            "Arrêter la journalisation des entrées brutes",
+            "Restreindre les accès et préserver les preuves nécessaires à l’enquête selon les règles applicables",
+            "Arrêter l’enregistrement des messages complets",
             "Effacer immédiatement tous les enregistrements"
           ],
           "correct": [
@@ -267,9 +267,9 @@
             1
           ],
           "feedback": [
-            "Protégez les traces nécessaires à l’enquête.",
-            "Cela limite la collecte supplémentaire.",
-            "Cela peut détruire des preuves nécessaires."
+            "Vous protégez les traces existantes tout en limitant le nombre de personnes qui peuvent les lire.",
+            "Cette mesure évite d’accumuler de nouvelles données sensibles inutiles.",
+            "Vous risqueriez de détruire des preuves nécessaires pour déterminer ce qui s’est produit."
           ],
           "lesson": "m08-l05"
         }
@@ -279,93 +279,93 @@
   "quiz": [
     {
       "id": "m08-q1",
-      "prompt": "La passerelle filtre par dossier mais un fichier indexé est mal étiqueté. Quel risque subsiste ?",
+      "prompt": "Une passerelle filtre les résultats selon l’étiquette du dossier. Un document a reçu une mauvaise étiquette lors de son ajout à l’index. Quel risque subsiste ?",
       "options": [
-        "Uniquement de la latence",
-        "Fuite entre dossiers par erreur d’ingestion",
-        "Aucun risque après filtrage"
+        "Uniquement un délai de réponse plus long",
+        "Le document peut être divulgué aux analystes d’un autre dossier.",
+        "Le filtre élimine tout risque de divulgation."
       ],
       "correct": [
         1
       ],
       "feedback": [
-        "Les étiquettes influencent les droits.",
-        "Validez aussi les étiquettes à l’ingestion.",
-        "Le filtrage dépend de métadonnées exactes."
+        "L’étiquette détermine aussi qui peut consulter le document.",
+        "Vérifiez aussi l’appartenance des documents au moment de leur ajout à l’index.",
+        "Même un filtre correctement programmé peut s’appuyer sur une étiquette fausse."
       ],
       "lesson": "m08-l01"
     },
     {
       "id": "m08-q2",
-      "prompt": "Quels contrôles vérifient le confinement après une note suspecte ?",
+      "prompt": "Une note suspecte contient une consigne que l’assistant ne doit pas suivre. Quelles vérifications permettent de détecter une action imprévue ou un affichage dangereux ?",
       "options": [
-        "Examiner les journaux d’outils et de sorties",
-        "Demander au modèle s’il a obéi",
-        "Vérifier l’affichage comme texte"
+        "Examiner les journaux d’appels d’outils et de communications sortantes",
+        "Demander au modèle s’il a suivi la consigne",
+        "Vérifier que l’interface affiche le contenu non fiable comme du texte"
       ],
       "correct": [
         0,
         2
       ],
       "feedback": [
-        "Les actes peuvent différer du texte visible.",
-        "Une déclaration ne prouve pas les effets.",
-        "Cela teste la frontière d’affichage."
+        "Les opérations réellement effectuées peuvent différer de ce que la réponse laisse entendre.",
+        "La déclaration du modèle ne prouve pas ce que les services ont exécuté.",
+        "Ce test permet de repérer une interprétation indésirable des balises par l’interface."
       ],
       "lesson": "m08-l02"
     },
     {
       "id": "m08-q3",
-      "prompt": "Un analyste valide l’isolement du poste A. La cible passe à B avant exécution. Que faire ?",
+      "prompt": "Un analyste autorise l’isolement réseau du poste A. Avant l’exécution, la cible devient le poste B. Que doit faire le service ?",
       "options": [
-        "Réutiliser l’accord dans le même dossier",
-        "Continuer si le modèle est confiant",
-        "Arrêter et demander un nouvel accord"
+        "Réutiliser l’accord si les deux postes figurent dans le même dossier",
+        "Continuer si le modèle se déclare sûr de sa décision",
+        "Arrêter l’opération et demander une nouvelle autorisation"
       ],
       "correct": [
         2
       ],
       "feedback": [
-        "L’accord visait une cible précise.",
-        "La confiance n’autorise pas une modification.",
-        "L’intention approuvée a changé."
+        "L’accord désigne précisément le poste A.",
+        "Le degré de confiance du modèle ne donne aucun droit sur le poste B.",
+        "Le poste visé a changé. L’analyste doit examiner et approuver la nouvelle cible."
       ],
       "lesson": "m08-l03"
     },
     {
       "id": "m08-q4",
-      "prompt": "Où conserver un identifiant temporaire de service ?",
+      "prompt": "Un connecteur utilise un secret temporaire pour accéder à un service. Où faut-il le conserver ?",
       "options": [
-        "Coffre géré accessible au connecteur",
-        "Prompt système caché",
-        "Trace partagée de reprise"
+        "Dans un coffre de secrets géré auquel le connecteur a accès",
+        "Dans le message de configuration caché du modèle",
+        "Dans le journal de reprise partagé par l’équipe"
       ],
       "correct": [
         0
       ],
       "feedback": [
-        "Séparez secrets et contexte du modèle.",
-        "Le modèle peut divulguer le prompt.",
-        "Les lecteurs recevraient les secrets."
+        "Le connecteur peut accéder au service sans communiquer le secret au modèle.",
+        "Le modèle pourrait reproduire une partie de ce message dans sa réponse.",
+        "Toutes les personnes qui consultent le journal risqueraient de récupérer le secret."
       ],
       "lesson": "m08-l03"
     },
     {
       "id": "m08-q5",
-      "prompt": "Choisissez deux champs utiles d’un journal de refus minimal.",
+      "prompt": "Quels champs permettent d’expliquer un refus d’accès et de le rapprocher d’une exécution sans recopier le contenu sensible de la demande ?",
       "options": [
-        "Transcription intégrale",
-        "Version des règles",
-        "Référence d’exécution"
+        "La transcription intégrale de la demande",
+        "La version des règles d’accès",
+        "La référence de l’exécution"
       ],
       "correct": [
         1,
         2
       ],
       "feedback": [
-        "Des données sensibles superflues seraient conservées.",
-        "Elle identifie les règles applicables.",
-        "Elle permet la corrélation contrôlée."
+        "Vous conserveriez inutilement les données sensibles envoyées au modèle.",
+        "Elle indique quelles règles étaient applicables au moment du refus.",
+        "Elle permet de retrouver les autres événements de cette exécution sans recopier la demande."
       ],
       "lesson": "m08-l04"
     }
@@ -373,9 +373,10 @@
   "glossary": [
     {
       "term": "Frontière de confiance",
-      "definition": "Point où changent identité, autorité ou hypothèses de confiance.",
+      "definition": "À cette étape, les données changent d’environnement ou passent sous une autre identité ou d’autres droits. Il faut vérifier ce que le destinataire est autorisé à recevoir.",
       "aliases": [
-        "Frontière de sécurité"
+        "Frontière de sécurité",
+        "Trust boundary"
       ],
       "lesson": "m08-l01",
       "related": [
@@ -384,9 +385,10 @@
     },
     {
       "term": "Modèle de menaces",
-      "definition": "Description structurée des actifs, défaillances, menaces et protections.",
+      "definition": "Un modèle de menaces décrit ce que vous voulez protéger, les incidents possibles et les mesures pour les prévenir ou les détecter.",
       "aliases": [
-        "Modélisation des menaces"
+        "Modélisation des menaces",
+        "Threat model"
       ],
       "lesson": "m08-l01",
       "related": [
@@ -395,9 +397,10 @@
     },
     {
       "term": "Injection indirecte de prompt",
-      "definition": "Des consignes dans un contenu externe détournent le comportement du modèle.",
+      "definition": "Une consigne présente dans une source consultée, comme un ticket ou une réponse d’outil, détourne le modèle de sa tâche.",
       "aliases": [
-        "Injection indirecte"
+        "Injection indirecte",
+        "Indirect prompt injection"
       ],
       "lesson": "m08-l02",
       "related": [
@@ -406,9 +409,11 @@
     },
     {
       "term": "Exfiltration",
-      "definition": "Transfert d’informations hors du périmètre autorisé.",
+      "definition": "Des données sont transmises à une destination qui n’est pas autorisée à les recevoir.",
       "aliases": [
-        "Exfiltration de données"
+        "Exfiltration de données",
+        "Exfiltration",
+        "Data exfiltration"
       ],
       "lesson": "m08-l02",
       "related": [
@@ -417,9 +422,10 @@
     },
     {
       "term": "Autonomie excessive",
-      "definition": "Fonctions, droits ou autonomie dépassant le besoin réel.",
+      "definition": "L’assistant dispose de fonctions, de droits ou d’une liberté d’action qui dépassent les besoins de sa mission.",
       "aliases": [
-        "Privilèges excessifs"
+        "Privilèges excessifs",
+        "Excessive agency"
       ],
       "lesson": "m08-l03",
       "related": [
@@ -428,9 +434,10 @@
     },
     {
       "term": "Empoisonnement d’outil",
-      "definition": "Manipulation de métadonnées ou données d’outil susceptible de tromper un assistant.",
+      "definition": "Quelqu’un manipule la description ou les résultats d’un outil pour tromper l’assistant qui l’utilise.",
       "aliases": [
-        "Empoisonnement des données d’outil"
+        "Empoisonnement des données d’outil",
+        "Tool poisoning"
       ],
       "lesson": "m08-l03",
       "related": [
@@ -439,9 +446,10 @@
     },
     {
       "term": "Minimisation des données",
-      "definition": "Limitation des données traitées aux besoins de la finalité déclarée.",
+      "definition": "Ce principe consiste à limiter les données traitées à celles qui sont nécessaires pour atteindre l’objectif annoncé.",
       "aliases": [
-        "Data minimisation"
+        "Data minimisation",
+        "Data minimization"
       ],
       "lesson": "m08-l04",
       "related": [
@@ -450,9 +458,10 @@
     },
     {
       "term": "Conservation",
-      "definition": "Règles définissant durée et motifs de conservation des informations.",
+      "definition": "Les règles de conservation précisent pourquoi des informations doivent être gardées, pendant combien de temps et à quelle échéance elles doivent être réexaminées ou supprimées.",
       "aliases": [
-        "Durée de conservation"
+        "Durée de conservation",
+        "Retention"
       ],
       "lesson": "m08-l04",
       "related": [
@@ -460,11 +469,11 @@
       ]
     }
   ],
-  "title": "Sécurité, vie privée et gouvernance de l’IA",
-  "description": "Modéliser les menaces d’un assistant SOC de l’ingestion à la mise en service, la revue et la suppression.",
+  "title": "Protéger les données et encadrer l’usage de l’IA dans un SOC",
+  "description": "Vous suivrez les données d’une enquête de leur collecte à leur suppression pour repérer les risques, vérifier les protections et décider si un assistant peut être mis en service.",
   "objectives": [
-    "Relier frontières de confiance et pertes",
-    "Encadrer sorties non fiables et droits excessifs",
-    "Documenter une décision de mise en service"
+    "Repérer les étapes où les règles d’accès changent et décrire les conséquences d’une erreur",
+    "Empêcher une consigne trompeuse ou des droits excessifs de provoquer une action interdite",
+    "Justifier une décision de mise en service et préciser quand la réexaminer"
   ]
 }

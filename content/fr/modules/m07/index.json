@@ -3,13 +3,13 @@
   "lessons": [
     {
       "id": "m07-l01",
-      "title": "Choisir un modèle sous contraintes de données",
+      "title": "Quelles données peuvent quitter votre poste ?",
       "minutes": 21,
-      "objective": "Justifier le déploiement par les fiches de modèles et les flux de données.",
+      "objective": "Justifier un choix de modèle en examinant sa documentation et le trajet des données.",
       "concepts": [
         "Poids ouverts",
         "Fiche de modèle",
-        "Souveraineté"
+        "Souveraineté des données"
       ],
       "sources": [
         "b-qwen",
@@ -20,7 +20,7 @@
       "checks": [
         {
           "id": "m07-l01-q1",
-          "prompt": "Un modèle local transfère ses recherches au cloud. Le traitement est-il entièrement local ?",
+          "prompt": "Un modèle fonctionne sur votre poste, mais envoie ses demandes de recherche à un service en ligne. L’ensemble du traitement reste-t-il local ?",
           "options": [
             "Oui",
             "Non"
@@ -29,27 +29,27 @@
             1
           ],
           "feedback": [
-            "Le trafic des outils déplace aussi des données.",
-            "Cartographiez chaque destination externe."
+            "Les demandes des outils peuvent elles aussi contenir des informations sensibles.",
+            "La recherche transmet des données à un autre système. Identifiez chaque destination avant d’autoriser le traitement."
           ],
           "lesson": "m07-l01"
         },
         {
           "id": "m07-l01-q2",
-          "prompt": "Que vérifier pour une nouvelle variante ?",
+          "prompt": "Vous envisagez d’installer une nouvelle variante d’un modèle de langage déjà utilisé par l’équipe. Que devez-vous vérifier ?",
           "options": [
-            "Licence et révision précises",
-            "Uniquement le nom de famille",
-            "Prise en charge de l’architecture"
+            "La version exacte et sa licence",
+            "Uniquement le nom de la famille de modèles",
+            "La compatibilité de son architecture avec votre moteur d’inférence"
           ],
           "correct": [
             0,
             2
           ],
           "feedback": [
-            "Les droits varient selon les artefacts.",
-            "Le nom ne prouve pas la compatibilité.",
-            "Couches et modalités peuvent varier."
+            "Les droits d’utilisation peuvent varier d’une version à l’autre.",
+            "Un nom commun ne garantit ni les mêmes droits ni la même compatibilité.",
+            "Les couches de calcul et les types de données acceptés peuvent changer entre deux variantes."
           ],
           "lesson": "m07-l01"
         }
@@ -57,14 +57,14 @@
     },
     {
       "id": "m07-l02",
-      "title": "Estimer la mémoire des poids et du contexte",
+      "title": "Combien de mémoire faut-il pour exécuter le modèle ?",
       "minutes": 30,
-      "objective": "Calculer un minimum de mémoire et tester les hypothèses de cache et de concurrence.",
+      "objective": "Estimer la place des poids et du contexte, puis calculer l’effet de plusieurs requêtes simultanées.",
       "concepts": [
         "VRAM",
         "Quantification",
         "GGUF",
-        "Cache KV"
+        "Cache clés-valeurs"
       ],
       "sources": [
         "b-quant",
@@ -79,37 +79,37 @@
       "checks": [
         {
           "id": "m07-l02-q1",
-          "prompt": "Quelle mémoire pour les seuls poids de 12 milliards de paramètres uniformes à quatre bits ?",
+          "prompt": "Un modèle compte 12 milliards de paramètres, tous codés sur quatre bits. Combien de gigaoctets décimaux occupent les poids seuls ?",
           "options": [
-            "48 Go",
-            "12 Go",
-            "6 Go"
+            "48 Go",
+            "12 Go",
+            "6 Go"
           ],
           "correct": [
             2
           ],
           "feedback": [
-            "Cela confond bits et octets.",
-            "Cela correspond à huit bits par poids.",
-            "Multipliez par quatre et divisez par huit."
+            "Le produit de 12 milliards par quatre donne un nombre de bits. Il faut encore le convertir en octets.",
+            "Ce résultat correspondrait à huit bits par poids.",
+            "Vous obtenez 48 milliards de bits. En divisant par huit, vous obtenez 6 milliards d’octets."
           ],
           "lesson": "m07-l02"
         },
         {
           "id": "m07-l02-q2",
-          "prompt": "À attention complète et séquences indépendantes, on double longueur et nombre de séquences. Quel effet sur le cache KV estimé ?",
+          "prompt": "Un modèle à attention complète conserve un cache clés-valeurs distinct pour chaque séquence. Si vous doublez à la fois la longueur et le nombre des séquences indépendantes, comment évolue la taille estimée du cache ?",
           "options": [
-            "Quatre fois plus",
-            "Deux fois plus",
-            "Inchangé"
+            "Elle est multipliée par quatre.",
+            "Elle double.",
+            "Elle reste constante."
           ],
           "correct": [
             0
           ],
           "feedback": [
-            "Les deux facteurs se multiplient.",
-            "Cela compte un seul changement.",
-            "Les poids restent fixes mais le cache croît."
+            "Le cache de chaque séquence double et le nombre de séquences double aussi.",
+            "Vous avez pris en compte un seul des deux facteurs.",
+            "La taille des poids reste constante, mais le cache dépend du nombre total de tokens conservés."
           ],
           "lesson": "m07-l02"
         }
@@ -117,13 +117,13 @@
     },
     {
       "id": "m07-l03",
-      "title": "Comparer coûts et vitesse des moteurs",
+      "title": "Comparer la vitesse et le coût des moteurs d’inférence",
       "minutes": 25,
-      "objective": "Calculer débit de décodage et coût par rapport accepté.",
+      "objective": "Calculer le nombre de tokens produits par seconde et le coût par rapport accepté.",
       "concepts": [
-        "Débit",
+        "Débit de décodage",
         "Latence",
-        "Moteur"
+        "Moteur d’inférence"
       ],
       "sources": [
         "b-llama",
@@ -138,7 +138,7 @@
       "checks": [
         {
           "id": "m07-l03-q1",
-          "prompt": "100 tokens sont générés en cinq secondes après cinq secondes de chargement. Quel débit de décodage ?",
+          "prompt": "Après cinq secondes de chargement, un modèle produit 100 tokens en cinq secondes. Quel est son débit pendant la génération ?",
           "options": [
             "10 tokens/s",
             "20 tokens/s",
@@ -148,27 +148,27 @@
             1
           ],
           "feedback": [
-            "Cela inclut le chargement.",
-            "Le décodage exclut ici le chargement.",
-            "Divisez 100 par cinq."
+            "Vous avez inclus les cinq secondes de chargement dans le calcul.",
+            "La génération dure cinq secondes. Le débit vaut 100 ÷ 5 = 20 tokens/s.",
+            "Divisez les 100 tokens produits par les cinq secondes de génération."
           ],
           "lesson": "m07-l03"
         },
         {
           "id": "m07-l03-q2",
-          "prompt": "Un serveur local accepte une requête au format OpenAI. Que sait-on ?",
+          "prompt": "Vous envoyez une requête au format de l’API OpenAI à un serveur local qui l’accepte. Que prouve ce seul test ?",
           "options": [
-            "L’authentification fonctionne",
-            "Tous les outils fonctionnent",
-            "Cette forme de requête est acceptée"
+            "Le serveur a vérifié la clé d’accès.",
+            "Tous les outils sont compatibles.",
+            "Le serveur accepte la forme de requête essayée."
           ],
           "correct": [
             2
           ],
           "feedback": [
-            "La clé peut être ignorée.",
-            "Chaque fonction doit être testée.",
-            "Seul le comportement testé est démontré."
+            "Un serveur peut ignorer la clé envoyée par le client.",
+            "Vous devez tester séparément chaque fonction dont vous avez besoin.",
+            "Le test confirme la compatibilité pour cette demande précise."
           ],
           "lesson": "m07-l03"
         }
@@ -176,9 +176,9 @@
     },
     {
       "id": "m07-l04",
-      "title": "Encadrer une extraction locale",
+      "title": "Vérifier un identifiant extrait par un modèle local",
       "minutes": 22,
-      "objective": "Valider une réponse locale et restreindre le service.",
+      "objective": "Limiter les accès au service et refuser une réponse qui modifie l’identifiant ou ajoute une conclusion sans preuve.",
       "concepts": [
         "Qwen",
         "Ollama",
@@ -195,26 +195,26 @@
       "checks": [
         {
           "id": "m07-l04-q1",
-          "prompt": "Quels contrôles limitent le périmètre de l’atelier ?",
+          "prompt": "Vous testez un modèle de langage sur un seul poste. Quelles mesures limitent les échanges avec d’autres machines ?",
           "options": [
-            "Écoute sur la boucle locale",
-            "Désactiver le repli distant",
-            "Donner un shell au modèle"
+            "Faire écouter le serveur uniquement sur la boucle locale",
+            "Désactiver le basculement automatique vers un modèle distant",
+            "Donner au modèle un accès à l’interpréteur de commandes"
           ],
           "correct": [
             0,
             1
           ],
           "feedback": [
-            "Cela limite l’exposition distante.",
-            "Cela ferme une voie de sortie.",
-            "Cela élargit les droits d’exécution."
+            "Seuls les programmes du poste peuvent joindre directement cette interface.",
+            "Une panne locale ne doit pas provoquer l’envoi de la demande à un autre service.",
+            "Il pourrait alors lancer des programmes supplémentaires sur le poste, y compris des programmes qui communiquent avec l’extérieur."
           ],
           "lesson": "m07-l04"
         },
         {
           "id": "m07-l04-q2",
-          "prompt": "La réponse est « LAB7 compromis ». Le contrat exige seulement un identifiant. Accepter ?",
+          "prompt": "Une note signale trois échecs pour LAB7. Vous exigez uniquement l’identifiant de l’événement. Faut-il accepter la réponse « LAB7 compromis » ?",
           "options": [
             "Oui",
             "Non"
@@ -223,8 +223,8 @@
             1
           ],
           "feedback": [
-            "Une correspondance partielle masque des ajouts.",
-            "Rejetez texte supplémentaire et déduction injustifiée."
+            "Chercher seulement la présence de LAB7 laisserait passer la conclusion ajoutée.",
+            "La réponse doit se limiter à LAB7. Les trois échecs ne prouvent pas une compromission."
           ],
           "lesson": "m07-l04"
         }
@@ -232,12 +232,12 @@
     },
     {
       "id": "m07-l05",
-      "title": "Atelier · Évaluer un service local bilingue",
+      "title": "Atelier · Peut-on produire des titres de tickets en deux langues hors ligne ?",
       "minutes": 30,
-      "objective": "Combiner seuils par langue, capacité matérielle et coût dans une note de décision.",
+      "objective": "Recommander ou écarter un modèle en tenant compte des résultats par langue, de la mémoire nécessaire et du coût.",
       "concepts": [
-        "Budget mémoire",
-        "Parallélisme",
+        "Mémoire disponible",
+        "Requêtes simultanées",
         "Tests d’acceptation"
       ],
       "sources": [
@@ -249,38 +249,38 @@
       "checks": [
         {
           "id": "m07-l05-q1",
-          "prompt": "Il faut 23 titres acceptés par langue. L’essai donne 25 en anglais et 22 en français. Le total de 47 suffit-il ?",
+          "prompt": "Un essai exige au moins 23 titres acceptés par langue. Vous en obtenez 25 en anglais et 22 en français. Le total de 47 suffit-il ?",
           "options": [
-            "Oui, il dépasse 46",
-            "Non, le français est sous le seuil",
-            "Oui, si le modèle tient en mémoire"
+            "Oui, car 47 dépasse 46.",
+            "Non, car il manque un titre accepté en français.",
+            "Oui, si le modèle tient en mémoire."
           ],
           "correct": [
             1
           ],
           "feedback": [
-            "Le seuil vaut séparément pour chaque langue.",
-            "Le total masque le déficit.",
-            "La mémoire ne dispense pas de satisfaire la qualité."
+            "Le seuil doit être atteint séparément dans chaque langue.",
+            "Les bons résultats en anglais ne compensent pas le résultat de 22 en français.",
+            "La mémoire et la qualité par langue sont deux conditions à respecter ensemble."
           ],
           "lesson": "m07-l05"
         },
         {
           "id": "m07-l05-q2",
-          "prompt": "Une quantification plus compacte est proposée après un échec de capacité. Que revérifier ?",
+          "prompt": "Un modèle bilingue dépasse la mémoire disponible. Vous réduisez le nombre de bits utilisés par poids. Quels tests devez-vous refaire avant la mise en service ?",
           "options": [
-            "Qualité dans les deux langues",
-            "Uniquement la taille du fichier d’origine",
-            "Pic mémoire au parallélisme exigé"
+            "Évaluer la qualité des réponses dans les deux langues",
+            "Mesurer uniquement la taille du fichier d’origine",
+            "Mesurer le pic de mémoire avec le nombre prévu de requêtes simultanées"
           ],
           "correct": [
             0,
             2
           ],
           "feedback": [
-            "Les arrondis peuvent modifier les sorties.",
-            "L’artefact actuel et ses coûts d’exécution comptent.",
-            "Une seule séquence ne démontre pas la capacité requise."
+            "Les approximations introduites par la quantification peuvent modifier les réponses.",
+            "Vous devez évaluer la version modifiée et tenir compte de la mémoire utilisée pendant le traitement.",
+            "Un test avec une seule requête ne démontre pas que le poste peut absorber la charge prévue."
           ],
           "lesson": "m07-l05"
         }
@@ -290,92 +290,92 @@
   "quiz": [
     {
       "id": "m07-q1",
-      "prompt": "Un mélange d’experts active une partie des poids. Que faut-il prévoir ?",
+      "prompt": "Un modèle à mélange d’experts n’utilise qu’une partie de ses sous-modèles pour produire chaque unité de texte. Que devez-vous prévoir pour l’exécuter ?",
       "options": [
-        "Stocker les seuls poids actifs",
-        "Aucun cache",
-        "L’accès aux autres experts aussi"
+        "Stocker uniquement les poids actifs au premier calcul",
+        "Supprimer toute réserve pour le cache de contexte",
+        "Permettre au moteur d’accéder aussi aux poids des autres experts"
       ],
       "correct": [
         2
       ],
       "feedback": [
-        "D’autres experts peuvent être sélectionnés.",
-        "Le choix des experts ne supprime pas le coût de l’attention.",
-        "Calcul actif et poids accessibles sont distincts."
+        "Les calculs suivants peuvent sélectionner d’autres experts.",
+        "La sélection des experts ne supprime pas les besoins en mémoire du mécanisme d’attention.",
+        "Le moteur doit pouvoir charger les experts dont il aura besoin à chaque étape."
       ],
       "lesson": "m07-l01"
     },
     {
       "id": "m07-q2",
-      "prompt": "Un artefact de 4 Go semble tenir dans 4 Go de VRAM libre. Quelle suite ?",
+      "prompt": "Votre fichier de modèle occupe 4 Go et la carte graphique dispose de 4 Go de mémoire vidéo libre. Que faites-vous avant de conclure que le modèle peut fonctionner ?",
       "options": [
-        "Garantir le contexte maximal",
-        "Prévoir tampons et cache KV puis tester le pic",
-        "Compter deux fois la RAM"
+        "Garantir que le modèle traitera la longueur maximale de contexte",
+        "Estimer les espaces temporaires et le cache du contexte, puis mesurer le pic réel",
+        "Compter deux fois la mémoire vive du système"
       ],
       "correct": [
         1
       ],
       "feedback": [
-        "Le cache exige aussi de la place.",
-        "La taille du fichier ne prédit pas toutes les allocations.",
-        "La mémoire partagée ne se compte pas deux fois."
+        "Les poids ne sont qu’une partie des données à conserver en mémoire.",
+        "La taille du fichier ne couvre pas toute la mémoire mobilisée pendant le traitement.",
+        "Si les processeurs partagent une même réserve, celle-ci ne peut être comptée qu’une fois."
       ],
       "lesson": "m07-l02"
     },
     {
       "id": "m07-q3",
-      "prompt": "Deux quantifications tiennent en mémoire. Comment tester le compromis ?",
+      "prompt": "Deux versions d’un modèle utilisent des précisions différentes pour leurs poids. Toutes deux tiennent en mémoire. Comment évaluer le compromis entre qualité et ressources ?",
       "options": [
-        "Rejouer les mêmes cas d’extraction et de synthèse",
-        "Choisir immédiatement le moins de bits",
-        "Se fier uniquement au GGUF"
+        "Rejouer les mêmes tests d’extraction d’identifiants et de synthèse",
+        "Retenir immédiatement la version qui utilise le moins de bits",
+        "Se fonder uniquement sur le format de fichier GGUF"
       ],
       "correct": [
         0
       ],
       "feedback": [
-        "Comparez erreurs et ressources ensemble.",
-        "La qualité peut varier.",
-        "Un conteneur ne garantit pas la qualité."
+        "Comparez les erreurs et la consommation de ressources sur un même jeu de test.",
+        "Une version plus compacte peut produire davantage d’erreurs.",
+        "Le format de stockage ne garantit pas la qualité des réponses."
       ],
       "lesson": "m07-l02"
     },
     {
       "id": "m07-q4",
-      "prompt": "Un essai coûte 12 unités pour 120 brouillons dont 80 validés. Coût par rapport accepté ?",
+      "prompt": "Un essai coûte 12 unités pour 120 brouillons de rapports. Les analystes en acceptent 80. Quel est le coût par rapport accepté ?",
       "options": [
-        "0,10",
-        "0,30",
-        "0,15"
+        "0,10 unité",
+        "0,30 unité",
+        "0,15 unité"
       ],
       "correct": [
         2
       ],
       "feedback": [
-        "Cela divise par tous les brouillons.",
-        "Cela divise par les brouillons rejetés.",
-        "Divisez 12 par 80 rapports acceptés."
+        "Ce résultat répartit le coût sur tous les brouillons, y compris ceux qui ont été refusés.",
+        "Ce résultat correspond à une division par les 40 brouillons refusés.",
+        "Divisez le coût de 12 unités par les 80 rapports acceptés."
       ],
       "lesson": "m07-l03"
     },
     {
       "id": "m07-q5",
-      "prompt": "Le service dessert plusieurs équipes. Quelles mesures protègent les frontières de confiance ?",
+      "prompt": "Plusieurs équipes partagent un service local de génération de texte. Quelles mesures aident à empêcher la consultation des dossiers d’une autre équipe ?",
       "options": [
-        "Authentifier chaque appelant",
-        "Contrôler les droits du dossier dans un intermédiaire",
-        "Placer un secret partagé dans le prompt système"
+        "Vérifier l’identité de chaque utilisateur",
+        "Faire contrôler les droits sur chaque dossier par un programme intermédiaire",
+        "Placer un secret commun dans le message de consigne du modèle"
       ],
       "correct": [
         0,
         1
       ],
       "feedback": [
-        "Les droits reposent sur une identité.",
-        "Un contrôle externe limite les propositions du modèle.",
-        "Le contexte du modèle ne sert pas de coffre."
+        "Le service doit savoir qui fait la demande pour appliquer les droits correspondants.",
+        "Ce contrôle s’applique même si le modèle propose une consultation interdite.",
+        "Le modèle pourrait divulguer ce secret. Une valeur partagée ne permet pas de distinguer les utilisateurs."
       ],
       "lesson": "m07-l04"
     }
@@ -383,9 +383,11 @@
   "glossary": [
     {
       "term": "Poids ouverts",
-      "definition": "Paramètres appris distribués sous conditions précises.",
+      "definition": "Un modèle à poids ouverts donne accès aux valeurs numériques apprises pendant l’entraînement, dans les conditions définies par sa licence.",
       "aliases": [
-        "Modèle à poids ouverts"
+        "Modèle à poids ouverts",
+        "Open weights",
+        "Open-weight model"
       ],
       "lesson": "m07-l01",
       "related": [
@@ -394,9 +396,10 @@
     },
     {
       "term": "Fiche de modèle",
-      "definition": "Description des usages visés, limites et provenance d’un modèle.",
+      "definition": "Cette fiche décrit l’origine du modèle, les usages prévus et les limites connues de la version concernée.",
       "aliases": [
-        "Documentation du modèle"
+        "Documentation du modèle",
+        "Model card"
       ],
       "lesson": "m07-l01",
       "related": [
@@ -405,9 +408,10 @@
     },
     {
       "term": "Quantification",
-      "definition": "Projection des valeurs sur un ensemble réduit qui diminue souvent le stockage des poids.",
+      "definition": "Cette technique représente les nombres du modèle par un ensemble réduit de valeurs. Elle diminue souvent la place des poids, mais peut modifier les résultats.",
       "aliases": [
-        "Inférence à faible précision"
+        "Inférence à faible précision",
+        "Quantization"
       ],
       "lesson": "m07-l02",
       "related": [
@@ -416,9 +420,10 @@
     },
     {
       "term": "GGUF",
-      "definition": "Conteneur de tenseurs et métadonnées acceptant plusieurs précisions.",
+      "definition": "Ce format de fichier réunit les tableaux de nombres du modèle et leurs descriptions. Il accepte plusieurs niveaux de précision.",
       "aliases": [
-        "Format GGUF"
+        "Format GGUF",
+        "GGUF format"
       ],
       "lesson": "m07-l02",
       "related": [
@@ -427,9 +432,10 @@
     },
     {
       "term": "VRAM",
-      "definition": "Mémoire vidéo servant aux données GPU comme les poids et caches.",
+      "definition": "Le processeur graphique utilise cette mémoire vidéo pour stocker notamment les poids du modèle et le cache du contexte.",
       "aliases": [
-        "Mémoire vidéo"
+        "Mémoire vidéo",
+        "Video RAM"
       ],
       "lesson": "m07-l02",
       "related": [
@@ -438,9 +444,10 @@
     },
     {
       "term": "Débit de décodage",
-      "definition": "Tokens générés divisés par la durée de génération.",
+      "definition": "Ce débit se calcule en divisant le nombre de tokens produits par la durée de génération en secondes, hors chargement du modèle.",
       "aliases": [
-        "Tokens par seconde"
+        "Tokens par seconde",
+        "Decode throughput"
       ],
       "lesson": "m07-l03",
       "related": [
@@ -449,9 +456,10 @@
     },
     {
       "term": "Latence",
-      "definition": "Durée entre requête et étape de réponse indiquée.",
+      "definition": "La latence mesure le délai entre la demande et une étape définie de la réponse, par exemple la réception du texte complet.",
       "aliases": [
-        "Temps de réponse"
+        "Temps de réponse",
+        "Latency"
       ],
       "lesson": "m07-l03",
       "related": [
@@ -460,9 +468,10 @@
     },
     {
       "term": "Boucle locale",
-      "definition": "Interface réseau de communication interne à la machine.",
+      "definition": "Cette interface réseau sert aux échanges entre programmes exécutés sur la même machine.",
       "aliases": [
-        "localhost"
+        "localhost",
+        "Loopback"
       ],
       "lesson": "m07-l04",
       "related": [
@@ -471,9 +480,10 @@
     },
     {
       "term": "Inférence locale",
-      "definition": "Exécution des prédictions sur une infrastructure locale contrôlée.",
+      "definition": "Le modèle produit sa réponse sur un poste ou une infrastructure que vous contrôlez. Certains outils associés peuvent encore communiquer avec l’extérieur.",
       "aliases": [
-        "Inférence sur appareil"
+        "Inférence sur appareil",
+        "Local inference"
       ],
       "lesson": "m07-l04",
       "related": [
@@ -481,11 +491,11 @@
       ]
     }
   ],
-  "title": "IA locale et modèles à poids ouverts",
-  "description": "Dimensionner un déploiement local et comparer coûts, qualité des preuves et périmètre des données.",
+  "title": "Choisir et tester un modèle de langage sur votre matériel",
+  "description": "Vous apprendrez à déterminer quelles données peuvent quitter votre réseau et à vérifier qu’un modèle local répond aux besoins des analystes.",
   "objectives": [
-    "Choisir un artefact et un moteur",
-    "Estimer mémoire et coût d’inférence",
-    "Sécuriser et tester l’inférence locale"
+    "Choisir une version du modèle et un logiciel pour l’exécuter",
+    "Estimer la mémoire nécessaire et le coût par résultat accepté",
+    "Sécuriser le service local et tester la qualité de ses réponses"
   ]
 }

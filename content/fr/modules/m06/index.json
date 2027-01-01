@@ -3,13 +3,13 @@
   "lessons": [
     {
       "id": "m06-l01",
-      "title": "Qui contrôle la prochaine étape ?",
+      "title": "Qui choisit la prochaine étape de l’enquête ?",
       "minutes": 23,
-      "objective": "Choisir entre une chaîne fixe et une boucle d’agent bornée.",
+      "objective": "Choisir entre une procédure prédéfinie et un agent qui peut proposer plusieurs actions successives dans des limites précises.",
       "concepts": [
         "Agent",
-        "Harnais",
-        "Orchestration"
+        "Harnais d’exécution",
+        "Coordination des étapes"
       ],
       "sources": [
         "b-work",
@@ -18,38 +18,38 @@
       "checks": [
         {
           "id": "m06-l01-q1",
-          "prompt": "Une chaîne effectue un appel au modèle entre des contrôles fixes. Qui en gère le déroulement ?",
+          "prompt": "Un programme vérifie trois champs, demande une seule fois à un modèle de rédiger un texte, puis contrôle les identifiants. Qui décide de l’ordre des opérations ?",
           "options": [
-            "Le modèle de langue",
-            "Le code du workflow",
-            "La fenêtre de contexte"
+            "Le modèle de langage",
+            "Le code de la procédure",
+            "La fenêtre de contexte du modèle"
           ],
           "correct": [
             1
           ],
           "feedback": [
-            "Il rédige sans choisir l’action suivante.",
-            "La séquence est prédéfinie.",
-            "La capacité ne choisit pas les opérations."
+            "Il rédige le texte sans choisir la prochaine opération.",
+            "Le programme fixe les étapes et leur ordre avant même de solliciter le modèle.",
+            "Elle limite la quantité d’informations que le modèle peut traiter en une fois."
           ],
           "lesson": "m06-l01"
         },
         {
           "id": "m06-l01-q2",
-          "prompt": "Quelles conditions justifient l’arrêt de la boucle étudiée ?",
+          "prompt": "Un agent peut proposer des lectures successives pour identifier un poste. Dans quels cas faut-il interrompre sa recherche ?",
           "options": [
-            "La même étape infructueuse se répète",
-            "Un plan a été proposé",
-            "La recherche requise est interdite"
+            "L’agent répète la même étape sans progresser.",
+            "L’agent vient de proposer un plan de recherche.",
+            "La seule consultation encore nécessaire lui est interdite."
           ],
           "correct": [
             0,
             2
           ],
           "feedback": [
-            "Les tentatives peuvent épuiser le budget.",
-            "Le plan seul ne résout pas la question.",
-            "Escaladez sans étendre les droits."
+            "Chaque répétition consomme des ressources sans apporter d’élément nouveau.",
+            "Le plan décrit ce qu’il reste à vérifier. Il ne résout pas la question.",
+            "Transmettez la demande à la personne habilitée sans étendre les droits de l’agent."
           ],
           "lesson": "m06-l01"
         }
@@ -57,13 +57,13 @@
     },
     {
       "id": "m06-l02",
-      "title": "Reprendre avec les preuves et limites intactes",
+      "title": "Reprendre une enquête après un changement d’équipe",
       "minutes": 25,
-      "objective": "Restaurer un état sans rétablir les droits obsolètes.",
+      "objective": "Retrouver les preuves et les limites enregistrées, puis vérifier les droits en vigueur avant la reprise.",
       "concepts": [
         "Point de reprise",
         "État",
-        "Mémoire",
+        "Mémoire partagée",
         "Budget"
       ],
       "sources": [
@@ -74,25 +74,25 @@
       "checks": [
         {
           "id": "m06-l02-q1",
-          "prompt": "Un dossier reprend après modification des règles. Quelle priorité ?",
+          "prompt": "Les règles d’accès ont changé pendant l’interruption d’une enquête. Que faites-vous en premier à la reprise ?",
           "options": [
-            "Rejouer la dernière opération",
-            "Réinitialiser le budget",
-            "Vérifier règles et identité actuelles"
+            "Répéter la dernière opération enregistrée",
+            "Rétablir le budget initial",
+            "Vérifier l’identité de l’analyste et les règles en vigueur"
           ],
           "correct": [
             2
           ],
           "feedback": [
-            "Les nouveaux droits peuvent l’interdire.",
-            "Une reprise n’autorise pas des dépenses.",
-            "Le point de reprise décrit un état passé."
+            "La nouvelle règle peut désormais interdire cette opération.",
+            "La reprise ne donne pas droit à des ressources supplémentaires.",
+            "Un point de reprise décrit la situation passée. Les droits actuels doivent être vérifiés."
           ],
           "lesson": "m06-l02"
         },
         {
           "id": "m06-l02-q2",
-          "prompt": "Deux appels parallèles exigent quatre crédits chacun. Il en reste six. Lancer les deux ?",
+          "prompt": "Deux appels d’outils coûtent quatre crédits chacun et vous en avez encore six. Pouvez-vous lancer les deux en parallèle sans dépasser le budget ?",
           "options": [
             "Non",
             "Oui"
@@ -101,8 +101,8 @@
             0
           ],
           "feedback": [
-            "Réservez huit crédits ou réduisez le travail.",
-            "La simultanéité n’augmente pas le budget."
+            "Il faudrait réserver huit crédits au total. Réduisez le travail ou faites autoriser un budget supplémentaire.",
+            "Le chevauchement des opérations peut réduire le temps d’attente, mais les deux appels restent payants."
           ],
           "lesson": "m06-l02"
         }
@@ -110,12 +110,12 @@
     },
     {
       "id": "m06-l03",
-      "title": "Reprendre sans dupliquer les effets",
+      "title": "Quand peut-on réessayer après une erreur ?",
       "minutes": 24,
-      "objective": "Borner les tentatives et reconnaître une écriture incertaine.",
+      "objective": "Limiter le nombre d’essais et vérifier si une opération sans réponse a déjà modifié le système.",
       "concepts": [
         "Nouvelle tentative",
-        "Délai",
+        "Délai de réponse",
         "Idempotence"
       ],
       "sources": [
@@ -125,37 +125,37 @@
       "checks": [
         {
           "id": "m06-l03-q1",
-          "prompt": "Le délai de réponse du service de tickets, sans dédoublonnage, est dépassé. Que faire ?",
+          "prompt": "Une demande de création de ticket reste sans réponse à l’expiration du délai. Le service ne détecte pas les doublons. Que faites-vous ?",
           "options": [
-            "Renvoyer immédiatement",
-            "Vérifier d’abord l’état du service",
-            "Déclarer un échec certain"
+            "Renvoyer immédiatement la demande",
+            "Vérifier d’abord dans le service si le ticket existe",
+            "Déclarer que la création a échoué"
           ],
           "correct": [
             1
           ],
           "feedback": [
-            "Le premier ticket peut déjà exister.",
-            "L’expiration laisse l’effet incertain.",
-            "Seule l’absence de réponse est certaine."
+            "Le premier appel a peut-être déjà créé le ticket.",
+            "Vous éviterez de créer un second ticket si seule la confirmation s’est perdue.",
+            "Vous savez uniquement que la réponse n’est pas arrivée à temps."
           ],
           "lesson": "m06-l03"
         },
         {
           "id": "m06-l03-q2",
-          "prompt": "Un nouvel essai débuterait une seconde après l’échéance globale. Quelle règle appliquer ?",
+          "prompt": "Après l’attente obligatoire, la prochaine tentative de lecture commencerait une seconde après l’échéance globale. Que faut-il faire ?",
           "options": [
-            "Épuiser les essais permis",
-            "Ignorer le délai",
-            "Arrêter avec un résultat incomplet"
+            "Lancer tous les essais autorisés",
+            "Supprimer le temps d’attente imposé",
+            "Arrêter la recherche et la signaler comme incomplète"
           ],
           "correct": [
             2
           ],
           "feedback": [
-            "Le nombre d’essais est un plafond.",
-            "Ignorer l’attente risque de surcharger le service.",
-            "L’échéance limite aussi les reprises."
+            "Le nombre maximal d’essais ne vous oblige pas à tous les utiliser.",
+            "Cette attente protège le service contre une surcharge de demandes.",
+            "L’échéance s’applique aussi aux nouvelles tentatives."
           ],
           "lesson": "m06-l03"
         }
@@ -163,13 +163,13 @@
     },
     {
       "id": "m06-l04",
-      "title": "Un agent, plusieurs agents ou du code de test ?",
+      "title": "Faut-il plusieurs agents pour vérifier une modification du code ?",
       "minutes": 23,
-      "objective": "Évaluer isolation, parallélisme et revue humaine d’une modification.",
+      "objective": "Déterminer quels tests lancer en parallèle, comment les isoler et qui doit approuver les modifications.",
       "concepts": [
-        "Parallélisme",
+        "Exécution en parallèle",
         "Bac à sable",
-        "Revue humaine"
+        "Relecture humaine"
       ],
       "sources": [
         "b-work",
@@ -181,26 +181,26 @@
       "checks": [
         {
           "id": "m06-l04-q1",
-          "prompt": "Quelles mesures protègent une modification d’analyseur ?",
+          "prompt": "Un assistant modifie le programme qui extrait les champs des événements. Quelles précautions prendre avant d’intégrer sa modification ?",
           "options": [
-            "Tester sur une copie jetable",
-            "Relire aussi les modifications des tests",
-            "Fusionner après deux avis de modèles"
+            "Tester sur une copie isolée et jetable du code",
+            "Relire aussi les changements apportés aux tests",
+            "Intégrer la modification dès que deux modèles l’approuvent"
           ],
           "correct": [
             0,
             1
           ],
           "feedback": [
-            "L’isolation limite les écritures involontaires.",
-            "Un test affaibli pourrait masquer un défaut.",
-            "Une erreur commune peut échapper aux deux."
+            "Vous limitez les conséquences d’une modification involontaire.",
+            "Un contrôle devenu moins strict pourrait masquer une erreur du programme.",
+            "Les deux modèles peuvent reproduire la même erreur. Une personne doit relire les changements."
           ],
           "lesson": "m06-l04"
         },
         {
           "id": "m06-l04-q2",
-          "prompt": "Un test utilise le résultat de l’autre. Les paralléliser tels quels ?",
+          "prompt": "Un test utilise le résultat produit par un autre test. Peut-on les lancer simultanément sans modifier leur fonctionnement ?",
           "options": [
             "Oui",
             "Non"
@@ -209,8 +209,8 @@
             1
           ],
           "feedback": [
-            "L’entrée attendue pourrait manquer.",
-            "Respectez la dépendance ou séparez les données."
+            "Le second test risque de démarrer avant que la donnée requise soit disponible.",
+            "Respectez l’ordre nécessaire ou rendez les données des deux tests indépendantes."
           ],
           "lesson": "m06-l04"
         }
@@ -218,11 +218,11 @@
     },
     {
       "id": "m06-l05",
-      "title": "Atelier · Reprendre la rédaction d’un bulletin de maintenance",
+      "title": "Atelier · Préparer la relève quand le calendrier ne répond plus",
       "minutes": 30,
-      "objective": "Tracer l’exécution sous budget et organiser la relève après expiration d’un délai.",
+      "objective": "Retracer le coût et la durée de chaque opération pour transmettre les faits vérifiés après un dépassement de délai.",
       "concepts": [
-        "Orchestration",
+        "Coordination des étapes",
         "Échéance",
         "Point de reprise"
       ],
@@ -235,37 +235,37 @@
       "checks": [
         {
           "id": "m06-l05-q1",
-          "prompt": "La rédaction exige quatre secondes et trois crédits. À la septième seconde sur neuf, il reste trois crédits. Que faire ?",
+          "prompt": "La rédaction d’un bulletin exige quatre secondes et trois crédits. Après sept secondes sur les neuf autorisées, il reste trois crédits. Comment transmettre les faits déjà vérifiés ?",
           "options": [
-            "Lancer car les fonds suffisent",
-            "Réinitialiser le délai à la reprise",
-            "Utiliser une fiche fixe validée"
+            "Lancer la rédaction puisque les crédits suffisent",
+            "Remettre le compteur de temps à zéro à la reprise",
+            "Remplir une fiche de relève prédéfinie avec les champs validés"
           ],
           "correct": [
             2
           ],
           "feedback": [
-            "Le temps est une contrainte distincte.",
-            "La reprise n’annule pas l’échéance.",
-            "Les deux secondes restantes ne couvrent pas la rédaction."
+            "Le budget couvre le coût, mais le délai ne couvre pas la durée de rédaction.",
+            "Un point de reprise ne repousse pas l’échéance.",
+            "Il ne reste que deux secondes. La fiche transmet les faits sans lancer la rédaction."
           ],
           "lesson": "m06-l05"
         },
         {
           "id": "m06-l05-q2",
-          "prompt": "Le calendrier change après une comparaison enregistrée. Que faut-il revalider ?",
+          "prompt": "Vous avez enregistré une comparaison entre des avis de maintenance et un calendrier. Une nouvelle version du calendrier est disponible. Que devez-vous vérifier avant de réutiliser vos conclusions ?",
           "options": [
-            "La comparaison avec le nouveau calendrier autorisé",
+            "La concordance des avis avec la dernière version autorisée du calendrier",
             "Uniquement la formulation du brouillon",
-            "Rien si les avis sont inchangés"
+            "Aucun élément si les avis sont inchangés"
           ],
           "correct": [
             0
           ],
           "feedback": [
-            "La conclusion conservée dépend de l’ancienne version.",
-            "Les preuves ont changé.",
-            "Le calendrier est aussi une dépendance."
+            "Les anciens résultats dépendent des créneaux de la version précédente.",
+            "La relecture du texte ne détectera pas un créneau qui a changé.",
+            "Les conclusions dépendent aussi du calendrier, qui a changé."
           ],
           "lesson": "m06-l05"
         }
@@ -275,92 +275,92 @@
   "quiz": [
     {
       "id": "m06-q1",
-      "prompt": "Une jointure obligatoire résout tous les identifiants. Seul le texte varie. Quel premier choix ?",
+      "prompt": "Une règle impose de retrouver chaque identifiant de poste à partir d’une table de correspondance complète. Seule la rédaction de la synthèse varie. Quelle solution essayer en premier ?",
       "options": [
-        "Des agents négocient chaque jointure",
-        "Répéter les recherches jusqu’à accord",
-        "Effectuer la jointure en code et valider un brouillon généré"
+        "Demander à plusieurs agents de décider comment associer chaque identifiant",
+        "Répéter la consultation jusqu’à obtenir plusieurs résultats identiques",
+        "Programmer la recherche des identifiants, puis vérifier un seul brouillon généré"
       ],
       "correct": [
         2
       ],
       "feedback": [
-        "Le chemin est connu.",
-        "La répétition coûte sans apporter de preuve indépendante.",
-        "Les décisions fixes restent déterministes."
+        "La règle d’association est déjà connue.",
+        "Relire la même table coûte davantage et ne fournit aucune confirmation indépendante.",
+        "Le programme applique la règle fixe et le modèle intervient pour la partie variable."
       ],
       "lesson": "m06-l01"
     },
     {
       "id": "m06-q2",
-      "prompt": "Que placer dans une mémoire partagée autorisée ?",
+      "prompt": "Quelle information peut servir à plusieurs enquêtes dans une mémoire partagée prévue et autorisée à cet effet ?",
       "options": [
-        "Définitions de champs validées",
-        "Toutes les transcriptions",
-        "Jetons des utilisateurs précédents"
+        "Les définitions de champs relues et approuvées",
+        "L’intégralité des conversations avec les analystes",
+        "Les jetons d’accès des analystes précédents"
       ],
       "correct": [
         0
       ],
       "feedback": [
-        "Ces connaissances stables peuvent avoir une finalité commune.",
-        "Elles mélangent des dossiers sensibles.",
-        "Les secrets restent hors de la mémoire."
+        "Ces définitions communes aident plusieurs équipes à interpréter les mêmes types de journaux.",
+        "Les conversations risquent d’exposer les données sensibles d’un dossier à une autre équipe.",
+        "Les secrets d’accès doivent rester hors de la mémoire partagée."
       ],
       "lesson": "m06-l02"
     },
     {
       "id": "m06-q3",
-      "prompt": "Chaque création de ticket porte un identifiant. Que faut-il encore pour répéter sans risque ?",
+      "prompt": "Chaque demande de création de ticket porte un identifiant. Que faut-il aussi prévoir pour éviter les doublons lors d’un nouvel essai ?",
       "options": [
-        "Nouvel identifiant à chaque essai",
-        "Dédoublonnage durable côté serveur lié à l’intention",
-        "Contexte plus long"
+        "Attribuer un nouvel identifiant à chaque essai",
+        "Faire conserver au serveur le lien entre l’identifiant, la demande et le ticket créé",
+        "Augmenter la quantité de texte que le modèle peut traiter"
       ],
       "correct": [
         1
       ],
       "feedback": [
-        "Cela masque la répétition de l’intention.",
-        "Le serveur doit associer l’identifiant à l’effet.",
-        "La mémoire du modèle ne contraint pas le service."
+        "Le service ne pourrait plus reconnaître la répétition de la même demande.",
+        "Le serveur peut retrouver le résultat initial et refuser une réutilisation de l’identifiant avec un contenu différent.",
+        "La mémoire du modèle ne détermine pas les opérations exécutées par le service."
       ],
       "lesson": "m06-l03"
     },
     {
       "id": "m06-q4",
-      "prompt": "Que consigner dans une trace ?",
+      "prompt": "Quelles informations faut-il inscrire dans le journal d’exécution pour diagnostiquer les échecs d’un outil sans exposer de secrets ?",
       "options": [
-        "Nombre d’essais",
-        "Jeton d’accès",
-        "Code de résultat expurgé"
+        "Le nombre de tentatives",
+        "Le jeton d’accès utilisé",
+        "Un code de résultat sans données sensibles"
       ],
       "correct": [
         0,
         2
       ],
       "feedback": [
-        "Cela révèle les répétitions.",
-        "Les journaux divulgueraient les secrets.",
-        "Il aide au diagnostic sans données brutes."
+        "Ce nombre permet de repérer des appels répétés.",
+        "Toute personne qui lit le journal risquerait de récupérer ce secret.",
+        "Le code aide à identifier la cause d’un refus ou d’un échec sans divulguer les données brutes."
       ],
       "lesson": "m06-l03"
     },
     {
       "id": "m06-q5",
-      "prompt": "Deux réviseurs utilisent un même dictionnaire erroné. Comment renforcer la confiance ?",
+      "prompt": "Deux agents vérifient les champs d’un événement à partir de la même table de correspondance erronée. Comment repérer l’erreur commune ?",
       "options": [
-        "Ajouter un réviseur identique",
-        "Comparer à un jeu vérifié indépendamment",
-        "Leur donner plus de temps"
+        "Ajouter un troisième agent qui utilise la même table",
+        "Comparer les résultats à un jeu de test vérifié indépendamment",
+        "Accorder plus de temps aux deux agents"
       ],
       "correct": [
         1
       ],
       "feedback": [
-        "La même erreur peut se propager.",
-        "Cela vérifie leur hypothèse commune.",
-        "Le temps ne corrige pas la source commune."
+        "Il risque de reproduire l’erreur des deux premiers.",
+        "Cette comparaison permet de remettre en cause la correspondance utilisée par tous les agents.",
+        "Un délai plus long ne corrige pas la table de référence."
       ],
       "lesson": "m06-l04"
     }
@@ -368,9 +368,10 @@
   "glossary": [
     {
       "term": "Agent",
-      "definition": "Système où un modèle choisit des actions dans un environnement d’exécution.",
+      "definition": "Dans un agent d’IA, un modèle choisit certaines des actions à proposer. Le programme qui l’encadre décide de leur exécution.",
       "aliases": [
-        "Agent IA"
+        "Agent IA",
+        "AI agent"
       ],
       "lesson": "m06-l01",
       "related": [
@@ -379,9 +380,10 @@
     },
     {
       "term": "Harnais",
-      "definition": "Logiciel qui exécute la boucle et impose les contrôles externes.",
+      "definition": "Ce logiciel encadre les étapes successives de l’agent. Il contrôle ses outils, ses droits et les ressources disponibles.",
       "aliases": [
-        "Agent harness"
+        "Agent harness",
+        "Harnais d’exécution"
       ],
       "lesson": "m06-l01",
       "related": [
@@ -390,9 +392,10 @@
     },
     {
       "term": "Point de reprise",
-      "definition": "État d’exécution enregistré pour reprendre un workflow.",
+      "definition": "L’application enregistre l’état du travail à une étape précise pour pouvoir le reprendre plus tard.",
       "aliases": [
-        "Instantané"
+        "Instantané",
+        "Checkpoint"
       ],
       "lesson": "m06-l02",
       "related": [
@@ -401,9 +404,10 @@
     },
     {
       "term": "État",
-      "definition": "Enregistrement des preuves, décisions et limites d’une exécution.",
+      "definition": "L’état regroupe les preuves recueillies, les décisions prises et les limites restantes pour une exécution donnée.",
       "aliases": [
-        "État du workflow"
+        "État du workflow",
+        "Workflow state"
       ],
       "lesson": "m06-l02",
       "related": [
@@ -412,9 +416,10 @@
     },
     {
       "term": "Idempotence",
-      "definition": "Répéter la même intention conserve l’effet attendu.",
+      "definition": "Une opération est idempotente si sa répétition a le même effet sur le système qu’une seule exécution.",
       "aliases": [
-        "Opération idempotente"
+        "Opération idempotente",
+        "Idempotency"
       ],
       "lesson": "m06-l03",
       "related": [
@@ -423,9 +428,10 @@
     },
     {
       "term": "Nouvelle tentative",
-      "definition": "Nouvel essai après échec sous réserve des règles et du budget.",
+      "definition": "Après un échec, le programme peut refaire la même demande si les règles, le temps et le budget le permettent.",
       "aliases": [
-        "Nouvel essai"
+        "Nouvel essai",
+        "Retry"
       ],
       "lesson": "m06-l03",
       "related": [
@@ -434,9 +440,10 @@
     },
     {
       "term": "Bac à sable",
-      "definition": "Environnement limitant les accès et modifications du code exécuté.",
+      "definition": "Cet environnement isolé limite les fichiers, les services et les ressources auxquels un programme peut accéder ou qu’il peut modifier.",
       "aliases": [
-        "Isolation"
+        "Isolation",
+        "Sandbox"
       ],
       "lesson": "m06-l04",
       "related": [
@@ -444,11 +451,11 @@
       ]
     }
   ],
-  "title": "IA agentique et conception de workflows",
-  "description": "Choisir le niveau de délégation et prévoir interruptions, échecs et revue.",
+  "title": "Quelle autonomie donner à un agent d’IA ?",
+  "description": "Vous apprendrez à décider quelles étapes confier au modèle et à organiser la reprise d’une enquête après une interruption.",
   "objectives": [
-    "Répartir les décisions entre code et modèle",
-    "Imposer budgets et règles de reprise",
-    "Évaluer travail parallèle et assistants de programmation"
+    "Distinguer les choix que le programme peut faire de ceux qui dépendent des observations",
+    "Faire respecter les budgets et les conditions de reprise",
+    "Évaluer le travail en parallèle et contrôler les changements proposés par un assistant de programmation"
   ]
 }

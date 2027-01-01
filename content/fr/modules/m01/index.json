@@ -1,19 +1,19 @@
 {
   "id": "m01",
-  "title": "Fondements de l’IA et de l’apprentissage automatique",
-  "description": "Choisissez entre règles, prédictions et texte généré pour traiter des courriels. Reconstituez un score et testez une politique de tri.",
+  "title": "Comment l’IA peut-elle aider au tri des alertes ?",
+  "description": "Choisissez un outil pour chaque étape du tri des courriels. Calculez un score de suspicion, puis vérifiez si l’équipe peut traiter les alertes retenues.",
   "objectives": [
-    "Associer chaque décision à son signal d’apprentissage et au coût des erreurs.",
-    "Concevoir une évaluation qui respecte la chronologie et la charge de travail."
+    "Déterminer ce qu’un modèle peut apprendre des dossiers passés et chiffrer les conséquences de ses erreurs.",
+    "Tester une règle de tri en tenant compte des informations et du temps dont disposent les analystes."
   ],
   "lessons": [
     {
       "id": "m01-l01",
-      "title": "Règles, prédictions ou texte généré ?",
+      "title": "Quels courriels examiner en premier ?",
       "minutes": 18,
-      "objective": "Décomposer une relève en calculs exacts, décisions incertaines et rédaction.",
+      "objective": "Distinguer ce que vous pouvez compter, ce que vous devez estimer et ce qui reste à rédiger pour l’équipe suivante.",
       "concepts": [
-        "IA",
+        "Intelligence artificielle",
         "Apprentissage automatique",
         "IA générative"
       ],
@@ -25,35 +25,35 @@
       "checks": [
         {
           "id": "m01-l01-q1",
-          "prompt": "Les identifiants sont fiables. Quelle étape doit fournir un décompte distinct reproductible ?",
+          "prompt": "Plusieurs personnes peuvent signaler le même courriel. Chaque courriel possède un identifiant unique et fiable. Comment obtenir à chaque fois le nombre exact de courriels distincts ?",
           "options": [
-            "Un classifieur prédisant les doublons",
-            "Regrouper par identifiant dans le code",
-            "Interroger deux fois un modèle génératif"
+            "En demandant à un classifieur de repérer les doublons.",
+            "En programmant le comptage des identifiants distincts.",
+            "En demandant deux fois le total à une IA générative."
           ],
           "correct": [
             1
           ],
           "feedback": [
-            "Une clé exacte permet d’éviter les erreurs de prédiction.",
-            "L’égalité définit entièrement l’opération.",
-            "L’accord des réponses ne vérifie pas le calcul."
+            "Le classifieur risque de confondre deux messages similaires dont les identifiants diffèrent.",
+            "Le programme compte chaque identifiant une seule fois, quel que soit le nombre de signalements.",
+            "Le générateur peut se tromper deux fois de la même façon."
           ],
           "lesson": "m01-l01"
         },
         {
           "id": "m01-l01-q2",
-          "prompt": "Un modèle entraîné peut-il toujours donner la même prédiction à entrées et état fixes ?",
+          "prompt": "Un modèle qui a appris à classer des messages peut-il donner systématiquement la même réponse si ses données d’entrée et son état restent identiques ?",
           "options": [
-            "Oui",
-            "Non"
+            "Oui.",
+            "Non."
           ],
           "correct": [
             0
           ],
           "feedback": [
-            "Une fonction apprise peut être déterministe.",
-            "L’apprentissage concerne l’obtention des paramètres. De nombreux systèmes se passent de tirage aléatoire."
+            "Un modèle peut apprendre une règle, puis l’appliquer sans aucun tirage au hasard. On dit alors qu’il est déterministe.",
+            "L’entraînement sert à établir la règle. Une fois celle-ci établie, le modèle peut l’appliquer sans tirage au hasard."
           ],
           "lesson": "m01-l01"
         }
@@ -61,11 +61,11 @@
     },
     {
       "id": "m01-l02",
-      "title": "Que nous apprennent les connexions ?",
+      "title": "Que peut-on apprendre des connexions à un réseau ?",
       "minutes": 20,
-      "objective": "Choisir une approche pour des exemples étiquetés, non étiquetés ou séquentiels.",
+      "objective": "Choisir une méthode selon que vous disposez de verdicts, de simples observations ou du résultat d’une suite d’actions.",
       "concepts": [
-        "Supervision",
+        "Apprentissage supervisé",
         "Regroupement",
         "Apprentissage par renforcement"
       ],
@@ -77,38 +77,38 @@
       "checks": [
         {
           "id": "m01-l02-q1",
-          "prompt": "Les durées sont connues. Quelle tâche prédit un nombre de minutes pour un nouveau dossier ?",
+          "prompt": "Vous connaissez le temps d’analyse des dossiers clos. Quelle méthode permet d’estimer le nombre de minutes que prendra un nouveau dossier ?",
           "options": [
-            "Regroupement",
-            "Classification binaire",
-            "Régression"
+            "Le regroupement.",
+            "La classification en deux catégories.",
+            "La régression."
           ],
           "correct": [
             2
           ],
           "feedback": [
-            "Les groupes seuls ne donnent pas les durées.",
-            "On obtiendrait une catégorie parmi deux.",
-            "Le nombre de minutes constitue une cible quantitative."
+            "Réunir des dossiers similaires ne donne pas directement une durée.",
+            "Vous obtiendriez une catégorie, comme « court » ou « long ».",
+            "Une régression estime une quantité à partir de valeurs connues, ici les durées des analyses passées."
           ],
           "lesson": "m01-l02"
         },
         {
           "id": "m01-l02-q2",
-          "prompt": "Un compte de service double son activité. Quelles vérifications sont utiles ?",
+          "prompt": "Un compte utilisé par une application enregistre deux fois plus de connexions que d’habitude. Quelles démarches vous aident à comprendre cette hausse ?",
           "options": [
-            "Comparer aux services similaires",
-            "Vérifier une mise à jour prévue",
-            "Attribuer une étiquette d’abus sur le seul volume"
+            "Comparer son activité à celle de comptes qui assurent le même service.",
+            "Vérifier si une mise à jour était prévue à ce moment-là.",
+            "Conclure à un usage abusif parce que le nombre de connexions a doublé."
           ],
           "correct": [
             0,
             1
           ],
           "feedback": [
-            "Les pairs aident à définir une référence.",
-            "Un changement peut expliquer la hausse.",
-            "Le volume ne prouve aucune intention."
+            "Si plusieurs services comparables connaissent la même hausse, vous pouvez en chercher la cause commune.",
+            "Une mise à jour peut entraîner des reconnexions légitimes.",
+            "Une hausse du nombre de connexions ne suffit pas à démontrer un abus."
           ],
           "lesson": "m01-l02"
         }
@@ -116,12 +116,12 @@
     },
     {
       "id": "m01-l03",
-      "title": "Anatomie d’un score de hameçonnage",
+      "title": "Comment un réseau de neurones calcule-t-il un score ?",
       "minutes": 20,
-      "objective": "Suivre un signal dans une unité cachée et distinguer entraînement et inférence.",
+      "objective": "Calculer la valeur transmise par une unité du réseau et expliquer quand ses paramètres changent.",
       "concepts": [
         "Poids",
-        "Activation",
+        "Fonction d’activation",
         "Inférence"
       ],
       "sources": [
@@ -133,7 +133,7 @@
       "checks": [
         {
           "id": "m01-l03-q1",
-          "prompt": "Pour max(0, 2 × new + 3 × file − 3), que donnent new=1 et file=0 ?",
+          "prompt": "Un filtre calcule max(0, 2 × new + 3 × file − 3). Quelle valeur transmet-il pour new = 1 et file = 0 ?",
           "options": [
             "−1",
             "0",
@@ -143,27 +143,27 @@
             1
           ],
           "feedback": [
-            "C’est la valeur avant activation.",
-            "ReLU ramène la somme négative à zéro.",
-            "Ce calcul omet le biais."
+            "La somme vaut bien −1. Il reste à prendre la plus grande valeur entre 0 et −1.",
+            "La somme vaut 2 + 0 − 3 = −1. La fonction max retient donc 0.",
+            "Vous avez multiplié le premier indice par son poids. Pensez à soustraire 3 avant d’appliquer la fonction max."
           ],
           "lesson": "m01-l03"
         },
         {
           "id": "m01-l03-q2",
-          "prompt": "Une étiquette est corrigée. Quand les poids en service changeront-ils normalement ?",
+          "prompt": "Un analyste corrige le verdict associé à un courriel. Le filtre en service est entraîné hors ligne. À quel moment cette correction peut-elle modifier les poids du filtre en service ?",
           "options": [
-            "À la prochaine inférence",
-            "À la clôture du dossier",
-            "Après entraînement avec la correction et déploiement"
+            "Dès l’analyse du prochain message.",
+            "À la clôture du dossier.",
+            "Après un nouvel entraînement qui intègre la correction et la mise en service du modèle mis à jour."
           ],
           "correct": [
             2
           ],
           "feedback": [
-            "L’inférence ordinaire conserve les paramètres.",
-            "Une mise à jour du dossier ne lance aucun apprentissage à elle seule.",
-            "L’optimiseur doit exploiter ce retour pour ajuster les paramètres."
+            "Pour analyser un message, le filtre applique les poids déjà appris.",
+            "Clore un dossier ne déclenche pas à lui seul un nouvel entraînement.",
+            "Le nouvel entraînement permet de réviser les poids. Le filtre en bénéficie quand l’équipe déploie la nouvelle version."
           ],
           "lesson": "m01-l03"
         }
@@ -171,13 +171,13 @@
     },
     {
       "id": "m01-l04",
-      "title": "Tester sur les alertes de demain",
+      "title": "Le filtre saura-t-il repérer une nouvelle campagne ?",
       "minutes": 22,
-      "objective": "Repérer une fuite de données et adapter le seuil à la capacité d’examen.",
+      "objective": "Repérer les informations indisponibles au moment du tri et choisir un seuil compatible avec le nombre de dossiers à traiter.",
       "concepts": [
         "Généralisation",
         "Fuite de données",
-        "Seuil"
+        "Seuil de décision"
       ],
       "sources": [
         "a-clas",
@@ -187,37 +187,37 @@
       "checks": [
         {
           "id": "m01-l04-q1",
-          "prompt": "À réception du signalement, quelle donnée provient du futur ?",
+          "prompt": "Vous entraînez un modèle à classer un courriel dès son signalement. Quelle information lui donnerait un avantage impossible à reproduire à cet instant ?",
           "options": [
-            "Délai de clôture",
-            "Heure de réception enregistrée",
-            "Nombre actuel de pièces jointes"
+            "Le délai réel entre le signalement et la clôture du dossier.",
+            "L’heure à laquelle le signalement est arrivé.",
+            "Le nombre de pièces jointes au courriel reçu."
           ],
           "correct": [
             0
           ],
           "feedback": [
-            "On ne le connaît qu’après résolution.",
-            "Elle est déjà connue.",
-            "Les pièces visibles se comptent dès réception."
+            "Vous ne connaissez cette durée qu’à la clôture. L’utiliser pour le tri fausserait l’évaluation.",
+            "Le système enregistre déjà l’heure d’arrivée au moment du tri.",
+            "Vous pouvez compter les pièces jointes dès la réception du message."
           ],
           "lesson": "m01-l04"
         },
         {
           "id": "m01-l04-q2",
-          "prompt": "Sur des scores fixes, on abaisse le seuil de 0,8 à 0,5. Que peut-il arriver ?",
+          "prompt": "Vous retenez tous les dossiers dont le score atteint ou dépasse un seuil. Les scores restent identiques. Que peut-il se passer si le seuil passe de 0,80 à 0,50 ?",
           "options": [
-            "Moins de dossiers sont retenus",
-            "Plus de dossiers bénins sont retenus",
-            "Des dossiers sélectionnés sont exclus"
+            "Le nombre de dossiers retenus diminue.",
+            "Des dossiers supplémentaires sans danger sont retenus.",
+            "Certains dossiers auparavant retenus sont écartés."
           ],
           "correct": [
             1
           ],
           "feedback": [
-            "Tous les dossiers déjà retenus restent admissibles.",
-            "Les scores bénins entre les seuils sont désormais retenus.",
-            "Un minimum plus bas conserve leur admissibilité."
+            "Tous les scores d’au moins 0,80 dépassent aussi 0,50.",
+            "Un dossier sans danger dont le score vaut 0,60 sera désormais examiné.",
+            "Pour écarter un dossier déjà retenu, il faudrait relever le seuil au-dessus de son score."
           ],
           "lesson": "m01-l04"
         }
@@ -225,13 +225,13 @@
     },
     {
       "id": "m01-l05",
-      "title": "Atelier · Prioriser les contrôles de sauvegarde",
+      "title": "Atelier · Quelles sauvegardes vérifier ce matin ?",
       "minutes": 30,
-      "objective": "Comparer un modèle à une règle de criticité avec coûts explicites et étiquettes indépendantes.",
+      "objective": "Comparer le coût de deux règles de sélection à partir des résultats de tests de restauration indépendants.",
       "concepts": [
-        "Coût des décisions",
+        "Coût des erreurs",
         "Biais de sélection",
-        "Supervision"
+        "Apprentissage supervisé"
       ],
       "sources": [
         "a-ml",
@@ -242,38 +242,38 @@
       "checks": [
         {
           "id": "m01-l05-q1",
-          "prompt": "Deux règles inspectent chacune deux tâches et détectent une des deux lacunes dont les pénalités diffèrent. Pourquoi l’une coûte-t-elle moins cher ?",
+          "prompt": "Deux sauvegardes sont incomplètes. En manquer une coûte 8 points pour un service critique et 2 pour les autres. Deux règles imposent chacune deux contrôles au même tarif et détectent chacune un seul défaut. Pourquoi l’une coûte-t-elle moins cher ?",
           "options": [
-            "Elle inspecte moins de tâches",
-            "Elle manque la lacune la moins coûteuse",
-            "Elle ne contrôle aucune donnée exploitable"
+            "Elle impose moins de contrôles.",
+            "Elle laisse passer le défaut le moins pénalisé.",
+            "Elle ne sélectionne que des sauvegardes incomplètes."
           ],
           "correct": [
             1
           ],
           "feedback": [
-            "Les deux utilisent deux créneaux.",
-            "Les pénalités varient selon la criticité.",
-            "Chacune sélectionne une tâche exploitable."
+            "Les deux règles imposent deux contrôles et les paient au même tarif.",
+            "Si le défaut du service critique est détecté, seul celui qui coûte 2 points reste à ajouter au prix des contrôles.",
+            "Chaque règle détecte une seule sauvegarde incomplète sur les deux qu’elle vérifie."
           ],
           "lesson": "m01-l05"
         },
         {
           "id": "m01-l05-q2",
-          "prompt": "Quels choix améliorent la prochaine évaluation ?",
+          "prompt": "Vous comparez deux règles pour choisir les sauvegardes à contrôler chaque matin. Comment vérifier que votre conclusion reste valable au-delà des premiers essais ?",
           "options": [
-            "Auditer des tâches écartées",
-            "Utiliser les résultats futurs comme entrées",
-            "Rejouer sur des cas ultérieurs"
+            "Contrôler aussi un échantillon de sauvegardes écartées.",
+            "Fournir à la règle les résultats des tests de restauration à venir.",
+            "Appliquer les mêmes règles à des sauvegardes d’une période ultérieure."
           ],
           "correct": [
             0,
             2
           ],
           "feedback": [
-            "Cela peut révéler des omissions cachées.",
-            "Cela divulgue la cible.",
-            "Des cas inédits limitent la dépendance à cet échantillon."
+            "Vous pouvez ainsi découvrir les défauts que les deux règles laissent passer.",
+            "Le matin du choix, ces résultats sont inconnus. Ils servent à évaluer la sélection après coup.",
+            "De nouvelles sauvegardes permettent de vérifier si le résultat dépendait des particularités du premier échantillon."
           ],
           "lesson": "m01-l05"
         }
@@ -283,92 +283,92 @@
   "quiz": [
     {
       "id": "m01-q1",
-      "prompt": "La relève présente trois décomptes exacts et un texte fixe. À quelle référence comparer le générateur envisagé ?",
+      "prompt": "Le compte rendu de relève contient toujours les mêmes phrases et trois totaux exacts. À quelle méthode simple comparer une IA qui rédigerait ce compte rendu ?",
       "options": [
-        "Un classifieur de hameçonnage",
-        "Un modèle de regroupement",
-        "Un gabarit rempli par code"
+        "Un classifieur qui détecte les tentatives d’hameçonnage.",
+        "Un outil qui regroupe les messages similaires.",
+        "Un programme qui insère les trois totaux dans un texte prédéfini."
       ],
       "correct": [
         2
       ],
       "feedback": [
-        "Il prédit une autre cible.",
-        "La similarité n’intervient pas dans le format.",
-        "Il produit directement le résultat demandé."
+        "Le classifieur indique quels messages sont suspects. Il reste à produire le compte rendu.",
+        "La ressemblance entre messages ne détermine ni les totaux ni les phrases à écrire.",
+        "Le programme réalise toute la tâche. Vous pouvez comparer ses résultats à ceux de l’IA."
       ],
       "lesson": "m01-l01"
     },
     {
       "id": "m01-q2",
-      "prompt": "Un simulateur donne un point par clôture. Les agents négligent l’enquête. Que changer en premier ?",
+      "prompt": "Dans un simulateur, un agent apprend à traiter des alertes. Il gagne un point par dossier clos et finit par négliger les enquêtes. Que faut-il changer en premier ?",
       "options": [
-        "Augmenter la prime de clôture",
-        "Intégrer les incidents manqués à la récompense",
-        "Supprimer tout retour"
+        "Accorder davantage de points par clôture.",
+        "Déduire des points pour les incidents qui échappent à l’agent.",
+        "Supprimer toute récompense et toute pénalité."
       ],
       "correct": [
         1
       ],
       "feedback": [
-        "Cela renforce le raccourci.",
-        "La politique a besoin d’un retour sur la qualité de l’enquête.",
-        "L’agent perd alors son signal d’apprentissage."
+        "L’agent aurait encore plus intérêt à fermer les dossiers au plus vite.",
+        "Cette pénalité donne à l’agent une raison de vérifier le dossier avant de le clore.",
+        "Sans indication sur le résultat de ses décisions, l’agent ne peut plus apprendre par renforcement."
       ],
       "lesson": "m01-l02"
     },
     {
       "id": "m01-q3",
-      "prompt": "Un réseau signale toutes les factures d’un nouveau fournisseur. Quel test examine un éventuel raccourci ?",
+      "prompt": "Un réseau de neurones signale toutes les factures d’un nouveau fournisseur. Comment vérifier s’il se fie à leur mise en page pour déclencher l’alerte ?",
       "options": [
-        "Comparer des cas équivalents de mises en page différentes",
-        "Interpréter le poids maximal comme une probabilité",
-        "Répéter une facture identique"
+        "Comparer les résultats pour des factures de contenu identique présentées différemment.",
+        "Lire le poids le plus élevé comme une probabilité d’hameçonnage.",
+        "Présenter plusieurs fois exactement la même facture."
       ],
       "correct": [
         0
       ],
       "feedback": [
-        "Maintenir les autres caractéristiques fixes aide à isoler l’effet du format.",
-        "Rien ne garantit cette interprétation.",
-        "L’indice suspect reste inchangé."
+        "En ne changeant que la présentation, vous pouvez mesurer son effet sur les alertes.",
+        "Un poids est un coefficient de calcul. Sa valeur ne donne pas la probabilité d’une fraude.",
+        "En répétant le même document, vous ne faites jamais varier sa présentation."
       ],
       "lesson": "m01-l03"
     },
     {
       "id": "m01-q4",
-      "prompt": "Quelles pratiques préservent un test final ?",
+      "prompt": "Vous évaluez un filtre sur des courriels répartis entre entraînement, validation et test final. Quelles précautions permettent de mesurer sa capacité à traiter de nouveaux messages ?",
       "options": [
-        "Répartir les quasi-doublons par groupes indivisibles",
-        "Réajuster après chaque erreur du même test",
-        "Choisir le seuil sur le lot de validation"
+        "Garder dans un même lot les copies presque identiques de chaque campagne.",
+        "Modifier le filtre après chaque erreur observée sur le même jeu de test.",
+        "Choisir le seuil sur les données de validation."
       ],
       "correct": [
         0,
         2
       ],
       "feedback": [
-        "Cela limite la mémorisation entre lots.",
-        "Les ajustements répétés épuisent la valeur du test.",
-        "Les résultats finaux restent inconnus pendant la sélection."
+        "Ainsi, une copie vue pendant l’entraînement ne facilite pas le test final.",
+        "Après ces modifications, le filtre est en partie réglé sur le jeu qui devait servir à le tester.",
+        "Vous pouvez ajuster le seuil sans jamais consulter les résultats du jeu de test."
       ],
       "lesson": "m01-l04"
     },
     {
       "id": "m01-q5",
-      "prompt": "Scores de 0,91 bénin, 0,80 hameçonnage, 0,60 hameçonnage. Que donne un seuil inclusif de 0,80 ?",
+      "prompt": "Un message légitime obtient 0,91 et deux tentatives d’hameçonnage obtiennent 0,80 et 0,60. Vous examinez tout message dont le score atteint ou dépasse 0,80. Quel est le bilan ?",
       "options": [
-        "Un examen, deux cas manqués",
-        "Deux examens, un hameçonnage manqué",
-        "Deux examens, aucune fausse alerte"
+        "Vous examinez un message et manquez les deux tentatives.",
+        "Vous examinez deux messages et manquez une tentative.",
+        "Vous examinez deux messages sans aucune fausse alerte."
       ],
       "correct": [
         1
       ],
       "feedback": [
-        "La valeur égale au seuil est retenue.",
-        "0,91 et 0,80 sont retenus. Le cas à 0,60 est manqué.",
-        "Le score maximal correspond au cas bénin."
+        "Le message qui obtient exactement 0,80 est aussi retenu.",
+        "Vous retenez les messages à 0,91 et 0,80. La tentative à 0,60 passe inaperçue.",
+        "Le message à 0,91 est légitime. Son examen constitue une fausse alerte."
       ],
       "lesson": "m01-l04"
     }
@@ -380,7 +380,7 @@
         "Machine learning",
         "ML"
       ],
-      "definition": "Apprentissage de régularités à partir d’exemples pour accomplir une tâche.",
+      "definition": "Méthode qui permet à un système d’apprendre à réaliser une tâche à partir d’exemples, comme des courriels déjà classés.",
       "related": [
         "Caractéristique",
         "Inférence"
@@ -393,7 +393,7 @@
         "Generative AI",
         "GenAI"
       ],
-      "definition": "Modèles qui composent du contenu à partir de régularités apprises.",
+      "definition": "Une IA générative produit du contenu, par exemple un brouillon de note de relève, à partir de ce qu’elle a appris sur des exemples.",
       "related": [
         "Apprentissage automatique"
       ],
@@ -405,7 +405,7 @@
         "Feature",
         "Variable d’entrée"
       ],
-      "definition": "Attribut disponible au moment de la prédiction.",
+      "definition": "Information fournie au modèle pour faire une prédiction, par exemple l’heure d’une connexion.",
       "related": [
         "Étiquette"
       ],
@@ -417,7 +417,7 @@
         "Label",
         "Cible"
       ],
-      "definition": "Réponse de référence associée à un exemple supervisé.",
+      "definition": "Réponse de référence associée à un exemple, comme le verdict d’un analyste après enquête.",
       "related": [
         "Caractéristique"
       ],
@@ -428,7 +428,7 @@
       "aliases": [
         "Clustering"
       ],
-      "definition": "Constitution de groupes par similarité sans étiquettes fournies.",
+      "definition": "Méthode qui réunit les observations semblables sans qu’on ait indiqué à l’avance à quel groupe appartient chacune.",
       "related": [
         "Caractéristique"
       ],
@@ -439,7 +439,7 @@
       "aliases": [
         "Inference"
       ],
-      "definition": "Application d’un modèle entraîné à une entrée.",
+      "definition": "Étape où un modèle déjà entraîné utilise les données qu’on lui fournit pour produire un résultat.",
       "related": [
         "Apprentissage automatique"
       ],
@@ -450,7 +450,7 @@
       "aliases": [
         "Overfitting"
       ],
-      "definition": "Apprentissage de particularités peu transférables à de nouvelles données.",
+      "definition": "Un modèle fait du surapprentissage lorsqu’il s’appuie trop sur des particularités des exemples d’entraînement et traite mal les nouveaux cas.",
       "related": [
         "Fuite de données"
       ],
@@ -461,7 +461,7 @@
       "aliases": [
         "Data leakage"
       ],
-      "definition": "Utilisation d’informations indisponibles en situation réelle pour ajuster ou évaluer un prédicteur.",
+      "definition": "En apprentissage automatique, une fuite survient lorsque l’entraînement ou l’évaluation profite d’informations qui devraient rester inconnues, comme le résultat d’une enquête à venir.",
       "related": [
         "Surapprentissage"
       ],

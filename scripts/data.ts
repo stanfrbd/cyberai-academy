@@ -178,7 +178,12 @@ function load(lang: Lang) {
     const heading = sections[expansion.section - 1]?.[1];
     assert(heading, id + " missing expandable section");
     if (expansion.kind === "optional")
-      assert(/optional|facultatif/i.test(heading), heading);
+      assert(
+        (lang === "fr" ? /\bfacultati(?:f|ve)s?\b/i : /\boptional\b/i).test(
+          heading,
+        ),
+        heading,
+      );
   }
   for (const id of Object.keys(curriculum.extraSources))
     assert(lessons.some((l) => l.id === id));
