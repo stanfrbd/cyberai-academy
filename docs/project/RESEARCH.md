@@ -26,3 +26,10 @@ Metadata in content/sources/core.json. See also strand reviews a, b, c. Lesson I
 * EU Regulation 2024/1689 original text, Art. 4 concerns literacy for providers and deployers. Check consolidated law and local guidance before operational decisions. Voluntary frameworks alone cannot establish compliance.
 * m10 · NIST SP 800-61r3 supersedes r2 and aligns incident response with CSF 2.0. Distinguish evidence handling from response authority.
 
+
+## Detailed strand records and cross-review
+- [Foundations](a.md) and [independent review](review-a.md)
+- [Systems](b.md) and [independent review](review-b.md)
+- [Practice](c.md) and [independent review](review-c.md)
+
+Initial research files contained 128 entries. Five identical URLs were consolidated. Use a-injection, a-json, a-eval, b-aiact and c-ir for the corresponding shared readings. The source-to-lesson index is generated on each bibliography page with links back to the lessons. For machine use, join each exported lesson's sources to the source records and its competencies to skills. Counts in the strand notes describe the research stages. The current build checks URL uniqueness.

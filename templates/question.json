@@ -1,0 +1,18 @@
+{
+  "id": "m01-q1",
+  "prompt": "A shift report always contains three exact counts and fixed wording. What baseline should a proposed generator beat?",
+  "options": [
+    "A phishing classifier",
+    "A clustering model",
+    "A template populated by code"
+  ],
+  "correct": [
+    2
+  ],
+  "feedback": [
+    "It predicts a different target.",
+    "Similarity is irrelevant to the format.",
+    "It reproduces the specified output directly."
+  ],
+  "lesson": "m01-l01"
+}
