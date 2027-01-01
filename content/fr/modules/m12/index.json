@@ -71,7 +71,7 @@
         "frontière de confiance"
       ],
       "sources": [
-        "c-json",
+        "a-json",
         "c-security",
         "c-tools"
       ],
@@ -125,7 +125,7 @@
       "sources": [
         "c-tools",
         "c-security",
-        "c-json"
+        "a-json"
       ],
       "checks": [
         {
@@ -179,7 +179,7 @@
       "sources": [
         "c-metrics",
         "c-monitor",
-        "c-eval"
+        "a-eval"
       ],
       "checks": [
         {

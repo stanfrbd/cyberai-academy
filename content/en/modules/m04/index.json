@@ -224,9 +224,9 @@
             0
           ],
           "feedback": [
-            "The retrieved line contradicts the conclusion.",
+            "The retrieved line does not establish contact.",
             "It was available to the model.",
-            "More links alone cannot fix the contradiction."
+            "More links alone cannot fix the lack of evidence."
           ],
           "lesson": "m04-l04"
         }

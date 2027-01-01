@@ -16,3 +16,5 @@ M07 authored and hardware calculations checked. No measured inference performanc
 M08 authored in EN/FR. OWASP rendered cheat sheet pages returned 403. Reviewed raw OWASP sources and CC BY-SA 4.0 repository notice instead. EU texts reviewed for security, minimization and training principles.
 
 Author checks passed for 16 lessons per language, 52 questions per language, option and feedback lengths, answer bounds, all 50 references used, Python and shell syntax, and JSON code blocks. The combined 393 lesson minutes include worked exercises and checks. Four 10-minute assessments bring the strand to 433 minutes. Optional lab estimates add 45 minutes. These are design budgets, with no learner pilot or runtime installation verification.
+
+Peer review tightened shift and failure semantics, standalone question context and French wording. Added a quick weight conversion before the selection simulation. The consolidated bibliography now reuses a-injection for m08.

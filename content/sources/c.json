@@ -130,16 +130,6 @@
     "accessed": "2027-01-01"
   },
   {
-    "id": "c-eval",
-    "publisher": "OpenAI",
-    "title": "Evaluation best practices",
-    "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
-    "date": null,
-    "category": "docs",
-    "license": null,
-    "accessed": "2027-01-01"
-  },
-  {
     "id": "c-metrics",
     "publisher": "scikit-learn",
     "title": "precision_recall_fscore_support",
@@ -204,16 +194,6 @@
     "publisher": "OWASP",
     "title": "LLM Prompt Injection Prevention Cheat Sheet",
     "url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
-    "date": null,
-    "category": "docs",
-    "license": null,
-    "accessed": "2027-01-01"
-  },
-  {
-    "id": "c-json",
-    "publisher": "JSON Schema",
-    "title": "Understanding JSON Schema • object",
-    "url": "https://json-schema.org/understanding-json-schema/reference/object",
     "date": null,
     "category": "docs",
     "license": null,

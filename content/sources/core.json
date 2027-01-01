@@ -68,25 +68,5 @@
     "url": "https://www.enisa.europa.eu/publications/multilayer-framework-for-good-cybersecurity-practices-for-ai",
     "accessed": "2027-01-01",
     "license": null
-  },
-  {
-    "id": "core-euro",
-    "publisher": "European Union",
-    "title": "Regulation (EU) 2024/1689 · Article 4",
-    "date": "2024-06-13",
-    "category": "standard",
-    "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
-    "accessed": "2027-01-01",
-    "license": null
-  },
-  {
-    "id": "core-nistir",
-    "publisher": "NIST",
-    "title": "Incident Response Recommendations and Considerations for Cybersecurity Risk Management · SP 800-61 Rev. 3",
-    "date": "2025-04",
-    "category": "standard",
-    "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
-    "accessed": "2027-01-01",
-    "license": null
   }
 ]

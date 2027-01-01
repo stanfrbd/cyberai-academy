@@ -283,7 +283,7 @@
       "id": "m01-q4",
       "prompt": "Which two practices protect a final test?",
       "options": [
-        "Separate near-duplicate campaigns across sets by group",
+        "Keep each campaign’s near-duplicates together in one partition",
         "Retune after each test error on the same set",
         "Choose the threshold on validation data"
       ],

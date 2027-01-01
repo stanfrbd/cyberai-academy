@@ -18,7 +18,7 @@
         "regression"
       ],
       "sources": [
-        "c-eval",
+        "a-eval",
         "c-monitor"
       ],
       "checks": [
@@ -72,7 +72,7 @@
       ],
       "sources": [
         "c-metrics",
-        "c-eval"
+        "a-eval"
       ],
       "checks": [
         {
@@ -127,7 +127,7 @@
         "c-ragas",
         "c-judge",
         "c-tools",
-        "c-json",
+        "a-json",
         "c-security"
       ],
       "checks": [
@@ -182,7 +182,7 @@
       ],
       "sources": [
         "c-monitor",
-        "c-eval",
+        "a-eval",
         "c-logging"
       ],
       "checks": [

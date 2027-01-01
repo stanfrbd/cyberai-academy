@@ -153,11 +153,7 @@
       "core-anssi"
     ],
     "m08-l04": [
-      "core-gen",
-      "core-euro"
-    ],
-    "m10-l01": [
-      "core-nistir"
+      "core-gen"
     ]
   }
 }

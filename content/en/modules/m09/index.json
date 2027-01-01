@@ -279,7 +279,7 @@
     {
       "id": "m09-q4",
       "lesson": "m09-l04",
-      "prompt": "The backend supplies only a bare filename. What breaks in the Sigma example?",
+      "prompt": "The backend supplies only a bare filename. What breaks in a Sigma suffix test for “\\powershell.exe”?",
       "options": [
         "The event becomes a file scan",
         "The suffix expects a path separator",

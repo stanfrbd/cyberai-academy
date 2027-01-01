@@ -39,7 +39,7 @@
       "fr": "Tirer une étiquette"
     },
     "description": {
-      "en": "Two invented logits differ by 1. Change temperature before drawing. The distribution describes text choice, never truth.",
+      "en": "Two invented logits (raw token scores) differ by 1. Change temperature before drawing. The distribution describes text choice, never truth.",
       "fr": "Deux scores fictifs diffèrent de 1. Modifiez la température avant le tirage. La distribution décrit un choix de texte, jamais la vérité."
     },
     "steps": [],
@@ -55,7 +55,7 @@
       "fr": "Vérifier une extraction"
     },
     "description": {
-      "en": "Contract requires only evidence, an array of observed IDs. Source A4 exists. Which candidate passes shape and provenance?",
+      "en": "Contract requires only evidence, an array of observed IDs. Only source A4 exists. Which candidate passes shape and provenance?",
       "fr": "Le contrat exige uniquement evidence, une liste d’identifiants observés. Seule la source A4 existe. Quel résultat respecte le format et la provenance ?"
     },
     "steps": [],
@@ -140,7 +140,7 @@
       "fr": "Comparer les recherches"
     },
     "description": {
-      "en": "Query “login denial A7”. A mentions “A7 policy”. B says “authentication refused”. Keyword counts shared words, semantic scores are hand-assigned, hybrid adds both on a 0–1 scale.",
+      "en": "Query “login denial A7”. A mentions “A7 policy”. B says “authentication refused”. Keyword counts shared words, semantic scores are hand-assigned, hybrid adds two 0–1 scores for a total of 0–2.",
       "fr": "Requête « login denial A7 ». A contient « A7 policy ». B dit « authentication refused ». Le score lexical compte les mots communs. Les scores sémantiques sont fictifs. Le mode hybride les additionne après normalisation entre 0 et 1."
     },
     "steps": [],

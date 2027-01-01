@@ -300,16 +300,6 @@
     "accessed": "2027-01-01"
   },
   {
-    "id": "b-inj",
-    "publisher": "OWASP GenAI Security Project",
-    "title": "LLM01:2025 Prompt Injection",
-    "category": "standard",
-    "date": "2025",
-    "license": "CC BY-SA 4.0",
-    "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
-    "accessed": "2027-01-01"
-  },
-  {
     "id": "b-agency",
     "publisher": "OWASP GenAI Security Project",
     "title": "LLM06:2025 Excessive Agency",

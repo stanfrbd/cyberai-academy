@@ -279,7 +279,7 @@
     {
       "id": "m09-q4",
       "lesson": "m09-l04",
-      "prompt": "Le moteur ne fournit qu’un nom de fichier sans chemin. Quelle difficulté pour l’exemple Sigma ?",
+      "prompt": "Le moteur ne fournit qu’un nom de fichier sans chemin. Quelle difficulté pour un test de suffixe Sigma sur « \\powershell.exe » ?",
       "options": [
         "L’événement devient une analyse de fichier",
         "Le suffixe attend un séparateur de chemin",

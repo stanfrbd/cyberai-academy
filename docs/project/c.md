@@ -14,3 +14,4 @@ Conflicts resolved by scope. Reference-free RAG grading and gold-label regressio
 - m11 and m12 drafted in English and French. Core strand budget 326 minutes including three 10-minute assessments. Optional capstone 150 minutes including the assessment. Budgets are planning estimates, not measured study times.
 - Ran offline reference in public/labs and python -m unittest -v test_reference. Two tests passed, including three track replays, malformed proposals and cross-scope references. No model or vendor integration ran. Reference assumes trusted local fixtures. Optional code is unnecessary for the paper simulation.
 - m09 reviewed follow-up. Clarified three authorized records, external grading IDs and predicted query results.
+- Applied a second review pass to m09-q4 (independent Sigma context), m10-l04 (future check distinguished from ongoing work) and the project example (bilingual model requirements).
