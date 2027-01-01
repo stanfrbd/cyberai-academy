@@ -342,6 +342,15 @@ test("French practice distinguishes message IDs, shows why an answer fails and k
   await expect(result).toContainText("Z9");
   await p.locator("#simulation input").nth(2).check();
   await expect(result).toContainText("Bonne réponse");
+  await visit(p, "fr/learn/m04/m04-l02/");
+  const method = p.locator("#simulation select");
+  for (const [index, score] of ["1 point", "0,9", "1,2"].entries()) {
+    await method.selectOption({ index });
+    await expect(result).toContainText(score);
+    expect(
+      await p.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(360);
+  }
   await visit(p, "fr/quiz/final/");
   await answer(p);
   await expect(p.locator(".result")).toContainText(/100\s*%.*Réussi/);

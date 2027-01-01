@@ -203,7 +203,7 @@ ${button('data-theme aria-label="' + t("Dark mode", "Mode sombre") + '"', i("Moo
 <h1>${t("Applied AI for<br><em>Defensive Cybersecurity</em>", "L’IA appliquée à la<br><em>cybersécurité défensive</em>")}</h1>
 <p>${t("Learn to build, evaluate and secure AI workflows for threat hunting, incident response and security operations.", "Apprenez à utiliser l’IA pour trier les alertes, rechercher des menaces et enquêter sur un incident. Vérifiez ses réponses et gardez le contrôle des décisions.")}</p>
 <div class="flex ctas">${link(learn(ls[0].id), start + i("ArrowRight"), "btn primary resume")}${link("curriculum/", i("BookOpen") + t("Browse curriculum", "Voir le programme"), "btn")}</div>
-<div class="facts">${i("Layers", 17)}${ms.length} modules <b>·</b> ${i("Clock", 17)}${duration(core)} ${t("core", "de cours et de pratique")} <b>·</b> ${i("Languages", 18)} English &amp; Français</div>
+<div class="facts">${i("Layers", 17)}${ms.length} modules <b>·</b> ${i("Clock", 17)}${duration(core)} ${t("core", "de cours et de pratique")} <b>·</b> ${i("Languages", 18)} ${t("English &amp; Français", "Français et anglais")}</div>
 </div><img class="stack" src="${base}/stack.svg" alt="" width="640" height="500"></div></section>
 <section class="wrap section"><div class="apart"><h2>${labels.paths}</h2>${link("paths/", t("View all paths", "Tous les parcours") + i("ArrowRight", 17), "sub")}</div>
 <p>${t("Choose a path that fits your role, or build your own.", "Choisissez un parcours adapté à votre métier ou créez le vôtre.")}</p>${pathCards(3)}

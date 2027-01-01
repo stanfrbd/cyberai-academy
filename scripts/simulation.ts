@@ -109,9 +109,9 @@ export function simulation(id: string, lang: Lang) {
           "<select><option>" +
           t("Keyword", "Par mots-clés") +
           "</option><option>" +
-          t("Semantic", "Par le sens (recherche sémantique)") +
+          t("Semantic", "Sémantique (par le sens)") +
           "</option><option>" +
-          t("Hybrid", "Hybride (les deux méthodes combinées)") +
+          t("Hybrid", "Hybride (les deux méthodes)") +
           "</option></select></label>"
         );
       default:
