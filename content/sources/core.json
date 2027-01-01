@@ -1,0 +1,92 @@
+[
+  {
+    "id": "core-edu",
+    "publisher": "University of Helsinki & MinnaLearn",
+    "title": "Elements of AI",
+    "date": null,
+    "category": "course",
+    "url": "https://www.elementsofai.com/",
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "core-nist",
+    "publisher": "NIST",
+    "title": "AI Risk Management Framework 1.0",
+    "date": "2023-01",
+    "category": "standard",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "core-gen",
+    "publisher": "NIST",
+    "title": "AI RMF Generative Artificial Intelligence Profile",
+    "date": "2024-07-26",
+    "category": "standard",
+    "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "core-aml",
+    "publisher": "NIST",
+    "title": "Adversarial Machine Learning – A Taxonomy and Terminology of Attacks and Mitigations",
+    "date": "2025-03",
+    "category": "standard",
+    "url": "https://csrc.nist.gov/pubs/ai/100/2/e2025/final",
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "core-ncsc",
+    "publisher": "NCSC",
+    "title": "Guidelines for secure AI system development",
+    "date": "2023-11-27",
+    "category": "standard",
+    "url": "https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development",
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "core-anssi",
+    "publisher": "ANSSI",
+    "title": "Recommandations de sécurité pour un système d’IA générative",
+    "date": "2024-04-29",
+    "category": "standard",
+    "url": "https://messervices.cyber.gouv.fr/guides/recommandations-de-securite-pour-un-systeme-dia-generative",
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "core-enisa",
+    "publisher": "ENISA",
+    "title": "Multilayer Framework for Good Cybersecurity Practices for AI",
+    "date": "2023-06-07",
+    "category": "standard",
+    "url": "https://www.enisa.europa.eu/publications/multilayer-framework-for-good-cybersecurity-practices-for-ai",
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "core-euro",
+    "publisher": "European Union",
+    "title": "Regulation (EU) 2024/1689 · Article 4",
+    "date": "2024-06-13",
+    "category": "standard",
+    "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "core-nistir",
+    "publisher": "NIST",
+    "title": "Incident Response Recommendations and Considerations for Cybersecurity Risk Management · SP 800-61 Rev. 3",
+    "date": "2025-04",
+    "category": "standard",
+    "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+    "accessed": "2027-01-01",
+    "license": null
+  }
+]
