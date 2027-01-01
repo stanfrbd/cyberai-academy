@@ -322,3 +322,29 @@ test("temporary progress can be exported on the lesson itself", async ({
   const file = await (await download).path();
   expect(JSON.parse(fs.readFileSync(file, "utf8")).done).toContain("m01-l01");
 });
+test("French practice distinguishes message IDs, shows why an answer fails and keeps results across languages", async ({
+  page: p,
+}) => {
+  await p.setViewportSize({ width: 360, height: 800 });
+  await visit(p, "fr/learn/m01/m01-l04/");
+  const result = p.locator("#simulation output");
+  await expect(result).toContainText(
+    /Hameçonnage non détecté\s*:\s*message n°\s*3/,
+  );
+  await p.locator("#simulation input").fill("0.6");
+  await expect(result).toContainText(
+    /Hameçonnage non détecté\s*:\s*aucun message/,
+  );
+  await expect(result).toContainText(/Fausse alerte\s*:\s*message n°\s*2/);
+  await visit(p, "fr/learn/m03/m03-l02/");
+  await p.locator("#simulation input").nth(1).check();
+  await expect(result).toContainText("Réponse incorrecte");
+  await expect(result).toContainText("Z9");
+  await p.locator("#simulation input").nth(2).check();
+  await expect(result).toContainText("Bonne réponse");
+  await visit(p, "fr/quiz/final/");
+  await answer(p);
+  await expect(p.locator(".result")).toContainText(/100\s*%.*Réussi/);
+  await p.locator(".lang").click();
+  await expect(p.locator("[data-history]")).toContainText("100%");
+});

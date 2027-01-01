@@ -3,11 +3,11 @@
     "id": "complete",
     "title": {
       "en": "Applied AI Engineering",
-      "fr": "Ingénierie de l’IA appliquée"
+      "fr": "L’IA appliquée de A à Z"
     },
     "description": {
       "en": "From machine learning fundamentals to evaluating production workflows.",
-      "fr": "Des bases du machine learning à l’évaluation des processus en production."
+      "fr": "Partez des bases de l’apprentissage automatique, puis concevez et testez un assistant pour une équipe de sécurité."
     },
     "modules": [
       "m01",
@@ -31,7 +31,7 @@
     },
     "description": {
       "en": "Triage alerts, extract intelligence and test detection queries.",
-      "fr": "Trier les alertes, extraire des renseignements et tester des requêtes de détection."
+      "fr": "Apprenez à trier des alertes, à exploiter un bulletin de menace et à tester une requête de détection."
     },
     "modules": [
       "m01",
@@ -46,11 +46,11 @@
     "id": "dfir",
     "title": {
       "en": "CSIRT & DFIR",
-      "fr": "CSIRT et DFIR"
+      "fr": "Investigation numérique et réponse à incident"
     },
     "description": {
       "en": "Reconstruct timelines and write defensible incident reports.",
-      "fr": "Reconstituer une chronologie et rédiger des rapports d’incident étayés."
+      "fr": "Reconstituez la chronologie d’un incident et rédigez un rapport qui distingue les faits des hypothèses."
     },
     "modules": [
       "m02",
@@ -65,11 +65,11 @@
     "id": "security",
     "title": {
       "en": "AI Security",
-      "fr": "Sécurité de l’IA"
+      "fr": "Sécurité des applications d’IA"
     },
     "description": {
       "en": "Trace trust boundaries and reduce the impact of unsafe model output.",
-      "fr": "Repérer les frontières de confiance et limiter l’impact des sorties à risque."
+      "fr": "Repérez les données qui peuvent tromper le modèle et limitez les actions que l’application peut exécuter."
     },
     "modules": [
       "m03",
@@ -83,11 +83,11 @@
     "id": "agents",
     "title": {
       "en": "Agentic Engineering",
-      "fr": "Ingénierie des agents"
+      "fr": "Conception d’agents IA"
     },
     "description": {
       "en": "Build auditable tool integrations with human approval gates.",
-      "fr": "Concevoir des intégrations auditables avec validation humaine."
+      "fr": "Reliez un agent à des outils, gardez une trace de ses actions et décidez quand demander l’accord d’un analyste."
     },
     "modules": [
       "m02",
@@ -102,11 +102,11 @@
     "id": "local",
     "title": {
       "en": "Local AI",
-      "fr": "IA locale"
+      "fr": "Exécuter un modèle en local"
     },
     "description": {
       "en": "Budget memory, choose open weights and secure inference endpoints.",
-      "fr": "Estimer la mémoire, choisir des poids ouverts et sécuriser l’inférence."
+      "fr": "Estimez la mémoire nécessaire, choisissez un modèle à poids ouverts et protégez l’accès au service qui l’exécute."
     },
     "modules": [
       "m02",

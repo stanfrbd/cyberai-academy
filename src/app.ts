@@ -36,7 +36,7 @@ function exportProgress() {
 const warning = () => {
   one("#alert")!.textContent = t(
     "Browser storage unavailable or invalid. Changes are temporary. Export before leaving this page.",
-    "Stockage indisponible ou invalide. Changements temporaires. Exportez avant de quitter cette page.",
+    "Ce navigateur ne peut pas enregistrer votre progression. Pour la conserver, exportez-la avant de quitter la page.",
   );
   const button = document.createElement("button");
   button.type = "button";
@@ -122,7 +122,10 @@ for (const pre of all("pre")) {
       await navigator.clipboard.writeText(pre.textContent);
       b.textContent = t("Copied", "Copié");
     } catch {
-      b.textContent = t("Select manually", "Sélection manuelle");
+      b.textContent = t(
+        "Select manually",
+        "Sélectionnez le code pour le copier",
+      );
     }
     setTimeout(() => (b.textContent = copy), 2000);
   };
@@ -179,7 +182,8 @@ if (search) {
         })
       : [];
     one("#matches")!.textContent = q
-      ? matches.length + t(" results", " résultats")
+      ? matches.length +
+        t(" results", matches.length === 1 ? " résultat" : " résultats")
       : "";
     one("#results")!.replaceChildren(
       ...matches.map((m) =>
@@ -199,7 +203,7 @@ async function loadCatalog(): Promise<Catalog> {
     one("#alert")!.append(
       t(
         " Unable to load the curriculum. Reload to enable progress tracking and quiz scoring.",
-        " Impossible de charger le programme. Rechargez la page pour activer le suivi et la notation des quiz.",
+        " Impossible de charger le programme. Actualisez la page pour enregistrer vos progrès et corriger les quiz.",
       ),
     );
     throw error;
@@ -228,7 +232,7 @@ const ask = () =>
   confirm(
     t(
       "Clear these saved results? This cannot be undone.",
-      "Effacer ces données enregistrées ? Cette action est irréversible.",
+      "Voulez-vous vraiment effacer ces résultats ? Cette action est irréversible.",
     ),
   );
 function refresh() {
@@ -250,7 +254,7 @@ function refresh() {
   for (const a of all<HTMLAnchorElement>(".resume")) {
     if (resume) a.href = lessonLink(resume).href;
     if (recent.length || state.done.length)
-      a.textContent = t("Continue learning →", "Continuer →");
+      a.textContent = t("Continue learning →", "Reprendre →");
   }
   for (const el of all("[data-current]"))
     el.hidden = el.dataset.current !== path.id;
@@ -293,10 +297,16 @@ function refresh() {
       ? s.done +
         "/" +
         s.total +
-        t(" lessons complete · ", " leçons terminées · ") +
-        s.left +
-        t(" left", " restantes") +
-        (s.minutes ? " · " + duration(s.minutes) : " ✓")
+        t(
+          " lessons complete · " + s.left + " left",
+          " leçons terminées" +
+            (s.left
+              ? " · " + s.left + (s.left > 1 ? " restantes" : " restante")
+              : ""),
+        ) +
+        (s.minutes
+          ? " · " + duration(s.minutes) + t("", " de travail estimé")
+          : " ✓")
       : t(
           "Select a module to begin.",
           "Sélectionnez un module pour commencer.",
@@ -324,13 +334,13 @@ function refresh() {
           right += c.quizzes[id].ids.length - a.missed.length;
         }
       }
-      return count ? right + "/" + count : t("Unassessed", "Non évalué");
+      return count ? right + "/" + count : t("Unassessed", "Aucun résultat");
     };
     el.textContent =
-      t("Checks", "Acquis") +
+      t("Checks", "Quiz des leçons") +
       " · " +
       result(ms.flatMap((m) => m.lessons.map((l) => l.id))) +
-      t("  |  Assessments", "  |  Évaluations") +
+      t("  |  Assessments", "  |  Quiz des modules") +
       " · " +
       result(ms.map((m) => m.id));
   }
@@ -338,15 +348,18 @@ function refresh() {
     const id = (el.dataset.history || el.dataset.score)!;
     const current = attempts(state, c, id);
     el.textContent = current.length
-      ? t("Best", "Meilleur") +
+      ? t("Best", "Meilleur score") +
         " " +
         Math.max(...current.map((a) => a.score)) +
-        "% · " +
-        t("Last", "Dernier") +
+        t("% · ", " % · ") +
+        t("Last", "Dernier score") +
         " " +
         current.at(-1)!.score +
-        "%"
-      : t("No current attempts", "Aucune tentative à jour");
+        t("%", " %")
+      : t(
+          "No current attempts",
+          "Vous n’avez pas encore passé cette version du quiz.",
+        );
     if (el.dataset.history)
       for (const a of state.attempts.filter((a) => a.quiz === id).reverse()) {
         const p = document.createElement("p");
@@ -367,7 +380,7 @@ function refresh() {
   for (const b of all("[data-path-id]")) {
     const on = path.id === b.dataset.pathId;
     b.setAttribute("aria-pressed", String(on));
-    if (on) b.textContent = t("✓ Following", "✓ Parcours suivi");
+    if (on) b.textContent = t("✓ Following", "✓ Parcours sélectionné");
     b.onclick = () => {
       state.path = b.dataset.pathId!;
       save();
@@ -383,10 +396,10 @@ function refresh() {
     if (!b.dataset.original) b.dataset.original = b.textContent;
     if (on)
       b.textContent = add
-        ? t("✓ Remove from plan", "✓ Retirer du programme")
+        ? t("✓ Remove from plan", "Retirer de mon parcours")
         : bookmark
-          ? t("✓ Bookmarked", "✓ Enregistrée")
-          : t("✓ Completed", "✓ Terminée");
+          ? t("✓ Bookmarked", "✓ Dans mes favoris")
+          : t("✓ Completed", "✓ Leçon terminée");
     else if (!b.children.length) b.textContent = b.dataset.original!;
     b.onclick = () => {
       toggle(list, id);
@@ -445,7 +458,7 @@ if (exp && imp) {
         confirm(
           t(
             "Replace all local progress with this file?",
-            "Remplacer toute la progression locale par ce fichier ?",
+            "Remplacer votre progression dans ce navigateur par celle du fichier ?",
           ),
         )
       ) {
@@ -459,7 +472,7 @@ if (exp && imp) {
     } catch {
       msg.textContent = t(
         "Invalid progress file. Nothing changed.",
-        "Fichier invalide. Aucune modification.",
+        "Le fichier est invalide. Votre progression reste inchangée.",
       );
     }
     imp.value = "";
@@ -502,8 +515,11 @@ for (const form of all<HTMLFormElement>("form[data-quiz]")) {
   function evaluate(f: HTMLFieldSetElement) {
     const ok = grade(answers(f), f.dataset.key!.split(",").map(Number));
     one("[role=status]", f)!.textContent = ok
-      ? t("✓ Correct", "✓ Exact")
-      : t("✗ Review the explanation", "✗ Relisez l’explication");
+      ? t("✓ Correct", "✓ Bonne réponse")
+      : t(
+          "✗ Review the explanation",
+          "✗ Réponse incorrecte. Consultez le corrigé.",
+        );
     for (const s of all("small", f)) s.hidden = false;
     return ok;
   }
@@ -574,17 +590,20 @@ for (const form of all<HTMLFormElement>("form[data-quiz]")) {
     refresh();
     result.textContent =
       score +
-      "% · " +
+      t("% · ", " % · ") +
       (shown.length - wrong.length) +
       "/" +
       shown.length +
       (id.length === 3 || id === "final"
         ? score >= c.threshold
           ? t(" · Passed", " · Réussi")
-          : t(" · Try again", " · À revoir")
+          : t(" · Try again", " · Vous pouvez réessayer")
         : "") +
       (wrong.length
-        ? t(" · See explanations above", " · Voir les explications ci-dessus")
+        ? t(
+            " · See explanations above",
+            " · Consultez les explications sous chaque réponse.",
+          )
         : "");
     result.focus();
     submit.hidden = true;

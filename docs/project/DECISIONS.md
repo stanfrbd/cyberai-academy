@@ -15,3 +15,7 @@ Use Node 24 native TypeScript and a small static generator. The site has one sha
 ## Pages branch deployment
 
 The owner enabled main /docs and authorized direct merge after an independent agent review of PR #1. Publish the exact HTML, assets, export, notices and .nojekyll from the validated build. Keep the existing guides and project records. The Academy CI job checks for stale output. GitHub's built-in branch publisher is the sole deployment mechanism. This avoids competing releases and removes write and OIDC permissions from the project workflow.
+
+## French editorial review
+
+Use professional French as used in France and address learners as *vous*. Lead with a realistic task, make missing evidence explicit and explain the consequences of each option. Keep code, units and technical claims aligned with English. Preserve the progression keys for purely editorial changes. The French threshold simulator identifies the affected messages by number, using the same sample and decisions as the English counts. See [translation guidance](../translation-guide.md). Editorial review requires checking the rendered course and the questions in isolation, including revision mode.

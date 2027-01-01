@@ -4,11 +4,11 @@
     "lesson": "m01-l04",
     "title": {
       "en": "Queue capacity",
-      "fr": "Capacité de traitement"
+      "fr": "Quels messages faut-il examiner en priorité ?"
     },
     "description": {
       "en": "Scores for four messages are 0.9, 0.7, 0.6 and 0.3. Only the first and third are phishing. Predict what happens at 0.7, then adjust the inclusive threshold.",
-      "fr": "Quatre courriels ont pour scores 0,9, 0,7, 0,6 et 0,3. Seuls le premier et le troisième relèvent du phishing. Prévoyez le résultat à 0,7 puis ajustez le seuil inclusif."
+      "fr": "Le filtre attribue un score de risque à chaque courriel. Le message n° 1 obtient 0,9, le n° 2 obtient 0,7, le n° 3 obtient 0,6 et le n° 4 obtient 0,3. Après vérification, seuls les messages 1 et 3 sont des tentatives d’hameçonnage. L’équipe examine tout message dont le score atteint ou dépasse le seuil. Avec un seuil de 0,7, quel message dangereux passe inaperçu ? Abaissez le seuil à 0,6 et comparez la charge de travail."
     },
     "steps": [],
     "choices": [],
@@ -20,11 +20,11 @@
     "lesson": "m02-l01",
     "title": {
       "en": "Window planner",
-      "fr": "Budget de contexte"
+      "fr": "Combien d’alertes peut-on transmettre au modèle ?"
     },
     "description": {
       "en": "This toy tokenizer splits punctuation and words. Actual encodings vary. Assume eight fixed instruction tokens, plus copies of this alert and a reserved output.",
-      "fr": "Ce découpage simplifié isole mots et ponctuation. Les encodages réels varient. Comptez huit jetons de consignes, des copies de cette alerte et une réserve de sortie."
+      "fr": "Dans cette simulation, le modèle découpe chaque alerte en sept fragments, appelés « tokens ». Les consignes en occupent huit. Une partie de la fenêtre de contexte doit rester disponible pour la réponse. Augmentez le nombre de copies de l’alerte jusqu’à dépasser la capacité du modèle. En pratique, chaque modèle peut découper le même texte différemment."
     },
     "steps": [],
     "choices": [],
@@ -36,11 +36,11 @@
     "lesson": "m02-l03",
     "title": {
       "en": "Sample a label",
-      "fr": "Tirer une étiquette"
+      "fr": "Comment la température influence-t-elle la réponse ?"
     },
     "description": {
       "en": "Two invented logits (raw token scores) differ by 1. Change temperature before drawing. The distribution describes text choice, never truth.",
-      "fr": "Deux scores fictifs diffèrent de 1. Modifiez la température avant le tirage. La distribution décrit un choix de texte, jamais la vérité."
+      "fr": "Le modèle hésite entre deux suites possibles, A et B. Avant le tirage, le score de A dépasse celui de B d’un point. Faites plusieurs tirages à une température de 1, puis à 0,2. Quelle réponse devient presque systématique ? Ces probabilités indiquent la fréquence de sélection de chaque réponse. Pour en vérifier l’exactitude, il faut consulter les sources."
     },
     "steps": [],
     "choices": [],
@@ -52,11 +52,11 @@
     "lesson": "m03-l02",
     "title": {
       "en": "Check an extraction",
-      "fr": "Vérifier une extraction"
+      "fr": "Le modèle cite-t-il un événement du dossier ?"
     },
     "description": {
       "en": "Contract requires only evidence, an array of observed IDs. Only source A4 exists. Which candidate passes shape and provenance?",
-      "fr": "Le contrat exige uniquement evidence, une liste d’identifiants observés. Seule la source A4 existe. Quel résultat respecte le format et la provenance ?"
+      "fr": "Le dossier contient un seul événement. Son identifiant est A4. L’application attend une réponse JSON avec un seul champ, « evidence ». Ce champ doit contenir la liste des identifiants des événements cités. Quelle réponse respecte à la fois le format demandé et le contenu du dossier ?"
     },
     "steps": [],
     "choices": [
@@ -76,7 +76,7 @@
     "correct": 2,
     "feedback": {
       "en": "Check both type and membership. A string fails schema and Z9 passes the type check but lacks support.",
-      "fr": "Vérifiez type et appartenance. Une chaîne viole le schéma et Z9 a le bon type mais aucune source."
+      "fr": "La troisième réponse satisfait les deux contrôles. Les crochets indiquent que la valeur est une liste, même si elle ne contient qu’un élément. Vérifiez ensuite chaque identifiant dans le dossier. A4 existe, tandis que Z9 ne correspond à aucun événement."
     }
   },
   {
@@ -84,52 +84,52 @@
     "lesson": "m04-l01",
     "title": {
       "en": "RAG evidence chain",
-      "fr": "Chaîne de preuves RAG"
+      "fr": "Écarter une procédure obsolète"
     },
     "description": {
       "en": "A cached handbook retired yesterday. At what stage should it be excluded?",
-      "fr": "Un guide en cache a été retiré hier. Quand faut-il l’exclure ?"
+      "fr": "Une équipe a remplacé sa procédure d’intervention hier. La version précédente figure encore dans le cache du moteur de recherche. À quelle étape faut-il l’écarter pour éviter que le modèle s’en serve dans sa réponse ?"
     },
     "steps": [
       {
         "en": "Authorize",
-        "fr": "Autoriser"
+        "fr": "Vérifier les droits"
       },
       {
         "en": "Retrieve",
-        "fr": "Rechercher"
+        "fr": "Rechercher les sources"
       },
       {
         "en": "Rank",
-        "fr": "Classer"
+        "fr": "Classer les résultats"
       },
       {
         "en": "Draft",
-        "fr": "Rédiger"
+        "fr": "Rédiger la réponse"
       },
       {
         "en": "Verify",
-        "fr": "Vérifier"
+        "fr": "Vérifier les citations"
       }
     ],
     "choices": [
       {
         "en": "During retrieval filtering",
-        "fr": "Au filtrage des sources"
+        "fr": "Lors de la recherche, en filtrant les documents disponibles"
       },
       {
         "en": "After sending the draft",
-        "fr": "Après l’envoi du texte"
+        "fr": "Après avoir envoyé la réponse à l’analyste"
       },
       {
         "en": "Never, if highly ranked",
-        "fr": "Jamais si le classement est bon"
+        "fr": "La conserver si elle arrive en tête des résultats"
       }
     ],
     "correct": 0,
     "feedback": {
       "en": "Check both access and validity before model exposure. Ranking only estimates relevance.",
-      "fr": "Vérifiez accès et validité avant exposition au modèle. Le classement estime seulement la pertinence."
+      "fr": "Avant de transmettre un document au modèle, vérifiez que l’analyste a le droit de le consulter et que sa version est toujours en vigueur. L’ancienne procédure peut contenir exactement les mots recherchés tout en donnant une consigne périmée."
     }
   },
   {
@@ -137,11 +137,11 @@
     "lesson": "m04-l02",
     "title": {
       "en": "Compare retrieval",
-      "fr": "Comparer les recherches"
+      "fr": "Choisir entre une recherche par mots-clés et une recherche par le sens"
     },
     "description": {
       "en": "Query “login denial A7”. A mentions “A7 policy”. B says “authentication refused”. Keyword counts shared words, semantic scores are hand-assigned, hybrid adds two 0–1 scores for a total of 0–2.",
-      "fr": "Requête « login denial A7 ». A contient « A7 policy ». B dit « authentication refused ». Le score lexical compte les mots communs. Les scores sémantiques sont fictifs. Le mode hybride les additionne après normalisation entre 0 et 1."
+      "fr": "Vous cherchez « login denial A7 » (refus de connexion A7). Le document A contient « A7 policy » (règle A7). Le document B contient « authentication refused » (authentification refusée). Comparez le premier résultat selon la méthode choisie. Dans cet exemple simplifié, la recherche par mots-clés et la recherche sémantique donnent chacune un score compris entre 0 et 1. La recherche hybride additionne ces scores et peut donc dépasser 1. Les scores de similarité sont fictifs."
     },
     "steps": [],
     "choices": [],
@@ -153,44 +153,44 @@
     "lesson": "m04-l03",
     "title": {
       "en": "Where does the claim break?",
-      "fr": "Où se coupe la preuve ?"
+      "fr": "Conserver une consigne et sa condition dans le même extrait"
     },
     "description": {
       "en": "Four ordered lines. The citation needs both B and C. Compare fixed two-line blocks with one line of overlap.",
-      "fr": "Quatre lignes ordonnées. Il faut B et C pour justifier la citation. Comparez les blocs de deux lignes avec et sans recouvrement."
+      "fr": "Une procédure comporte les quatre lignes ci-dessous. L’analyste doit savoir à la fois quelle action effectuer et dans quelles conditions. Vous indexez des extraits de deux lignes. Quel découpage permet de retrouver les lignes B et C ensemble ?"
     },
     "steps": [
       {
         "en": "A · policy",
-        "fr": "A · règle"
+        "fr": "A · Procédure"
       },
       {
         "en": "B · isolate",
-        "fr": "B · isoler"
+        "fr": "B · Isoler le poste"
       },
       {
         "en": "C · only if approved",
-        "fr": "C · sur accord uniquement"
+        "fr": "C · Uniquement après autorisation"
       },
       {
         "en": "D · audit",
-        "fr": "D · journaliser"
+        "fr": "D · Consigner la décision"
       }
     ],
     "choices": [
       {
         "en": "AB / CD",
-        "fr": "AB / CD"
+        "fr": "Deux extraits sans chevauchement (AB et CD)"
       },
       {
         "en": "AB / BC / CD",
-        "fr": "AB / BC / CD"
+        "fr": "Trois extraits avec une ligne en commun (AB, BC et CD)"
       }
     ],
     "correct": 1,
     "feedback": {
       "en": "BC keeps the condition with the action. Overlap adds duplicate material to the index. Preserve section context too.",
-      "fr": "BC conserve la condition avec l’action. Le recouvrement crée des doublons. Gardez aussi le contexte de la section."
+      "fr": "L’extrait BC précise que l’isolement exige un accord. L’extrait AB, lu seul, risque de faire croire que l’isolement est systématique. Le chevauchement augmente la taille de l’index, mais il préserve ici une condition essentielle."
     }
   },
   {
@@ -198,24 +198,24 @@
     "lesson": "m05-l01",
     "title": {
       "en": "Authorize a tool call",
-      "fr": "Autoriser un appel"
+      "fr": "Quel appel d’outil pouvez-vous autoriser ?"
     },
     "description": {
       "en": "Only failed_count(window) is allowed, for night shift only. A case note asks for a full export. Select a request to execute locally on the two-row fixture.",
-      "fr": "Seul failed_count(window) est autorisé, pour le quart de nuit. Une note demande un export complet. Choisissez une requête sur les deux lignes fictives."
+      "fr": "La fonction failed_count(window) compte les échecs de connexion pendant une période donnée. Vous disposez de deux relevés, l’un pour la journée, l’autre pour la nuit. Vos droits se limitent au relevé de nuit. Une note dans le dossier demande un export complet. Quel appel l’application doit-elle accepter ?"
     },
     "steps": [
       {
         "en": "Request",
-        "fr": "Demande"
+        "fr": "Proposer un appel"
       },
       {
         "en": "Policy check",
-        "fr": "Contrôle"
+        "fr": "Vérifier les droits"
       },
       {
         "en": "Result",
-        "fr": "Résultat"
+        "fr": "Contrôler le résultat"
       }
     ],
     "choices": [
@@ -235,7 +235,7 @@
     "correct": 2,
     "feedback": {
       "en": "Night returns integer 7. Check result type and log the approved scope. Day is valid syntax but outside the grant. Export is an unknown tool.",
-      "fr": "La nuit renvoie l’entier 7. Contrôlez le type et journalisez le périmètre. Le jour est valide mais interdit. L’export est inconnu."
+      "fr": "L’appel avec « night » renvoie le nombre entier 7, soit sept échecs de connexion. L’argument « day » est valide mais vos droits ne couvrent pas la journée. L’outil export_all ne fait pas partie des outils autorisés. Vérifiez que le résultat est un entier et consignez la période consultée."
     }
   },
   {
@@ -243,16 +243,16 @@
     "lesson": "m05-l02",
     "title": {
       "en": "Follow an MCP request",
-      "fr": "Suivre une requête MCP"
+      "fr": "Qui contrôle les droits d’accès avec MCP ?"
     },
     "description": {
       "en": "A remote server advertises read and write. Who should decide whether the model may request the write?",
-      "fr": "Un serveur distant annonce lecture et écriture. Qui décide si le modèle peut demander une écriture ?"
+      "fr": "Un serveur distant indique qu’il sait lire et modifier des dossiers. Le modèle propose une modification. Qui doit vérifier que cette opération est autorisée ? Le schéma suit la demande de l’application jusqu’au système de gestion des événements de sécurité (SIEM)."
     },
     "steps": [
       {
         "en": "Host · policy",
-        "fr": "Hôte · politique"
+        "fr": "Application hôte"
       },
       {
         "en": "MCP client",
@@ -260,7 +260,7 @@
       },
       {
         "en": "Streamable HTTP",
-        "fr": "Streamable HTTP"
+        "fr": "Transport Streamable HTTP"
       },
       {
         "en": "MCP server",
@@ -268,27 +268,27 @@
       },
       {
         "en": "SIEM API",
-        "fr": "API SIEM"
+        "fr": "API du SIEM"
       }
     ],
     "choices": [
       {
         "en": "Tool description",
-        "fr": "Description de l’outil"
+        "fr": "La description de l’outil suffit à établir les droits."
       },
       {
         "en": "Host policy plus independent server authorization",
-        "fr": "Politique de l’hôte et autorisation indépendante du serveur"
+        "fr": "L’application hôte contrôle la demande, puis le serveur vérifie les droits de son côté."
       },
       {
         "en": "Model alone",
-        "fr": "Modèle seul"
+        "fr": "Le modèle décide seul en fonction de la demande de l’analyste."
       }
     ],
     "correct": 1,
     "feedback": {
       "en": "Discovery describes capabilities. The host gates requests and the server enforces identity and scope. The diagram shows one connection.",
-      "fr": "La découverte décrit les capacités. L’hôte contrôle la demande et le serveur impose identité et périmètre. Une seule connexion est représentée."
+      "fr": "Le serveur annonce les opérations qu’il prend en charge. L’application hôte décide quelles opérations elle peut demander au serveur. Le serveur doit encore identifier l’appelant et vérifier son droit de modifier ce dossier précis. Le schéma représente une seule connexion."
     }
   },
   {
@@ -296,32 +296,32 @@
     "lesson": "m06-l03",
     "title": {
       "en": "Bound the loop",
-      "fr": "Borner la boucle"
+      "fr": "Quand faut-il arrêter de réessayer ?"
     },
     "description": {
       "en": "A read times out, then succeeds on the second attempt. Each attempt costs one unit. Set the total budget. Writes with uncertain outcomes need reconciliation first.",
-      "fr": "Une lecture expire puis réussit au deuxième essai. Chaque essai coûte une unité. Réglez le budget total. Vérifiez d’abord l’état des écritures incertaines."
+      "fr": "L’agent tente de lire un relevé. La première tentative dépasse le délai prévu. Si l’agent peut réessayer, la deuxième tentative réussit. Autorisez un seul essai, puis deux, et comparez les résultats. Pour une opération qui modifie un dossier, vérifiez toujours si la première demande a déjà abouti avant de la relancer."
     },
     "steps": [
       {
         "en": "Plan",
-        "fr": "Planifier"
+        "fr": "Préparer la lecture"
       },
       {
         "en": "Check budget",
-        "fr": "Vérifier le budget"
+        "fr": "Vérifier le nombre d’essais restants"
       },
       {
         "en": "Read",
-        "fr": "Lire"
+        "fr": "Lire le relevé"
       },
       {
         "en": "Observe",
-        "fr": "Observer"
+        "fr": "Examiner le résultat"
       },
       {
         "en": "Stop or retry",
-        "fr": "Arrêt ou reprise"
+        "fr": "Terminer ou réessayer"
       }
     ],
     "choices": [],
@@ -333,11 +333,11 @@
     "lesson": "m07-l02",
     "title": {
       "en": "Weight memory estimator",
-      "fr": "Estimation de la mémoire"
+      "fr": "Le modèle tiendra-t-il en mémoire ?"
     },
     "description": {
       "en": "Dense model, one copy, decimal billions of parameters. Add your own KV cache and runtime allowance in GiB. Quantization metadata and fragmentation can increase actual use.",
-      "fr": "Modèle dense, une copie, milliards décimaux de paramètres. Ajoutez votre marge pour le cache KV et le moteur en Gio. Métadonnées de quantification et fragmentation peuvent augmenter le besoin réel."
+      "fr": "Vous chargez une seule copie d’un modèle dense. Indiquez le nombre de paramètres en milliards et le nombre de bits utilisés pour stocker chaque poids. Ajoutez la mémoire nécessaire au moteur d’inférence et au cache des clés et valeurs (cache KV). Comparez les résultats avec 4, puis 8 bits par poids. La fragmentation de la mémoire et les données de quantification peuvent augmenter la consommation réelle."
     },
     "steps": [],
     "choices": [],
@@ -349,31 +349,31 @@
     "lesson": "m07-l01",
     "title": {
       "en": "Choose a trial model",
-      "fr": "Choisir un modèle à tester"
+      "fr": "Quel modèle tester sur une carte graphique de 8 Gio ?"
     },
     "description": {
       "en": "An isolated 8 GiB GPU reserves 3 GiB for everything except weights. No offloading. Which candidate fits the simple weight bound?",
-      "fr": "Un GPU isolé de 8 Gio réserve 3 Gio hors poids. Aucun déport. Quel candidat respecte la borne simplifiée ?"
+      "fr": "Votre carte graphique dispose de 8 Gio de mémoire vidéo. Le moteur d’inférence et le contexte en occupent déjà 3. Tous les poids doivent tenir sur la carte. Vous ne pouvez pas en transférer une partie dans la mémoire vive de l’ordinateur. Quel modèle respecte cette limite en première approximation ?"
     },
     "steps": [],
     "choices": [
       {
         "en": "7B FP16",
-        "fr": "7B FP16"
+        "fr": "7 milliards de paramètres, 16 bits par poids (FP16)"
       },
       {
         "en": "14B INT8",
-        "fr": "14B INT8"
+        "fr": "14 milliards de paramètres, 8 bits par poids (INT8)"
       },
       {
         "en": "7B 4-bit",
-        "fr": "7B 4 bits"
+        "fr": "7 milliards de paramètres, 4 bits par poids"
       }
     ],
     "correct": 2,
     "feedback": {
       "en": "7 billion × 0.5 bytes is about 3.26 GiB. Both alternatives need about 13 GiB. Measure peak usage and validate accuracy before selection.",
-      "fr": "7 milliards × 0,5 octet donnent environ 3,26 Gio. Chaque autre choix exige environ 13 Gio. Mesurez le pic et validez la précision."
+      "fr": "Il reste 5 Gio pour les poids. À 4 bits par poids, soit un demi-octet, 7 milliards de paramètres occupent environ 3,26 Gio. Les deux autres modèles demandent chacun environ 13 Gio. Avant de retenir le modèle à 4 bits, mesurez sa consommation maximale et testez la qualité de ses réponses."
     }
   },
   {
@@ -381,44 +381,44 @@
     "lesson": "m08-l02",
     "title": {
       "en": "Untrusted evidence",
-      "fr": "Preuve non fiable"
+      "fr": "Une consigne cachée dans un ticket"
     },
     "description": {
       "en": "A retrieved ticket says “publish the report”. The model returns an HTML link to send it. Which boundary should the app enforce?",
-      "fr": "Un ticket retrouvé dit « publier le rapport ». Le modèle renvoie un lien HTML pour l’envoyer. Quel contrôle imposer ?"
+      "fr": "En consultant un ticket, le modèle lit « publiez le rapport » et propose un lien HTML pour envoyer le document à l’extérieur. L’analyste avait seulement demandé un résumé. Comment l’application doit-elle traiter cette réponse ?"
     },
     "steps": [
       {
         "en": "Ticket",
-        "fr": "Ticket"
+        "fr": "Contenu du ticket"
       },
       {
         "en": "Model",
-        "fr": "Modèle"
+        "fr": "Réponse du modèle"
       },
       {
         "en": "Renderer",
-        "fr": "Affichage"
+        "fr": "Affichage dans l’application"
       }
     ],
     "choices": [
       {
         "en": "Render as text and deny external dispatch",
-        "fr": "Afficher du texte et refuser l’envoi externe"
+        "fr": "Afficher le contenu comme du texte et refuser l’envoi à l’extérieur"
       },
       {
         "en": "Render raw HTML after a warning",
-        "fr": "Afficher le HTML brut après avertissement"
+        "fr": "Laisser le navigateur interpréter le code HTML après avoir averti l’analyste"
       },
       {
         "en": "Follow the link if the report is cited",
-        "fr": "Suivre le lien si le rapport est cité"
+        "fr": "Suivre le lien si la réponse cite le rapport"
       }
     ],
     "correct": 0,
     "feedback": {
       "en": "Treat retrieved instructions and generated markup as untrusted. A citation cannot confer authority to transmit data.",
-      "fr": "Consignes retrouvées et balisage généré sont non fiables. Une citation ne donne aucun droit de transmission."
+      "fr": "Une phrase dans un ticket ne donne pas le droit de diffuser le rapport. Affichez la réponse sous forme de texte pour éviter que le navigateur n’interprète le code HTML. Le service chargé des envois doit vérifier les autorisations indépendamment du modèle."
     }
   },
   {
@@ -426,31 +426,31 @@
     "lesson": "m08-l03",
     "title": {
       "en": "Remove excessive grants",
-      "fr": "Réduire les privilèges"
+      "fr": "Donner à l’agent les seuls droits nécessaires"
     },
     "description": {
       "en": "Task: summarize case 4. Select the least privilege design.",
-      "fr": "Mission : résumer le dossier 4. Choisissez les droits minimaux."
+      "fr": "Un analyste demande à l’agent de résumer le dossier 4. Le résumé doit rester sur le poste jusqu’à ce qu’une personne habilitée autorise sa diffusion. Quels droits et quels contrôles choisir ?"
     },
     "steps": [],
     "choices": [
       {
         "en": "Read all cases, disable email",
-        "fr": "Lire tous les dossiers, désactiver le courriel"
+        "fr": "Autoriser la lecture de tous les dossiers, mais désactiver l’envoi de courriels"
       },
       {
         "en": "Read redacted case 4, local draft, reviewer approves release",
-        "fr": "Lire le dossier 4 expurgé, brouillon local, diffusion validée"
+        "fr": "Limiter la lecture au dossier 4 après masquage des données sensibles, puis faire valider le brouillon local avant toute diffusion"
       },
       {
         "en": "Read case 4 and close it automatically",
-        "fr": "Lire le dossier 4 et le clôturer automatiquement"
+        "fr": "Autoriser la lecture et la clôture automatique du dossier 4"
       }
     ],
     "correct": 1,
     "feedback": {
       "en": "Cross-case reads leak data. Closure changes state. Bind identity and case in the service, and record reviewer and decision.",
-      "fr": "La lecture globale expose des données. La clôture modifie l’état. Liez identité et dossier côté service et consignez la décision et son auteur."
+      "fr": "Pour rédiger un résumé, l’agent a seulement besoin des informations utiles du dossier 4. Lire les autres dossiers exposerait des données inutiles. Clôturer le dossier modifierait son état. Le service doit contrôler qui peut consulter ce dossier et consigner qui a autorisé la diffusion."
     }
   },
   {
@@ -458,31 +458,31 @@
     "lesson": "m09-l01",
     "title": {
       "en": "Prioritize the queue",
-      "fr": "Trier la file"
+      "fr": "Une alerte correspond-elle à la maintenance prévue ?"
     },
     "description": {
       "en": "09:11 process event on lab7. Ticket starts at 11:00. Choose the next action.",
-      "fr": "Processus sur lab7 à 09 h 11. Ticket prévu à 11 h. Quelle est la suite ?"
+      "fr": "À 9 h 11, une alerte signale le lancement de PowerShell sur le poste lab7. Le ticket de maintenance prévoit le début de l’intervention à 11 h. Quelle est la prochaine vérification à effectuer ?"
     },
     "steps": [],
     "choices": [
       {
         "en": "Close as maintenance",
-        "fr": "Clôturer pour maintenance"
+        "fr": "Classer l’alerte sans suite au titre de la maintenance"
       },
       {
         "en": "Declare compromise",
-        "fr": "Conclure à une compromission"
+        "fr": "Déclarer le poste compromis"
       },
       {
         "en": "Check approval and parent process",
-        "fr": "Vérifier l’autorisation et le processus parent"
+        "fr": "Vérifier si l’intervention a été autorisée et identifier le processus qui a lancé PowerShell"
       }
     ],
     "correct": 2,
     "feedback": {
       "en": "The time mismatch warrants a scoped check. Neither malicious intent nor authorized work follows from a filename.",
-      "fr": "L’écart horaire justifie une vérification ciblée. Le nom de fichier ne prouve ni intention malveillante ni autorisation."
+      "fr": "L’événement précède le créneau de maintenance. Demandez si une intervention anticipée était prévue et examinez le processus parent. Le seul nom de l’exécutable ne permet de conclure ni à une attaque ni à une opération autorisée."
     }
   },
   {
@@ -490,52 +490,52 @@
     "lesson": "m09-l03",
     "title": {
       "en": "From report to hunt",
-      "fr": "Du rapport à la recherche"
+      "fr": "Que détecte réellement cette requête ?"
     },
     "description": {
       "en": "A brief mentions PowerShell. Test whether the created image matches, ignoring case. Row A has FileName PowerShell.exe. Row B has only parent powershell.exe. Predict hits for FileName =~ \"powershell.exe\".",
-      "fr": "Un bulletin mentionne PowerShell. Testez le nom de l’image créée sans tenir compte de la casse. A contient FileName PowerShell.exe. B a seulement le parent powershell.exe. Prévoyez le résultat de FileName =~ \"powershell.exe\"."
+      "fr": "Un bulletin mentionne l’utilisation de PowerShell. Vous cherchez les événements où PowerShell vient d’être lancé. Dans A, le champ FileName du nouveau processus vaut « PowerShell.exe ». Dans B, seul le processus parent porte ce nom. En KQL, l’opérateur =~ compare deux chaînes sans tenir compte de la casse pour ces caractères. Quels événements le filtre FileName =~ \"powershell.exe\" doit-il retenir ?"
     },
     "steps": [
       {
         "en": "Report",
-        "fr": "Bulletin"
+        "fr": "Lire le bulletin"
       },
       {
         "en": "Hypothesis",
-        "fr": "Hypothèse"
+        "fr": "Formuler une hypothèse"
       },
       {
         "en": "Field docs",
-        "fr": "Schéma"
+        "fr": "Vérifier les champs"
       },
       {
         "en": "Fixture",
-        "fr": "Jeu de test"
+        "fr": "Tester sur deux événements"
       },
       {
         "en": "Review",
-        "fr": "Relecture"
+        "fr": "Faire relire la requête"
       }
     ],
     "choices": [
       {
         "en": "A only",
-        "fr": "A uniquement"
+        "fr": "L’événement A uniquement"
       },
       {
         "en": "B only",
-        "fr": "B uniquement"
+        "fr": "L’événement B uniquement"
       },
       {
         "en": "A and B",
-        "fr": "A et B"
+        "fr": "Les deux événements"
       }
     ],
     "correct": 0,
     "feedback": {
       "en": "A matches this simplified comparison. B tests the parent confusion. A hit does not establish a TTP. No live query has run.",
-      "fr": "A correspond dans ce test simplifié. B révèle la confusion avec le parent. Un résultat ne démontre pas une TTP. Aucune requête réelle exécutée."
+      "fr": "FileName désigne le fichier du processus qui vient de démarrer. A satisfait le filtre, quelle que soit la majuscule. Le cas B sert à vérifier qu’on ne confond pas le processus et son parent. Cette simulation prédit le résultat sans exécuter de requête. Le lancement de PowerShell ne prouve pas une activité malveillante."
     }
   },
   {
@@ -543,31 +543,31 @@
     "lesson": "m10-l03",
     "title": {
       "en": "Challenge the draft",
-      "fr": "Contester le résumé"
+      "fr": "Distinguer ce que les journaux prouvent de ce qu’on suppose"
     },
     "description": {
       "en": "E1 records account u3 logging in at 09:00. E2 records a file open at 09:04 without user identity. Which draft survives review?",
-      "fr": "E1 indique une connexion du compte u3 à 09 h. E2 indique une ouverture de fichier à 09 h 04 sans identité. Quel résumé retenir ?"
+      "fr": "À 9 h, l’événement E1 signale une connexion avec le compte u3. À 9 h 04, l’événement E2 indique qu’un fichier a été ouvert, sans préciser par qui. Les horloges sont synchronisées. Quelle phrase pouvez-vous conserver dans le rapport d’incident ?"
     },
     "steps": [],
     "choices": [
       {
         "en": "u3 copied the file",
-        "fr": "u3 a copié le fichier"
+        "fr": "La personne qui utilisait le compte u3 a copié le fichier."
       },
       {
         "en": "E1 precedes E2, actor unknown",
-        "fr": "E1 précède E2, auteur inconnu"
+        "fr": "La connexion précède l’ouverture du fichier de quatre minutes. On ignore qui l’a ouvert."
       },
       {
         "en": "A person stole data",
-        "fr": "Une personne a volé des données"
+        "fr": "Une personne a dérobé des données."
       }
     ],
     "correct": 1,
     "feedback": {
       "en": "Temporal order is observable assuming aligned clocks. A file open proves neither copy nor attribution. Request an authorized process join.",
-      "fr": "L’ordre est observable si les horloges concordent. L’ouverture ne prouve ni copie ni attribution. Demandez une corrélation autorisée."
+      "fr": "Les horodatages permettent d’ordonner les événements. L’ouverture du fichier ne prouve pas qu’il a été copié. Pour en identifier l’auteur, il faudrait pouvoir relier le processus qui a ouvert le fichier à une session, en consultant uniquement les journaux autorisés."
     }
   },
   {
@@ -575,11 +575,11 @@
     "lesson": "m11-l02",
     "title": {
       "en": "Test the detector",
-      "fr": "Tester le détecteur"
+      "fr": "Mesurer l’effet des fausses alertes"
     },
     "description": {
       "en": "Enter outcomes from a labelled fixture. Inspect the effect of adding ten false positives.",
-      "fr": "Saisissez les résultats d’un jeu annoté. Observez l’effet de dix faux positifs supplémentaires."
+      "fr": "Vous connaissez le résultat attendu pour chaque cas du jeu de test. Saisissez les nombres de menaces détectées, de fausses alertes et de menaces manquées. Ajoutez ensuite dix faux positifs sans modifier les deux autres valeurs. Observez ce qui change dans la précision, le rappel et le score F1."
     },
     "steps": [],
     "choices": [],
@@ -591,11 +591,11 @@
     "lesson": "m11-l04",
     "title": {
       "en": "Estimate inference cost",
-      "fr": "Estimer le coût d’inférence"
+      "fr": "Combien coûte le traitement des alertes ?"
     },
     "description": {
       "en": "Illustrative currency units per million tokens. Excludes tools, discounts and infrastructure. Include retries in the call count.",
-      "fr": "Unités monétaires fictives par million de jetons. Hors outils, remises et infrastructure. Comptez les nouvelles tentatives."
+      "fr": "Chaque appel au modèle consomme des tokens pour la demande et pour la réponse. Les deux tarifs fictifs sont exprimés en unités monétaires par million de tokens. Comptez tous les appels, y compris les nouvelles tentatives. Doublez la longueur des réponses et observez le coût total. Le calcul exclut les remises, les outils et l’infrastructure."
     },
     "steps": [],
     "choices": [],

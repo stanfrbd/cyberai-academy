@@ -9,3 +9,10 @@
 - Final local npm run check, nine Chromium journeys and two offline Python tests passed. Eight axe samples clear after language label correction. Saved screenshots and findings in VALIDATION.md. Both repository prefix and root builds checked.
 - Outstanding for release · human editorial sign-off, owner activation of Pages under Settings → Pages → GitHub Actions (API 403), merge PR after approval, verify deployed routes and record URL. Subsequent priorities are timed bilingual pilots and broader assistive technology coverage. The complete implementation is on feat/academy. Do not start from the plan-only main branch until the PR merges.
 - Owner enabled Pages using main /docs and authorized merging PR #1 after agent review. Verified the setting through GitHub. Prepared the branch snapshot and CI comparison. The independent reviewer found a native quiz submission risk and an in-page export gap. Added CSP, disabled pending submit, an export control on the current page and regression coverage. Live verification follows merge.
+
+## French editorial revision · 2027-01-01
+
+- PR #1 merged as e33910a after independent review. The previous manual activation and merge steps above are obsolete. GitHub Pages serves main /docs at https://stanfrbd.github.io/cyberai-academy/.
+- Owner feedback identified unclear French. Three agents are revising modules 1–4, 5–8 and 9–12 respectively, including lesson material, glossary and quizzes. Each also samples another group for semantic review. The coordinator handles interface copy, exercises, final assessment and consistency checks.
+- Reworked French learner controls, simulation instructions and explanations, path and badge descriptions and the final quiz. A new Chromium scenario passed at 360 px, exercising message IDs, schema feedback and preserving a French final result in English.
+- Remaining at this checkpoint: integrate all module revisions, reconcile cross-review findings, rebuild the Pages snapshot and rerun full checks. Preserve the published version until editorial review.
