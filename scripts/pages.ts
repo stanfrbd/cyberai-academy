@@ -177,7 +177,7 @@ export function pages(lang: Lang) {
     );
     const target = home + route;
     const asset = base + "/assets/";
-    const doc = `<!doctype html><html lang="${lang}" data-base="${base}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; connect-src 'self'"><title>${e(title)} · CyberAI Academy</title><meta name="description" content="${desc}"><link rel="canonical" href="${site + target}"><link rel="alternate" hreflang="en" href="${site + base}/en/${route}"><link rel="alternate" hreflang="fr" href="${site + base}/fr/${route}"><link rel="icon" href="${base}/mark.svg"><script src="${asset}theme.js"></script><link rel="stylesheet" href="${asset}style.css"><script type="module" src="${asset}app.js"></script></head>
+    const doc = `<!doctype html><html lang="${lang}" data-base="${base}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self'"><title>${e(title)} · CyberAI Academy</title><meta name="description" content="${desc}"><link rel="canonical" href="${site + target}"><link rel="alternate" hreflang="en" href="${site + base}/en/${route}"><link rel="alternate" hreflang="fr" href="${site + base}/fr/${route}"><link rel="icon" href="${base}/mark.svg"><script src="${asset}theme.js"></script><link rel="stylesheet" href="${asset}style.css"><script type="module" src="${asset}app.js"></script></head>
 <body><a class="skip" href="#main">${t("Skip to content", "Aller au contenu")}</a>
 <header class="bar"><div class="wrap">${brand}<nav aria-label="${t("Main", "Principal")}">${nav}${more}</nav>
 <div class="utility"><a href="${home}search/" aria-label="${labels.search}" class="find">${i("Search", 18)}<span>${labels.search}</span><kbd>/</kbd></a>
@@ -341,7 +341,7 @@ ${button('data-theme aria-label="' + t("Dark mode", "Mode sombre") + '"', i("Moo
  </fieldset>`,
    ),
  )}
- <p class="result" tabindex="-1" role="status"></p><div class="flex"><button class="btn primary" type="submit">${instant ? t("Save results", "Enregistrer les résultats") : t("Submit answers", "Valider les réponses")}</button>${button("data-retry hidden", t("Retry", "Réessayer"))}</div>
+ <p class="result" tabindex="-1" role="status"></p><div class="flex"><button class="btn primary" type="submit" disabled>${instant ? t("Save results", "Enregistrer les résultats") : t("Submit answers", "Valider les réponses")}</button>${button("data-retry hidden", t("Retry", "Réessayer"))}</div>
  ${revision ? "" : `<details><summary>${t("Attempt history", "Historique des tentatives")}</summary><div data-history="${id}"></div>${button('data-reset-quiz="' + id + '"', t("Reset results", "Effacer les résultats"))}</details>`}</form>`;
   }
   const quizLink = (id: string) =>

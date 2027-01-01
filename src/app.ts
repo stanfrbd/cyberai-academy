@@ -23,11 +23,27 @@ const root = document.documentElement,
   base = root.dataset.base!,
   home = base + "/" + lang + "/";
 const t = (a: string, b: string) => (lang === "en" ? a : b);
+function exportProgress() {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(
+    new Blob([JSON.stringify(state)], { type: "application/json" }),
+  );
+  a.download = "cyberai-progress.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+}
+
 const warning = () => {
   one("#alert")!.textContent = t(
-    "Browser storage unavailable or invalid. Changes are temporary. Export a copy or reset progress.",
-    "Stockage indisponible ou invalide. Changements temporaires. Exportez une copie ou réinitialisez votre suivi.",
+    "Browser storage unavailable or invalid. Changes are temporary. Export before leaving this page.",
+    "Stockage indisponible ou invalide. Changements temporaires. Exportez avant de quitter cette page.",
   );
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "btn compact";
+  button.textContent = t("Export JSON", "Exporter en JSON");
+  button.onclick = exportProgress;
+  one("#alert")!.append(" ", button);
 };
 let state = empty(),
   locked = false;
@@ -174,7 +190,22 @@ if (search) {
   search.dispatchEvent(new Event("input"));
 }
 if (one("#simulation")) void import("./sim.ts").then((s) => s.init(lang));
-const c: Catalog = await fetch(home + "catalog.json").then((r) => r.json());
+async function loadCatalog(): Promise<Catalog> {
+  try {
+    const response = await fetch(home + "catalog.json");
+    if (!response.ok) throw Error("catalog unavailable");
+    return await response.json();
+  } catch (error) {
+    one("#alert")!.append(
+      t(
+        " Unable to load the curriculum. Reload to enable progress tracking and quiz scoring.",
+        " Impossible de charger le programme. Rechargez la page pour activer le suivi et la notation des quiz.",
+      ),
+    );
+    throw error;
+  }
+}
+const c = await loadCatalog();
 const lessons = c.modules.flatMap((m) => m.lessons);
 const reading = one("[data-reading]")?.dataset.reading;
 if (reading)
@@ -388,15 +419,7 @@ for (const b of all("[data-reset],[data-reset-quiz]"))
 const exp = one("#export"),
   imp = one<HTMLInputElement>("#import");
 if (exp && imp) {
-  exp.onclick = () => {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(
-      new Blob([JSON.stringify(state)], { type: "application/json" }),
-    );
-    a.download = "cyberai-progress.json";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 3000);
-  };
+  exp.onclick = exportProgress;
   imp.onchange = async () => {
     const file = imp.files?.[0];
     if (!file) return;
@@ -567,6 +590,7 @@ for (const form of all<HTMLFormElement>("form[data-quiz]")) {
     submit.hidden = true;
     retry.hidden = false;
   };
+  submit.disabled = false;
 }
 window.addEventListener("pageshow", (event) => {
   if (event.persisted) location.reload();

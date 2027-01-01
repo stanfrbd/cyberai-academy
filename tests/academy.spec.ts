@@ -295,3 +295,30 @@ test("quota failure shows a warning and permits export", async ({
   await p.locator("#export").click();
   expect((await download).suggestedFilename()).toMatch(/json$/);
 });
+test("a missing catalog cannot send quiz answers to Pages", async ({
+  page: p,
+}) => {
+  await p.route("**/catalog.json", (route) => route.fulfill({ status: 503 }));
+  await p.goto("en/quiz/m01/");
+  await expect(p.locator("#alert")).toContainText("Unable to load");
+  await expect(p.locator("[type=submit]")).toBeDisabled();
+  await p.locator("fieldset input").first().check();
+  await expect(
+    p.locator('meta[http-equiv="Content-Security-Policy"]'),
+  ).toHaveAttribute("content", /form-action 'none'/);
+});
+test("temporary progress can be exported on the lesson itself", async ({
+  page: p,
+}) => {
+  await p.addInitScript(() => {
+    Storage.prototype.setItem = () => {
+      throw new DOMException("Full", "QuotaExceededError");
+    };
+  });
+  await visit(p, "en/learn/m01/m01-l01/");
+  await p.locator("[data-complete]").click();
+  const download = p.waitForEvent("download");
+  await p.locator("#alert button").click();
+  const file = await (await download).path();
+  expect(JSON.parse(fs.readFileSync(file, "utf8")).done).toContain("m01-l01");
+});
