@@ -1,0 +1,123 @@
+[
+  {
+    "id": "foundations",
+    "title": {
+      "en": "AI foundations",
+      "fr": "Bases de l’IA"
+    },
+    "description": {
+      "en": "Choose rules or learning from the available evidence.",
+      "fr": "Choisir entre règles et apprentissage selon les données disponibles."
+    }
+  },
+  {
+    "id": "inference",
+    "title": {
+      "en": "LLM engineering",
+      "fr": "Ingénierie des LLM"
+    },
+    "description": {
+      "en": "Relate model behaviour to inference settings.",
+      "fr": "Relier le comportement du modèle aux réglages d’inférence."
+    }
+  },
+  {
+    "id": "context",
+    "title": {
+      "en": "Prompt & context design",
+      "fr": "Conception du contexte"
+    },
+    "description": {
+      "en": "Define verifiable instructions and isolate untrusted inputs.",
+      "fr": "Définir des consignes vérifiables et isoler les entrées non fiables."
+    }
+  },
+  {
+    "id": "retrieval",
+    "title": {
+      "en": "Knowledge retrieval",
+      "fr": "Recherche documentaire"
+    },
+    "description": {
+      "en": "Find current, authorized evidence and trace each claim.",
+      "fr": "Retrouver des sources à jour et autorisées et justifier chaque affirmation."
+    }
+  },
+  {
+    "id": "tools",
+    "title": {
+      "en": "Tool integration",
+      "fr": "Intégration d’outils"
+    },
+    "description": {
+      "en": "Validate tool calls under narrow grants.",
+      "fr": "Valider les appels avec des droits restreints."
+    }
+  },
+  {
+    "id": "agents",
+    "title": {
+      "en": "Agent engineering",
+      "fr": "Ingénierie des agents"
+    },
+    "description": {
+      "en": "Bound autonomous work and recover safely.",
+      "fr": "Encadrer le travail autonome et maîtriser la reprise."
+    }
+  },
+  {
+    "id": "local",
+    "title": {
+      "en": "Local AI",
+      "fr": "IA locale"
+    },
+    "description": {
+      "en": "Size and isolate a local inference service.",
+      "fr": "Dimensionner et isoler un service d’inférence local."
+    }
+  },
+  {
+    "id": "security",
+    "title": {
+      "en": "AI security",
+      "fr": "Sécurité de l’IA"
+    },
+    "description": {
+      "en": "Model threats and enforce boundaries outside the model.",
+      "fr": "Modéliser les menaces et imposer des contrôles externes au modèle."
+    }
+  },
+  {
+    "id": "hunting",
+    "title": {
+      "en": "Threat intelligence & hunting",
+      "fr": "Renseignement et recherche de menaces"
+    },
+    "description": {
+      "en": "Test a hypothesis against labelled telemetry.",
+      "fr": "Tester une hypothèse sur une télémétrie annotée."
+    }
+  },
+  {
+    "id": "response",
+    "title": {
+      "en": "Incident response",
+      "fr": "Réponse à incident"
+    },
+    "description": {
+      "en": "Distinguish observations from inference while preserving evidence.",
+      "fr": "Séparer constats et déductions en préservant les preuves."
+    }
+  },
+  {
+    "id": "evaluation",
+    "title": {
+      "en": "Evaluation & reliability",
+      "fr": "Évaluation et fiabilité"
+    },
+    "description": {
+      "en": "Measure errors, costs and readiness for release.",
+      "fr": "Mesurer les erreurs et les coûts pour décider de la mise en service."
+    }
+  }
+]

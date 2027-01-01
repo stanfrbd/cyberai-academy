@@ -1,0 +1,163 @@
+{
+  "lastReviewed": "2027-01-01",
+  "threshold": 80,
+  "quizMinutes": 10,
+  "modules": [
+    {
+      "id": "m01",
+      "level": 1,
+      "prerequisites": [],
+      "competencies": [
+        "foundations"
+      ],
+      "optional": false
+    },
+    {
+      "id": "m02",
+      "level": 1,
+      "prerequisites": [
+        "m01"
+      ],
+      "competencies": [
+        "inference"
+      ],
+      "optional": false
+    },
+    {
+      "id": "m03",
+      "level": 1,
+      "prerequisites": [
+        "m02"
+      ],
+      "competencies": [
+        "context"
+      ],
+      "optional": false
+    },
+    {
+      "id": "m04",
+      "level": 2,
+      "prerequisites": [
+        "m03"
+      ],
+      "competencies": [
+        "retrieval"
+      ],
+      "optional": false
+    },
+    {
+      "id": "m05",
+      "level": 2,
+      "prerequisites": [
+        "m03"
+      ],
+      "competencies": [
+        "tools"
+      ],
+      "optional": false
+    },
+    {
+      "id": "m06",
+      "level": 3,
+      "prerequisites": [
+        "m05"
+      ],
+      "competencies": [
+        "agents"
+      ],
+      "optional": false
+    },
+    {
+      "id": "m07",
+      "level": 2,
+      "prerequisites": [
+        "m02"
+      ],
+      "competencies": [
+        "local"
+      ],
+      "optional": false
+    },
+    {
+      "id": "m08",
+      "level": 2,
+      "prerequisites": [
+        "m03"
+      ],
+      "competencies": [
+        "security"
+      ],
+      "optional": false
+    },
+    {
+      "id": "m09",
+      "level": 2,
+      "prerequisites": [
+        "m04",
+        "m08"
+      ],
+      "competencies": [
+        "hunting"
+      ],
+      "optional": false
+    },
+    {
+      "id": "m10",
+      "level": 2,
+      "prerequisites": [
+        "m03",
+        "m08"
+      ],
+      "competencies": [
+        "response"
+      ],
+      "optional": false
+    },
+    {
+      "id": "m11",
+      "level": 3,
+      "prerequisites": [
+        "m01",
+        "m03"
+      ],
+      "competencies": [
+        "evaluation"
+      ],
+      "optional": false
+    },
+    {
+      "id": "m12",
+      "level": 3,
+      "prerequisites": [
+        "m08",
+        "m11"
+      ],
+      "competencies": [
+        "security",
+        "evaluation"
+      ],
+      "optional": true
+    }
+  ],
+  "extraSources": {
+    "m01-l01": [
+      "core-edu"
+    ],
+    "m08-l01": [
+      "core-nist",
+      "core-aml",
+      "core-enisa"
+    ],
+    "m08-l03": [
+      "core-ncsc",
+      "core-anssi"
+    ],
+    "m08-l04": [
+      "core-gen",
+      "core-euro"
+    ],
+    "m10-l01": [
+      "core-nistir"
+    ]
+  }
+}
