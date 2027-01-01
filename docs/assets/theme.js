@@ -1,0 +1,1 @@
+try{if(JSON.parse(localStorage.getItem("cyberai-academy:v1"))?.theme==="dark")document.documentElement.dataset.mode="dark"}catch{}

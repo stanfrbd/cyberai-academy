@@ -1,0 +1,127 @@
+<!doctype html><html lang="fr" data-base="/cyberai-academy"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self'"><title>Atelier · Prioriser les contrôles de sauvegarde · CyberAI Academy</title><meta name="description" content="Comparer un modèle à une règle de criticité avec coûts explicites et étiquettes indépendantes."><link rel="canonical" href="https://stanfrbd.github.io/cyberai-academy/fr/learn/m01/m01-l05/"><link rel="alternate" hreflang="en" href="https://stanfrbd.github.io/cyberai-academy/en/learn/m01/m01-l05/"><link rel="alternate" hreflang="fr" href="https://stanfrbd.github.io/cyberai-academy/fr/learn/m01/m01-l05/"><link rel="icon" href="/cyberai-academy/mark.svg"><script src="/cyberai-academy/assets/theme.js"></script><link rel="stylesheet" href="/cyberai-academy/assets/style.css"><script type="module" src="/cyberai-academy/assets/app.js"></script></head>
+<body><a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap"><a href="/cyberai-academy/fr/" class="brand"><img src="/cyberai-academy/mark.svg" width="32" height="36" alt="">CyberAI<span>Academy</span></a><nav aria-label="Principal"><a href="/cyberai-academy/fr/curriculum/" class="active">Programme</a><a href="/cyberai-academy/fr/paths/" class="">Parcours</a><a href="/cyberai-academy/fr/dashboard/" class="">Tableau de bord</a><details class="drop"><summary>Ressources <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><div class="tools"><a href="/cyberai-academy/fr/curriculum/" class="">Programme</a><a href="/cyberai-academy/fr/quizzes/" class="">Quiz</a><a href="/cyberai-academy/fr/lab/" class="">Simulations</a><a href="/cyberai-academy/fr/glossary/" class="">Glossaire</a><a href="/cyberai-academy/fr/sources/" class="">Bibliographie</a><a href="/cyberai-academy/fr/learn/m12/" class="">Projet facultatif</a></div><div class="tools"><a href="/cyberai-academy/fr/dashboard/" class="">Tableau de bord</a><a href="/cyberai-academy/fr/custom/" class="">Mon programme</a><a href="/cyberai-academy/fr/skills/" class="">Compétences</a><a href="/cyberai-academy/fr/badges/" class="">Badges</a><a href="/cyberai-academy/fr/revision/" class="">Révision</a><a href="/cyberai-academy/fr/settings/" class="">Gestion du suivi</a></div><a href="/cyberai-academy/fr/about/" class="">À propos</a><a href="/cyberai-academy/fr/contribute/" class="">Contribuer</a></div></details></nav>
+<div class="utility"><a href="/cyberai-academy/fr/search/" aria-label="Recherche" class="find"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><span>Recherche</span><kbd>/</kbd></a>
+<a class="lang" href="/cyberai-academy/en/learn/m01/m01-l05/" hreflang="en" aria-label="EN · Switch to English"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>EN</a>
+<button type="button" class="icon" data-theme aria-label="Mode sombre"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+<button type="button" class="menu icon" aria-label="Menu" aria-expanded="false" aria-controls="mobile"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button></div></div>
+<nav id="mobile" hidden><a href="/cyberai-academy/fr/curriculum/" class="active">Programme</a><a href="/cyberai-academy/fr/paths/" class="">Parcours</a><a href="/cyberai-academy/fr/dashboard/" class="">Tableau de bord</a><div class="tools"><a href="/cyberai-academy/fr/quizzes/" class="">Quiz</a><a href="/cyberai-academy/fr/lab/" class="">Simulations</a><a href="/cyberai-academy/fr/glossary/" class="">Glossaire</a><a href="/cyberai-academy/fr/sources/" class="">Bibliographie</a><a href="/cyberai-academy/fr/learn/m12/" class="">Projet facultatif</a></div><div class="tools"><a href="/cyberai-academy/fr/custom/" class="">Mon programme</a><a href="/cyberai-academy/fr/skills/" class="">Compétences</a><a href="/cyberai-academy/fr/badges/" class="">Badges</a><a href="/cyberai-academy/fr/revision/" class="">Révision</a><a href="/cyberai-academy/fr/settings/" class="">Gestion du suivi</a></div><a href="/cyberai-academy/fr/about/" class="">À propos</a><a href="/cyberai-academy/fr/contribute/" class="">Contribuer</a></nav></header>
+<div id="alert" role="alert" class="wrap"></div>
+<main id="main" class="wrap lesson"><div class="crumb"><a href="/cyberai-academy/fr/curriculum/" class="">Programme</a> / Module 01 / <a href="/cyberai-academy/fr/learn/m01/" class="">Fondements de l’IA et de l’apprentissage automatique</a></div>
+ <div class="reader" data-reading="m01-l05"><aside><strong>Fondements de l’IA et de l’apprentissage automatique</strong><div data-stats="m01"><progress aria-label="Leçons terminées" value="0" max="1"></progress><small></small></div><a href="/cyberai-academy/fr/learn/m01/m01-l01/" class="">01 · Règles, prédictions ou texte généré ?</a><a href="/cyberai-academy/fr/learn/m01/m01-l02/" class="">02 · Que nous apprennent les connexions ?</a><a href="/cyberai-academy/fr/learn/m01/m01-l03/" class="">03 · Anatomie d’un score de hameçonnage</a><a href="/cyberai-academy/fr/learn/m01/m01-l04/" class="">04 · Tester sur les alertes de demain</a><a href="/cyberai-academy/fr/learn/m01/m01-l05/" class="current">05 · Atelier · Prioriser les contrôles de sauvegarde</a><a href="/cyberai-academy/fr/quiz/m01/" class="btn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>Passer le quiz</a></aside>
+ <article><details class="mobile-index"><summary>Module et sommaire</summary><strong>Fondements de l’IA et de l’apprentissage automatique</strong><div data-stats="m01"><progress aria-label="Leçons terminées" value="0" max="1"></progress><small></small></div><a href="/cyberai-academy/fr/learn/m01/m01-l01/" class="">01 · Règles, prédictions ou texte généré ?</a><a href="/cyberai-academy/fr/learn/m01/m01-l02/" class="">02 · Que nous apprennent les connexions ?</a><a href="/cyberai-academy/fr/learn/m01/m01-l03/" class="">03 · Anatomie d’un score de hameçonnage</a><a href="/cyberai-academy/fr/learn/m01/m01-l04/" class="">04 · Tester sur les alertes de demain</a><a href="/cyberai-academy/fr/learn/m01/m01-l05/" class="current">05 · Atelier · Prioriser les contrôles de sauvegarde</a><a href="/cyberai-academy/fr/quiz/m01/" class="btn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>Passer le quiz</a><strong>Sur cette page</strong><a href="#s1">Mission · 4 min</a><a href="#s2">Comparer les règles · 9 min</a><a href="#s3">Contester le résultat · 7 min</a><a href="#s4">Correction · 6 min</a><a href="#s5">Autocontrôle · 4 min</a><a href="#check">Vérification des acquis</a><a href="#refs">Références</a></details>
+ <div class="apart"><span class="meta"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>30 min · Débutant</span><button type="button" class="btn compact" data-bookmark="m01-l05"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></svg>Enregistrer</button></div>
+ <h1>Atelier · Prioriser les contrôles de sauvegarde</h1>
+ <div class="callout"><strong>Votre objectif</strong><p>Comparer un modèle à une règle de criticité avec coûts explicites et étiquettes indépendantes.</p><small>Coût des décisions · Biais de sélection · Supervision</small></div>
+ <p class="meta">Prérequis conseillés · <a href="/cyberai-academy/fr/learn/m01/m01-l04/" class="">Tester sur les alertes de demain</a></p><div class="prose"><h2 id="s1">Mission · 4 min</h2>
+<p>Une équipe de sauvegarde dispose chaque matin de deux créneaux de vérification discrétionnaires. Les échecs imposant une intervention suivent une procédure distincte. Six tâches fictives indiquent une exécution terminée. Un test de restauration ultérieur révèle des données exploitables ou une lacune. Rédigez une recommandation d’une page pour fixer les priorités. Aucun script, modèle ou accès réel n’est nécessaire.</p>
+<p>Une lacune manquée coûte <strong>8 points</strong> pour un service critique et <strong>2 points</strong> sinon. Chaque inspection coûte <strong>1 point</strong>, quel que soit son résultat. Ces pondérations fictives traduisent les priorités de l’équipe. Vous pouvez les remettre en cause.</p>
+<div class="scroll" tabindex="0"><table><thead>
+<tr>
+<th>Tâche</th>
+<th>Critique</th>
+<th>Jours depuis la dernière restauration vérifiée</th>
+<th>Score</th>
+<th>Test ultérieur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>oui</td>
+<td>12</td>
+<td>0,62</td>
+<td>lacune</td>
+</tr>
+<tr>
+<td>B</td>
+<td>non</td>
+<td>45</td>
+<td>0,91</td>
+<td>exploitable</td>
+</tr>
+<tr>
+<td>C</td>
+<td>non</td>
+<td>38</td>
+<td>0,82</td>
+<td>lacune</td>
+</tr>
+<tr>
+<td>D</td>
+<td>oui</td>
+<td>31</td>
+<td>0,54</td>
+<td>exploitable</td>
+</tr>
+<tr>
+<td>E</td>
+<td>non</td>
+<td>9</td>
+<td>0,43</td>
+<td>exploitable</td>
+</tr>
+<tr>
+<td>F</td>
+<td>oui</td>
+<td>3</td>
+<td>0,23</td>
+<td>exploitable</td>
+</tr>
+</tbody>
+</table></div><h2 id="s2">Comparer les règles · 9 min</h2>
+<p>Séparez les informations disponibles au moment du choix des résultats obtenus plus tard. Proposez une cible supervisée pour un futur modèle. Expliquez pourquoi la cible « a fait l’objet d’une inspection » enseignerait un comportement différent.</p>
+<p>Comparez deux politiques en utilisant les seules entrées admissibles. La première retient les deux scores les plus élevés. La seconde retient les deux tâches critiques dont la vérification est la plus ancienne. Indiquez les identifiants choisis, les lacunes manquées, les inspections sans découverte et le coût total. Supposez que l’inspection révèle toujours le véritable état de la tâche. Le moindre coût l’emporte.</p>
+<h2 id="s3">Contester le résultat · 7 min</h2>
+<p>Ramenez le coût d’une lacune critique manquée de 8 à 2. Refaites le calcul. En trois phrases, désignez un responsable, une condition de réexamen et une protection contre les angles morts. Précisez comment étudier les tâches que les deux règles ignorent.</p>
+<details class="expand" id="s4"><summary>Correction · 6 min</summary>
+<p>Le résultat du test sert d’étiquette. Prédire l’inspection reproduirait les habitudes de sélection de l’équipe. Le délai depuis la restauration et la criticité sont exploitables si l’on reconstitue leur valeur à la date de décision. Vérifiez aussi que chaque score précède le test.</p>
+<div class="scroll" tabindex="0"><table><thead>
+<tr>
+<th>Politique</th>
+<th>Inspectées</th>
+<th>Manquée</th>
+<th>Sans découverte</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Score</td>
+<td>B, C</td>
+<td>A</td>
+<td>B</td>
+<td>2 + 8 = 10</td>
+</tr>
+<tr>
+<td>Priorité critique</td>
+<td>D, A</td>
+<td>C</td>
+<td>D</td>
+<td>2 + 2 = 4</td>
+</tr>
+</tbody>
+</table></div><p>Les deux trouvent une lacune. Le coût varie selon <strong>laquelle</strong> échappe au contrôle. À coût d’omission identique, chacune coûte 4 points. Choisir A et C après lecture des étiquettes paraît idéal sans rien établir sur demain.</p>
+<p>Une recommandation défendable serait « Le responsable des sauvegardes devrait expérimenter la priorité aux services critiques avec ces coûts. Réservez un échantillon d’audit distinct parmi les tâches écartées pour repérer les lacunes manquées. Réexaminez la règle après un test sur une période ultérieure ou une évolution des priorités. »</p>
+</details><h2 id="s5">Autocontrôle · 4 min</h2>
+<p>Vérifiez que les sélections étaient possibles avant les tests, que chaque inspection est facturée une fois et que l’incertitude reste visible. Prévoyez un arrêt si la criticité manque. Transmettez alors le cas à l’opérateur habilité. Conservez uniquement les identifiants autorisés dans la note d’audit. Un score faible ne garantit aucune restauration.</p>
+<p><strong>Livrable.</strong> Regroupez tableau à deux lignes, calcul de sensibilité et proposition de décision à faire valider. Utilisez le temps restant pour les questions.</p>
+</div>
+ <h2 id="check">Vérification des acquis</h2><form data-quiz="m01-l05" class="quiz"><noscript>Activez JavaScript pour la notation.</noscript>
+ <fieldset data-question="m01-l05-q1" data-key="1" >
+ <legend><span class="over">1 / 2 · Une seule réponse</span>Deux règles inspectent chacune deux tâches et détectent une des deux lacunes dont les pénalités diffèrent. Pourquoi l’une coûte-t-elle moins cher ?</legend>
+ <label class="choice"><input type="radio" name="m01-l05-q1" value="0"><span>Elle inspecte moins de tâches<small hidden>✗ Réponse incorrecte · Les deux utilisent deux créneaux.</small></span></label><label class="choice"><input type="radio" name="m01-l05-q1" value="1"><span>Elle manque la lacune la moins coûteuse<small hidden>✓ Bonne réponse · Les pénalités varient selon la criticité.</small></span></label><label class="choice"><input type="radio" name="m01-l05-q1" value="2"><span>Elle ne contrôle aucune donnée exploitable<small hidden>✗ Réponse incorrecte · Chacune sélectionne une tâche exploitable.</small></span></label>
+ <div class="apart"><button type="button" class="btn compact" data-evaluate>Vérifier</button><span role="status"></span><a href="/cyberai-academy/fr/learn/m01/m01-l05/" class="sub"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>Relire la leçon</a></div>
+ </fieldset><fieldset data-question="m01-l05-q2" data-key="0,2" >
+ <legend><span class="over">2 / 2 · Plusieurs réponses possibles</span>Quels choix améliorent la prochaine évaluation ?</legend>
+ <label class="choice"><input type="checkbox" name="m01-l05-q2" value="0"><span>Auditer des tâches écartées<small hidden>✓ Bonne réponse · Cela peut révéler des omissions cachées.</small></span></label><label class="choice"><input type="checkbox" name="m01-l05-q2" value="1"><span>Utiliser les résultats futurs comme entrées<small hidden>✗ Réponse incorrecte · Cela divulgue la cible.</small></span></label><label class="choice"><input type="checkbox" name="m01-l05-q2" value="2"><span>Rejouer sur des cas ultérieurs<small hidden>✓ Bonne réponse · Des cas inédits limitent la dépendance à cet échantillon.</small></span></label>
+ <div class="apart"><button type="button" class="btn compact" data-evaluate>Vérifier</button><span role="status"></span><a href="/cyberai-academy/fr/learn/m01/m01-l05/" class="sub"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>Relire la leçon</a></div>
+ </fieldset>
+ <p class="result" tabindex="-1" role="status"></p><div class="flex"><button class="btn primary" type="submit" disabled>Enregistrer les résultats</button><button type="button" class="btn" data-retry hidden>Réessayer</button></div>
+ <details><summary>Historique des tentatives</summary><div data-history="m01-l05"></div><button type="button" class="btn" data-reset-quiz="m01-l05">Effacer les résultats</button></details></form>
+ <details id="refs" open><summary>Références</summary><ul class="refs"><li><a href="https://developers.google.com/machine-learning/intro-to-ml/what-is-ml">What is Machine Learning? ↗</a><small>Google · 2026-01-27 · Consulté le 2027-01-01</small></li><li><a href="https://developers.google.com/machine-learning/crash-course/classification/thresholding">Thresholds and the confusion matrix ↗</a><small>Google · 2026-01-12 · Consulté le 2027-01-01</small></li><li><a href="https://scikit-learn.org/stable/common_pitfalls.html">Common pitfalls and recommended practices ↗</a><small>scikit-learn · Consulté le 2027-01-01</small></li><li><a href="https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets">Datasets: Dividing the original dataset ↗</a><small>Google · 2025-12-03 · Consulté le 2027-01-01</small></li></ul></details>
+ <div class="flex"><button type="button" class="btn primary" data-complete="m01-l05"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Marquer comme terminée</button><a href="/cyberai-academy/fr/quiz/m01/" class="btn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>Passer le quiz</a></div>
+ <nav class="apart steps"><a href="/cyberai-academy/fr/learn/m01/m01-l04/" class="">← Précédente</a><a href="/cyberai-academy/fr/learn/m02/m02-l01/" class="">Leçon suivante →</a></nav>
+ </article><aside><strong>Sur cette page</strong><a href="#s1">Mission · 4 min</a><a href="#s2">Comparer les règles · 9 min</a><a href="#s3">Contester le résultat · 7 min</a><a href="#s4">Correction · 6 min</a><a href="#s5">Autocontrôle · 4 min</a><a href="#check">Vérification des acquis</a><a href="#refs">Références</a></aside></div></main>
+<footer><div class="wrap"><div><a href="/cyberai-academy/fr/" class="brand"><img src="/cyberai-academy/mark.svg" width="32" height="36" alt="">CyberAI<span>Academy</span></a><p>Apprenez à votre rythme. Passez à la pratique. Défendez mieux.</p><small>MIT · Votre progression reste dans ce navigateur.</small></div><div><a href="/cyberai-academy/fr/curriculum/" class="">Programme</a><a href="/cyberai-academy/fr/paths/" class="">Parcours</a><a href="/cyberai-academy/fr/lab/" class="">Simulations</a><a href="/cyberai-academy/fr/quizzes/" class="">Quiz</a></div><div><a href="/cyberai-academy/fr/about/" class="">À propos</a><a href="/cyberai-academy/fr/contribute/" class="">Contribuer</a><a href="/cyberai-academy/fr/settings/" class="">Gestion du suivi</a><a href="https://github.com/stanfrbd/cyberai-academy">GitHub <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div></div></footer>
+</body></html>

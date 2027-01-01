@@ -1,0 +1,1 @@
+let lang="en";try{if(JSON.parse(localStorage.getItem("cyberai-academy:v1"))?.lang==="fr")lang="fr"}catch{}location.replace("./"+lang+"/")

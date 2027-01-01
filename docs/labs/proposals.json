@@ -1,0 +1,17 @@
+{
+  "hunt": [
+    {"claim":"target_in_window","evidence":"H1"},
+    {"claim":"target_in_window","evidence":"H2"},
+    {"claim":"target_in_window","evidence":"H3"}
+  ],
+  "incident": [
+    {"claim":"r1_denied","evidence":"I1"},
+    {"claim":"r1_denied","evidence":"I2"},
+    {"claim":"r1_denied","evidence":"I3"}
+  ],
+  "cti": [
+    {"claim":"domain_observed","evidence":"C1"},
+    {"claim":"domain_observed","evidence":"C2"},
+    {"claim":"domain_observed","evidence":"C3"}
+  ]
+}
