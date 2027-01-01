@@ -219,3 +219,79 @@ test("axe WCAG checks on representative views", async ({ page: p }) => {
   }
   expect(issues).toEqual([]);
 });
+test("filters, collapsed solutions, capstone checklist and scoped resets", async ({
+  page: p,
+}) => {
+  await visit(p, "en/curriculum/");
+  await p.locator("[data-filter=skill]").selectOption("tools");
+  await expect(p.locator(".mod:visible")).toHaveCount(1);
+  await p.locator("[data-filter=text]").fill("unrelatedword");
+  await expect(p.locator("#none")).toBeVisible();
+  await visit(p, "fr/learn/m06/m06-l05/");
+  await expect(p.locator("details.expand")).not.toHaveAttribute("open");
+  await p.locator("details.expand summary").click();
+  await expect(p.locator("details.expand")).toHaveAttribute("open", "");
+  await visit(p, "fr/learn/m12/");
+  for (const box of await p.locator("[data-cap]").all()) await box.check();
+  for (const l of c.modules.find((m) => m.id === "m12")!.lessons) {
+    await visit(p, "fr/learn/m12/" + l.id + "/");
+    await p.locator("[data-complete]").click();
+  }
+  await visit(p, "en/quiz/m12/");
+  await answer(p);
+  await visit(p, "en/badges/");
+  await expect(p.locator("[data-badge=m12]")).toContainText("Earned");
+  p.on("dialog", (d) => d.accept());
+  await visit(p, "en/quiz/m12/");
+  await p.locator("form summary").click();
+  await p.locator("[data-reset-quiz]").click();
+  await expect(p.locator("[data-history]")).toContainText("No current");
+  await visit(p, "en/settings/");
+  await p.locator("[data-reset=m12]").click();
+  await visit(p, "en/learn/m12/");
+  await expect(p.locator("[data-cap]:checked")).toHaveCount(0);
+  await visit(p, "en/quiz/final/");
+  await answer(p);
+  await expect(p.locator(".result")).toContainText("100%");
+});
+test("first load uses local resources and stays inside the transfer budget", async ({
+  page: p,
+}) => {
+  const requests: string[] = [];
+  p.on("request", (req) => requests.push(new URL(req.url()).hostname));
+  await visit(p, "en/");
+  await p.evaluate(() => document.fonts.ready);
+  const metrics = await p.evaluate(() => ({
+    bytes: performance
+      .getEntriesByType("resource")
+      .concat(performance.getEntriesByType("navigation"))
+      .reduce((n, r) => n + (r as PerformanceResourceTiming).transferSize, 0),
+    dom: Math.round(
+      (
+        performance.getEntriesByType(
+          "navigation",
+        )[0] as PerformanceNavigationTiming
+      ).domContentLoadedEventEnd,
+    ),
+    fcp: Math.round(
+      performance.getEntriesByName("first-contentful-paint")[0]?.startTime,
+    ),
+  }));
+  console.log("Local Chromium homepage sample", metrics);
+  expect(requests.every((host) => host === "127.0.0.1")).toBeTruthy();
+  expect(metrics.bytes).toBeLessThan(250000);
+});
+test("quota failure shows a warning and permits export", async ({
+  page: p,
+}) => {
+  await p.addInitScript(() => {
+    Storage.prototype.setItem = () => {
+      throw new DOMException("Full", "QuotaExceededError");
+    };
+  });
+  await visit(p, "en/settings/");
+  await expect(p.locator("#alert")).toContainText("temporary");
+  const download = p.waitForEvent("download");
+  await p.locator("#export").click();
+  expect((await download).suggestedFilename()).toMatch(/json$/);
+});

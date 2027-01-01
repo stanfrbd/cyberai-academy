@@ -31,3 +31,35 @@ for (const lang of languages) {
     duration(core),
   );
 }
+for (const lang of languages) {
+  const required = data[lang].modules.filter((m) => !m.optional);
+  const questions = required.flatMap((m) => [
+    ...m.quiz,
+    ...m.lessons.flatMap((l) => l.checks),
+  ]);
+  const words = [
+    ...required.flatMap((m) => m.lessons.map((l) => l.body)),
+    ...questions.flatMap((q) => [q.prompt, ...q.options, ...q.feedback]),
+    ...exercises.flatMap((x) => [
+      x.title[lang],
+      x.description[lang],
+      ...x.steps.map((s) => s[lang]),
+      ...x.choices.map((o) => o[lang]),
+      x.feedback?.[lang] ?? "",
+    ]),
+  ]
+    .join(" ")
+    .split(/\s+/).length;
+  const read = Math.ceil(words / 140);
+  console.log(
+    lang,
+    words,
+    "text units including optional sections · reading at 140/min",
+    read,
+    "min · questions at 1 min each",
+    questions.length,
+    "min · active practice allowance",
+    data[lang].core - read - questions.length,
+    "min",
+  );
+}

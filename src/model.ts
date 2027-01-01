@@ -79,6 +79,17 @@ export const schemas = {
     lastReviewed: z.iso.date(),
     threshold: minutes.max(100),
     quizMinutes: minutes,
+    expansions: z.record(
+      lid,
+      z.discriminatedUnion("kind", [
+        z.strictObject({
+          section: minutes,
+          kind: z.literal("optional"),
+          minutes,
+        }),
+        z.strictObject({ section: minutes, kind: z.literal("solution") }),
+      ]),
+    ),
     extraSources: z.record(lid, list(slug)),
     modules: list(
       z.strictObject({

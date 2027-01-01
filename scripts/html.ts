@@ -38,7 +38,7 @@ const md = new MarkdownIt({
 md.validateLink = (url) => /^(https:\/\/|\/labs\/|#)/.test(url);
 md.renderer.rules.table_open = () => '<div class="scroll" tabindex="0"><table>';
 md.renderer.rules.table_close = () => "</table></div>";
-export function article(body: string) {
+export function article(body: string, collapsed?: number) {
   const headings: string[] = [];
   const html = md
     .render(body)
@@ -47,5 +47,16 @@ export function article(body: string) {
       headings.push(s);
       return '<h2 id="s' + headings.length + '">' + s + "</h2>";
     });
-  return { headings, html };
+  if (!collapsed) return { headings, html };
+  const parts = html.split(/(?=<h2 id="s[0-9]+">)/);
+  const n = parts.findIndex((block) =>
+    block.startsWith('<h2 id="s' + collapsed + '">'),
+  );
+  if (n < 0) throw Error("Missing section " + collapsed);
+  parts[n] =
+    parts[n].replace(
+      /^<h2 id="(s[0-9]+)">(.*?)<\/h2>/,
+      '<details class="expand" id="$1"><summary>$2</summary>',
+    ) + "</details>";
+  return { headings, html: parts.join("") };
 }

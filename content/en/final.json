@@ -34,17 +34,19 @@
   {
     "id": "final-q03",
     "lesson": "m03-l02",
-    "prompt": "A summary passes the strict output schema. Can its cited event IDs be accepted without checking the case file?",
+    "prompt": "The summary passes JSON Schema. One citation refers to an event absent from this case. What should the broker do?",
     "correct": [
-      1
+      2
     ],
     "options": [
-      "Yes",
-      "No"
+      "Use the next ID in sequence",
+      "Publish if the ID pattern matches",
+      "Withhold the claim and verify the event against authorized records"
     ],
     "feedback": [
-      "Structure cannot prove membership of a case.",
-      "Resolve each ID against the authorized case and inspect its support."
+      "A nearby event may be unrelated.",
+      "Format cannot prove case membership.",
+      "Both provenance and support must be checked."
     ]
   },
   {
@@ -82,17 +84,19 @@
   {
     "id": "final-q06",
     "lesson": "m06-l03",
-    "prompt": "A case update times out. Should you reconcile its outcome before a non-idempotent retry?",
+    "prompt": "A case update times out after dispatch. The operation appends a note each time. What next?",
     "correct": [
       0
     ],
     "options": [
-      "Yes",
-      "No"
+      "Check the request outcome before retrying",
+      "Send the same note with a new identifier",
+      "Record a definite failure"
     ],
     "feedback": [
       "A delayed success could otherwise produce a duplicate change.",
-      "A timeout does not establish that the operation failed."
+      "A fresh identifier cannot deduplicate the original request.",
+      "Timeout describes the wait, not the remote outcome."
     ]
   },
   {
@@ -155,24 +159,26 @@
       "No"
     ],
     "feedback": [
-      "Both inherit the same source error.",
+      "Both could inherit the same source error.",
       "Trace provenance to the single originating observation."
     ]
   },
   {
     "id": "final-q11",
     "lesson": "m11-l02",
-    "prompt": "A detector catches 8 of 10 positives. If it adds only false alarms, can recall remain unchanged while precision drops?",
+    "prompt": "The detector flags eight true and two false positives, missing two. A revision only adds six false positives. What are the new precision and recall?",
     "correct": [
-      0
+      1
     ],
     "options": [
-      "Yes",
-      "No"
+      "80%, 50%",
+      "50%, 80%",
+      "80%, 80%"
     ],
     "feedback": [
-      "Recall stays at 8/10. More predicted positives dilute precision.",
-      "False positives change the denominator of precision, not recall."
+      "The denominators are reversed.",
+      "8/16 flagged cases are correct. It still finds 8/10 real positives.",
+      "This was the baseline before adding six false alarms."
     ]
   }
 ]

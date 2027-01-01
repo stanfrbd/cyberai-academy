@@ -1,3 +1,12 @@
+.expand {
+  padding: 12px 20px !important;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.expand summary {
+  color: var(--accent);
+}
 @font-face {
   font-family: Inter;
   src: url(./inter.woff2) format("woff2");

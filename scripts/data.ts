@@ -27,11 +27,21 @@ export const sources = schemas.sources.parse(
     .filter((f) => f.endsWith(".json"))
     .flatMap((f) => json("sources/" + f.slice(0, -5))),
 );
+unique(sources.map((s) => s.url));
+assert(
+  curriculum.modules.find((m) => m.id === "m12")?.optional,
+  "Capstone must remain optional",
+);
+for (const m of curriculum.modules) {
+  unique(m.prerequisites);
+  unique(m.competencies);
+}
 const ids = curriculum.modules.map((m) => m.id);
 for (const rows of [curriculum.modules, skills, paths, badges, sources])
   unique(rows.map((r) => r.id));
 for (const path of paths) {
   unique(path.modules);
+  assert(path.id !== "custom", "Reserved custom path ID");
   assert(
     path.modules.every((id) => ids.includes(id)),
     path.id,
@@ -56,6 +66,12 @@ function load(lang: Lang) {
     assert(spec.competencies.every((c) => skills.some((s) => s.id === c)));
     const lids = m.lessons.map((l) => l.id);
     unique(lids);
+    if (!spec.optional)
+      assert(
+        m.lessons.every((l) => l.minutes >= 10 && l.minutes <= 30),
+        m.id,
+      );
+    unique(m.glossary.map((t) => t.term));
     assert.deepEqual(
       fs
         .readdirSync(file)
@@ -135,7 +151,17 @@ function load(lang: Lang) {
       q.id,
     );
   }
-  const quizzes: Record<string, Q[]> = { final };
+  const quizzes: Record<string, Q[]> = {
+    final: final.map((q) => {
+      const l = lessons.find((l) => l.id === q.lesson)!;
+      return {
+        ...q,
+        objective: l.objectiveId,
+        competencies: l.competencies,
+        difficulty: l.difficulty,
+      };
+    }),
+  };
   for (const m of modules) {
     quizzes[m.id] = m.quiz;
     for (const l of m.lessons) quizzes[l.id] = l.checks;
@@ -145,6 +171,15 @@ function load(lang: Lang) {
       .flat()
       .map((q) => q.id),
   );
+  for (const [id, expansion] of Object.entries(curriculum.expansions)) {
+    const l = lessons.find((x) => x.id === id);
+    assert(l, id);
+    const sections = [...l.body.matchAll(/^## (.+)/gm)];
+    const heading = sections[expansion.section - 1]?.[1];
+    assert(heading, id + " missing expandable section");
+    if (expansion.kind === "optional")
+      assert(/optional|facultatif/i.test(heading), heading);
+  }
   for (const id of Object.keys(curriculum.extraSources))
     assert(lessons.some((l) => l.id === id));
   const core = sum(modules.filter((m) => !m.optional).map((m) => m.minutes));
@@ -209,5 +244,22 @@ unique(exercises.map((x) => x.id));
 unique(exercises.map((x) => x.lesson));
 for (const x of exercises) {
   assert(data.en.lessons.some((l) => l.id === x.lesson));
-  if (x.choices.length) assert(x.feedback && x.correct < x.choices.length);
+  if (
+    [
+      "threshold",
+      "tokens",
+      "sampling",
+      "retrieve",
+      "retry",
+      "memory",
+      "cost",
+      "metrics",
+    ].includes(x.id)
+  )
+    assert(!x.choices.length && !x.feedback && x.correct === 0);
+  else
+    assert(
+      x.choices.length >= 2 && x.feedback && x.correct < x.choices.length,
+      x.id,
+    );
 }

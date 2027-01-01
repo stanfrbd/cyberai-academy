@@ -36,4 +36,4 @@ Read the four additional bilingual workshops and eight paired checks. The first 
 - **m03-l05** keeps provisional dates distinct from conflicts and excludes the unverified instruction. Checked that both language versions preserve the four status codes.
 - **m04-l05** makes the inclusive start and exclusive end explicit. Both failed retrievals score 0.5 for precision and recall while only one crosses the permission boundary. Confirmed the earlier m04-l04-q2 feedback correction in English.
 
-Requested additional standalone context in checks m01-l05-q1, m02-l05-q2 and m04-l05-q1 so a learner opening the quiz separately can recover the relevant assumptions.
+Verified the additional standalone context in English and French in checks m01-l05-q1, m02-l05-q2 and m04-l05-q1 so a learner opening the quiz separately can recover the relevant assumptions.

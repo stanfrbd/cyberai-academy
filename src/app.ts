@@ -404,6 +404,20 @@ if (exp && imp) {
     try {
       if (file.size > 4000000) throw Error();
       const parsed = parseState(await file.text());
+      for (const a of parsed.attempts) {
+        const quiz = c.quizzes[a.quiz.replace(/^review-/, "")];
+        if (!quiz || a.version !== quiz.version) continue;
+        const keys = Object.keys(a.responses);
+        if (
+          !keys.length ||
+          keys.some((id) => !quiz.ids.includes(id)) ||
+          a.missed.some((id) => !keys.includes(id)) ||
+          (!a.quiz.startsWith("review-") && keys.length !== quiz.ids.length) ||
+          a.score !==
+            Math.floor((100 * (keys.length - a.missed.length)) / keys.length)
+        )
+          throw Error("inconsistent attempt");
+      }
       if (
         confirm(
           t(
@@ -471,7 +485,21 @@ for (const form of all<HTMLFormElement>("form[data-quiz]")) {
     return ok;
   }
   for (const b of all("[data-evaluate]", form))
-    b.onclick = () => evaluate(b.closest("fieldset")!);
+    b.onclick = () => {
+      const field = b.closest("fieldset")!;
+      if (!answers(field).length) {
+        one("[role=status]", field)!.textContent = t(
+          "Select an answer",
+          "Choisissez une réponse",
+        );
+        return;
+      }
+      evaluate(field);
+    };
+  for (const field of fields)
+    field.onchange = () => {
+      if (!one("small", field)?.hidden) evaluate(field);
+    };
   form.onsubmit = (ev) => {
     ev.preventDefault();
     const shown = fields.filter((f) => !f.hidden);
@@ -527,7 +555,7 @@ for (const form of all<HTMLFormElement>("form[data-quiz]")) {
       (shown.length - wrong.length) +
       "/" +
       shown.length +
-      (id.length === 3
+      (id.length === 3 || id === "final"
         ? score >= c.threshold
           ? t(" · Passed", " · Réussi")
           : t(" · Try again", " · À revoir")
@@ -540,4 +568,19 @@ for (const form of all<HTMLFormElement>("form[data-quiz]")) {
     retry.hidden = false;
   };
 }
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) location.reload();
+});
+window.addEventListener("storage", (event) => {
+  if (event.key !== key || !event.newValue || locked) return;
+  try {
+    state = parseState(event.newValue);
+    state.lang = lang;
+    root.dataset.mode = state.theme;
+    theme();
+    refresh();
+  } catch {
+    warning();
+  }
+});
 root.setAttribute("data-ready", "");

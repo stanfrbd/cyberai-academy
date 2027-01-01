@@ -21,6 +21,7 @@ const write = (name: string, text: string) => {
 };
 fs.rmSync("dist", { recursive: true, force: true });
 fs.cpSync("public", "dist", { recursive: true });
+fs.copyFileSync("LICENSE", "dist/LICENSE.txt");
 const docs: { id: string; title: string; text: string; lang: string }[] = [];
 const urls: string[] = [];
 for (const lang of languages) {

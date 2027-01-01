@@ -103,13 +103,13 @@ export function pages(lang: Lang) {
       duration(l.minutes),
       `<span data-done="${l.id}" class="number">${l.id.slice(-2)}</span>`,
     );
-  const pathCards = (n = 6) =>
+  const pathCards = (n = paths.length) =>
     `<div class="grid paths">${join(
       paths.slice(0, n).map((p, j) => {
         const selected = p.modules.map(mOf);
         return link(
           "paths/" + p.id + "/",
-          `<div class="apart">${stamp(pathIcons[j % 6], j)}${i("ArrowUpRight", 21)}</div><h3>${e(p.title[lang])}</h3><p>${e(p.description[lang])}</p><div class="meta">${i("Layers", 16)}${selected.length} modules <b>·</b> ${i("Clock", 16)}${duration(sum(selected.map((m) => m.minutes)))}</div>${n === 6 ? meter(p.modules) : ""}`,
+          `<div class="apart">${stamp(pathIcons[j % 6], j)}${i("ArrowUpRight", 21)}</div><h3>${e(p.title[lang])}</h3><p>${e(p.description[lang])}</p><div class="meta">${i("Layers", 16)}${selected.length} modules <b>·</b> ${i("Clock", 16)}${duration(sum(selected.map((m) => m.minutes)))}</div>${n === paths.length ? meter(p.modules) : ""}`,
           "card",
         );
       }),
@@ -127,7 +127,7 @@ export function pages(lang: Lang) {
       .map((p) => p.id)
       .join(
         " ",
-      )}">${stamp(moduleIcons[n] || "Book", n)}<div class="grow"><div class="over">${m.optional ? cap : "Module " + m.id.slice(-2)} · ${levels[m.level]} · ${duration(m.minutes)}</div><h2>${link(learn(m.id), e(m.title))}</h2><p>${e(m.description)}</p>${extra ? prereq(m.prerequisites) : ""}${meter([m.id])}</div><div class="actions">${add(m)}${link("quiz/" + m.id + "/", labels.quizzes + " " + i("ArrowRight", 16), "sub")}</div></section>`;
+      )}">${stamp(moduleIcons[n] || "Book", n)}<div class="grow"><div class="over">${m.id === "m12" ? cap : (m.optional ? t("Optional · ", "Facultatif · ") : "") + "Module " + m.id.slice(-2)} · ${levels[m.level]} · ${duration(m.minutes)}</div><h2>${link(learn(m.id), e(m.title))}</h2><p>${e(m.description)}</p>${extra ? prereq(m.prerequisites) : ""}${meter([m.id])}</div><div class="actions">${add(m)}${link("quiz/" + m.id + "/", labels.quizzes + " " + i("ArrowRight", 16), "sub")}</div></section>`;
   }
   const controls = `<div class="tools">${L("dashboard")}${L("custom")}${L("skills")}${L("badges")}${L("revision")}${L("settings")}</div>`;
   const gridLinks = `<div class="tools">${L("curriculum")}${L("quizzes")}${L("lab")}${L("glossary")}${L("sources")}${link(learn("m12"), cap)}</div>`;
@@ -259,7 +259,9 @@ ${button('data-theme aria-label="' + t("Dark mode", "Mode sombre") + '"', i("Moo
       )}${select(
         "time",
         t("Duration", "Durée"),
-        [90, 105, 120, 150].map((n) => [String(n), "≤ " + duration(n)]),
+        [...new Set(ms.map((m) => m.minutes))]
+          .sort((a, b) => a - b)
+          .map((n) => [String(n), "≤ " + duration(n)]),
       )}${select(
         "path",
         t("Specialization", "Spécialité"),
@@ -326,7 +328,7 @@ ${button('data-theme aria-label="' + t("Dark mode", "Mode sombre") + '"', i("Moo
   )}</section>`;
   function form(id: string, qs: Q[], instant = false) {
     const revision = id === "revision";
-    return `<form data-quiz="${id}" class="quiz">
+    return `<form data-quiz="${id}" class="quiz"><noscript>${t("Enable JavaScript for scoring.", "Activez JavaScript pour la notation.")}</noscript>
  ${join(
    qs.map(
      (
@@ -351,7 +353,13 @@ ${button('data-theme aria-label="' + t("Dark mode", "Mode sombre") + '"', i("Moo
   const simLinks: string[] = [];
   for (const m of ms) {
     const over =
-      L("curriculum") + " / " + (m.optional ? cap : "Module " + m.id.slice(-2));
+      L("curriculum") +
+      " / " +
+      (m.id === "m12"
+        ? cap
+        : (m.optional ? t("Optional · ", "Facultatif · ") : "") +
+          "Module " +
+          m.id.slice(-2));
     page(
       learn(m.id),
       m.title,
@@ -373,7 +381,10 @@ ${button('data-theme aria-label="' + t("Dark mode", "Mode sombre") + '"', i("Moo
     );
     for (const l of m.lessons) {
       const n = ls.indexOf(l),
-        { headings, html } = article(l.body);
+        { headings, html } = article(
+          l.body,
+          curriculum.expansions[l.id]?.section,
+        );
       const prev = ls[n - 1],
         next = ls[n + 1];
       const sim = simulation(l.id, lang);

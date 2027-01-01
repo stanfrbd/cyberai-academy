@@ -155,5 +155,66 @@
     "m08-l04": [
       "core-gen"
     ]
+  },
+  "expansions": {
+    "m01-l05": {
+      "section": 4,
+      "kind": "solution"
+    },
+    "m02-l05": {
+      "section": 4,
+      "kind": "solution"
+    },
+    "m03-l05": {
+      "section": 4,
+      "kind": "solution"
+    },
+    "m04-l05": {
+      "section": 4,
+      "kind": "solution"
+    },
+    "m05-l05": {
+      "section": 4,
+      "kind": "solution"
+    },
+    "m06-l05": {
+      "section": 4,
+      "kind": "solution"
+    },
+    "m07-l05": {
+      "section": 4,
+      "kind": "solution"
+    },
+    "m08-l05": {
+      "section": 4,
+      "kind": "solution"
+    },
+    "m09-l05": {
+      "section": 5,
+      "kind": "solution"
+    },
+    "m10-l05": {
+      "section": 5,
+      "kind": "solution"
+    },
+    "m11-l05": {
+      "section": 5,
+      "kind": "solution"
+    },
+    "m05-l03": {
+      "section": 3,
+      "kind": "optional",
+      "minutes": 20
+    },
+    "m07-l04": {
+      "section": 3,
+      "kind": "optional",
+      "minutes": 25
+    },
+    "m12-l03": {
+      "section": 3,
+      "kind": "optional",
+      "minutes": 10
+    }
   }
 }
