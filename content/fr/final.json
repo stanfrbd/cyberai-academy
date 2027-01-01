@@ -134,7 +134,7 @@
   {
     "id": "final-q09",
     "lesson": "m09-l03",
-    "prompt": "Une règle doit repérer le lancement de PowerShell. Faut-il aussi la tester sur un événement où seul le processus parent est PowerShell, et pour lequel la règle doit rester silencieuse ?",
+    "prompt": "Une règle doit repérer le démarrage de PowerShell. Faut-il vérifier qu’elle ne signale rien quand PowerShell lance un éditeur de texte ?",
     "correct": [
       0
     ],

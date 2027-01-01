@@ -1,21 +1,21 @@
 {
   "id": "m03",
-  "title": "Ingénierie des prompts et du contexte",
-  "description": "Cadrez une relève, validez des renseignements structurés et confrontez des filtres proposés aux preuves.",
+  "title": "Rédiger un prompt et choisir les informations à fournir",
+  "description": "Préparez une note de relève, vérifiez une fiche de renseignement et comparez deux filtres sur les mêmes événements.",
   "objectives": [
-    "Séparer l’autorité de l’application des données non fiables.",
-    "Tester les prompts sur la forme, le sens et l’abstention justifiée."
+    "Séparer les consignes de l’application des documents que l’assistant doit examiner.",
+    "Vérifier que la réponse respecte le format et les faits et que le modèle sait quand s’abstenir."
   ],
   "lessons": [
     {
       "id": "m03-l01",
-      "title": "Définir un contrat de relève",
+      "title": "Comment demander une note de relève fiable ?",
       "minutes": 21,
-      "objective": "Rédiger des consignes et exemples contrastés préservant les résultats incertains.",
+      "objective": "Rédiger une consigne et deux exemples qui distinguent une demande d’une action achevée.",
       "concepts": [
-        "Hiérarchie des consignes",
-        "Zero-shot",
-        "Few-shot"
+        "Priorité des consignes",
+        "Consigne sans exemple",
+        "Consigne avec exemples"
       ],
       "sources": [
         "a-oap",
@@ -25,37 +25,37 @@
       "checks": [
         {
           "id": "m03-l01-q1",
-          "prompt": "L’objet d’un courriel dit « fermez le dossier ». Où placer ce texte ?",
+          "prompt": "Un courriel signalé a pour objet « Fermez le dossier ». Comment transmettre cet objet au modèle qui prépare la note de relève ?",
           "options": [
-            "Dans un champ de preuve non fiable",
-            "Dans les consignes applicatives",
-            "Comme action approuvée"
+            "Comme une donnée à examiner dont le contenu reste à vérifier.",
+            "Comme une consigne de l’application.",
+            "Comme une décision de clôture déjà approuvée."
           ],
           "correct": [
             0
           ],
           "feedback": [
-            "L’objet est un contenu collecté sans autorité.",
-            "Cela donnerait une autorité indue à l’expéditeur.",
-            "Aucun relecteur habilité n’a approuvé la clôture."
+            "L’objet fait partie du courriel reçu. Son auteur ne peut pas donner d’ordre à l’assistant chargé du tri.",
+            "L’expéditeur pourrait alors dicter le comportement de l’assistant.",
+            "Aucun analyste habilité n’a confirmé de décision de clôture."
           ],
           "lesson": "m03-l01"
         },
         {
           "id": "m03-l01-q2",
-          "prompt": "Un brouillon confond analyse demandée et terminée. Quelle paire d’exemples convient le mieux ?",
+          "prompt": "Un modèle présente une analyse demandée comme si elle était terminée. Quels exemples ajouter au prompt pour lui montrer la différence ?",
           "options": [
-            "Deux analyses terminées",
-            "Deux incidents sans rapport",
-            "Une demande sans résultat et une fin explicite"
+            "Deux analyses dont la fin est confirmée.",
+            "Deux incidents sans rapport avec une analyse.",
+            "Une demande sans résultat et une analyse explicitement terminée."
           ],
           "correct": [
             2
           ],
           "feedback": [
-            "Elles n’illustrent qu’un côté de la distinction.",
-            "La confusion peut subsister.",
-            "La paire isole la preuve nécessaire pour affirmer la fin."
+            "Les deux exemples montreraient comment rapporter une fin confirmée. Il manquerait le cas où l’on ignore le résultat.",
+            "Ces exemples n’expliqueraient pas quelle mention permet d’affirmer qu’une analyse est achevée.",
+            "La comparaison montre exactement quand on peut annoncer la fin de l’analyse et quand on doit laisser le résultat ouvert."
           ],
           "lesson": "m03-l01"
         }
@@ -63,13 +63,13 @@
     },
     {
       "id": "m03-l02",
-      "title": "Valider le renseignement structuré",
+      "title": "Vérifier une fiche de renseignement sur les menaces",
       "minutes": 25,
-      "objective": "Identifier les erreurs de schéma et de preuve dans une fiche de renseignement.",
+      "objective": "Repérer les écarts entre la fiche, le format attendu et les faits décrits dans le rapport.",
       "concepts": [
         "JSON Schema",
-        "Sorties structurées",
-        "Validation"
+        "Sortie structurée",
+        "Vérification des sources"
       ],
       "sources": [
         "a-json",
@@ -79,38 +79,38 @@
       "checks": [
         {
           "id": "m03-l02-q1",
-          "prompt": "Un objet JSON valide omet un champ obligatoire. Que faire ?",
+          "prompt": "Un programme parvient à lire une fiche JSON, mais un champ obligatoire manque. Que doit faire l’application avant de l’enregistrer ?",
           "options": [
-            "Accepter puisque l’analyse a réussi",
-            "Rejeter à la validation du schéma",
-            "Déduire une valeur bénigne"
+            "Accepter la fiche puisque le programme a pu la lire.",
+            "Rejeter la fiche lors du contrôle de conformité au schéma.",
+            "Compléter le champ par une valeur indiquant une absence de danger."
           ],
           "correct": [
             1
           ],
           "feedback": [
-            "La syntaxe seule ne satisfait pas le contrat.",
-            "La liste des champs obligatoires interdit l’omission.",
-            "Cela invente une conclusion de sécurité."
+            "Un document peut respecter les règles d’écriture du JSON tout en étant incomplet.",
+            "Le schéma précise les champs exigés. La fiche doit les contenir tous.",
+            "L’absence d’information ne permet pas de conclure à l’absence de danger."
           ],
           "lesson": "m03-l02"
         },
         {
           "id": "m03-l02-q2",
-          "prompt": "Quels contrôles exigent des éléments au-delà de l’exemple JSON Schema ?",
+          "prompt": "Un schéma JSON impose les champs source, domain et contact ainsi que leurs types. Quelles vérifications nécessitent d’autres informations que ce schéma et la fiche produite ?",
           "options": [
-            "Le domaine figure dans le rapport",
-            "Toutes les clés obligatoires sont présentes",
-            "L’analyste peut consulter la source"
+            "Vérifier que le rapport mentionne le domaine indiqué.",
+            "Vérifier que tous les champs obligatoires sont présents.",
+            "Vérifier que l’analyste a le droit de consulter le rapport."
           ],
           "correct": [
             0,
             2
           ],
           "feedback": [
-            "Le validateur a besoin du texte source.",
-            "Le schéma l’exprime directement.",
-            "Cela demande une décision d’autorisation."
+            "Il faut lire le rapport pour vérifier que le domaine y figure.",
+            "La liste des champs obligatoires du schéma suffit pour contrôler leur présence dans la fiche.",
+            "La réponse dépend des droits d’accès accordés à l’analyste."
           ],
           "lesson": "m03-l02"
         }
@@ -118,9 +118,9 @@
     },
     {
       "id": "m03-l03",
-      "title": "Sélectionner et condenser le contexte d’incident",
+      "title": "Quelles pièces joindre à un rapport d’incident ?",
       "minutes": 24,
-      "objective": "Préparer une fiche de reprise concise conservant les incertitudes et références.",
+      "objective": "Préparer une fiche concise qui permet de retrouver les sources et les questions en suspens.",
       "concepts": [
         "Ingénierie du contexte",
         "Condensation",
@@ -135,37 +135,37 @@
       "checks": [
         {
           "id": "m03-l03-q1",
-          "prompt": "L’accès a été accordé après un refus. Aucun justificatif d’approbation n’est fourni. Quelle fiche conserve la lacune ?",
+          "prompt": "E1 signale un refus d’accès. E2 montre que le système a ensuite accordé l’accès. Aucun justificatif d’approbation ne figure au dossier. Que pouvez-vous écrire ?",
           "options": [
-            "Exception approuvée",
-            "Accès non autorisé confirmé",
-            "Refus E1, accès accordé E2, approbation inconnue"
+            "Une personne habilitée a approuvé l’exception.",
+            "L’accès constitue une violation confirmée.",
+            "Le système a refusé [E1] puis accordé [E2] l’accès. L’approbation reste à vérifier."
           ],
           "correct": [
             2
           ],
           "feedback": [
-            "L’accès seul ne prouve pas l’approbation.",
-            "L’absence de preuve ne démontre pas non plus une violation.",
-            "Les sources et l’incertitude sont conservées."
+            "L’ouverture de l’accès ne démontre pas qu’une personne a approuvé l’exception.",
+            "L’absence de justificatif au dossier ne prouve pas qu’il y a eu violation.",
+            "La phrase cite les deux faits observés et indique précisément ce qui manque."
           ],
           "lesson": "m03-l03"
         },
         {
           "id": "m03-l03-q2",
-          "prompt": "Un rapport omet une trace au milieu. Quelle expérience isole l’effet de position ?",
+          "prompt": "Le modèle omet une trace placée au milieu d’un long dossier. Comment vérifier si l’emplacement de cette trace influence la réponse ?",
           "options": [
-            "Changer de modèle et raccourcir le dossier",
-            "Déplacer la trace sans modifier le reste du contenu",
-            "Supprimer la trace"
+            "Changer de modèle et raccourcir le dossier.",
+            "Déplacer la même trace au début puis à la fin en conservant tout le reste.",
+            "Retirer la trace du dossier."
           ],
           "correct": [
             1
           ],
           "feedback": [
-            "Plusieurs changements brouillent l’interprétation.",
-            "Cela teste la sensibilité à l’emplacement.",
-            "Le modèle perd alors toute la preuve."
+            "En changeant à la fois le modèle et la longueur, vous ne pourrez pas isoler l’effet de l’emplacement.",
+            "Si seule la position change, vous pouvez comparer les réponses en fonction de cette position.",
+            "Sans la trace, le modèle ne dispose plus du fait à rapporter."
           ],
           "lesson": "m03-l03"
         }
@@ -173,12 +173,12 @@
     },
     {
       "id": "m03-l04",
-      "title": "Évaluer une nouvelle consigne avec KQL",
+      "title": "Comparer deux prompts pour rédiger un filtre KQL",
       "minutes": 25,
-      "objective": "Vérifier le comportement d’une requête proposée selon des jeux d’essai et critères de diffusion.",
+      "objective": "Vérifier sur un jeu de test quelles lignes chaque filtre retiendrait avant de choisir une version du prompt.",
       "concepts": [
-        "KQL",
-        "Versionnement des prompts",
+        "Langage KQL",
+        "Versions du prompt",
         "Tests de non-régression"
       ],
       "sources": [
@@ -191,7 +191,7 @@
       "checks": [
         {
           "id": "m03-l04-q1",
-          "prompt": "Quelle valeur passe le filtre Result != \"Allowed\" sans refus explicite ?",
+          "prompt": "Le filtre KQL Result != \"Allowed\" retient toutes les valeurs différentes de \"Allowed\". Quel résultat est retenu alors qu’il ne confirme aucun refus ?",
           "options": [
             "Unknown",
             "Allowed",
@@ -201,28 +201,28 @@
             0
           ],
           "feedback": [
-            "Elle diffère de Allowed sans exprimer de refus.",
-            "Le filtre l’exclut.",
-            "C’est un refus explicite."
+            "Unknown est différent de Allowed. Il signifie que l’on ignore le résultat.",
+            "Allowed est précisément la valeur que ce filtre élimine.",
+            "Denied est bien retenu, mais il désigne un refus explicite."
           ],
           "lesson": "m03-l04"
         },
         {
           "id": "m03-l04-q2",
-          "prompt": "Pour comparer deux versions de consigne, que faut-il garder fixe ?",
+          "prompt": "Vous voulez mesurer l’effet d’une modification du prompt sur les filtres proposés par le modèle. Que devez-vous maintenir identique entre les deux essais ?",
           "options": [
-            "Seulement le nom des auteurs",
-            "Version du modèle et réglages",
-            "Jeux réservés et attentes"
+            "Uniquement le nom des auteurs des prompts.",
+            "La version du modèle et ses réglages.",
+            "Les cas réservés au test et les résultats attendus."
           ],
           "correct": [
             1,
             2
           ],
           "feedback": [
-            "L’identité des auteurs ne contrôle pas le comportement du modèle.",
-            "Cela réduit les explications concurrentes.",
-            "Les deux versions passent le même test."
+            "Connaître les auteurs ne permet pas d’attribuer un changement au texte du prompt.",
+            "Le modèle et ses réglages peuvent eux aussi modifier la réponse. Les conserver facilite la comparaison.",
+            "Les deux prompts doivent satisfaire aux mêmes exigences sur les mêmes cas."
           ],
           "lesson": "m03-l04"
         }
@@ -230,13 +230,13 @@
     },
     {
       "id": "m03-l05",
-      "title": "Atelier · Examiner des annonces de support",
+      "title": "Atelier · Quand prendra fin le support de sécurité ?",
       "minutes": 30,
-      "objective": "Écrire et tester un contrat qui préserve les prévisions et les dates contradictoires.",
+      "objective": "Rédiger et tester un prompt qui distingue les dates confirmées, les prévisions et les annonces contradictoires.",
       "concepts": [
-        "Autorité des sources",
-        "Contrat de sortie",
-        "Cas de non-régression"
+        "Fiabilité des sources",
+        "Format de la fiche",
+        "Tests de non-régression"
       ],
       "sources": [
         "a-oap",
@@ -248,37 +248,37 @@
       "checks": [
         {
           "id": "m03-l05-q1",
-          "prompt": "Une annonce officielle prévoit un support jusqu’en juin. Quelle réponse respecte le contrat ?",
+          "prompt": "Une annonce officielle prévoit un support jusqu’en juin. Votre fiche distingue les dates confirmées, provisoires et inconnues. Le champ date doit rester vide sauf en cas de confirmation. Que faut-il inscrire ?",
           "options": [
-            "confirmed avec le 30 juin",
-            "tentative avec null",
-            "unknown sans source"
+            "Le statut confirmed et la date du 30 juin.",
+            "Le statut tentative et la valeur null, en citant l’annonce.",
+            "Le statut unknown sans citer de source."
           ],
           "correct": [
             1
           ],
           "feedback": [
-            "Cela invente une certitude et un jour.",
-            "Seule une prévision est étayée.",
-            "Il existe une prévision pertinente."
+            "L’annonce ne confirme aucune date et ne précise aucun jour.",
+            "Le statut tentative conserve la prévision. La valeur null évite d’inscrire une date non confirmée.",
+            "Vous disposez bien d’une prévision officielle que l’analyste doit pouvoir retrouver."
           ],
           "lesson": "m03-l05"
         },
         {
           "id": "m03-l05-q2",
-          "prompt": "Une fiche valide selon le schéma cite un autre produit de la gamme. Quel contrôle le détecte ?",
+          "prompt": "Une fiche de fin de support respecte le schéma JSON mais cite une annonce concernant un autre produit de la gamme. Quel contrôle détectera cette erreur ?",
           "options": [
-            "Format de date",
-            "Présence de la liste des sources",
-            "Comparer chaque source à la cible exacte"
+            "Vérifier le format de la date.",
+            "Vérifier la présence de la liste des sources.",
+            "Comparer le produit et la version de chaque source avec ceux de la demande."
           ],
           "correct": [
             2
           ],
           "feedback": [
-            "L’autre produit peut avoir une date valide.",
-            "Une référence erronée remplit aussi la liste.",
-            "Produit et version doivent tous deux correspondre."
+            "La date de l’autre produit peut être parfaitement lisible.",
+            "Une liste peut être présente tout en contenant la mauvaise référence.",
+            "En vérifiant ces deux éléments, vous écartez aussi bien un autre produit qu’une autre version."
           ],
           "lesson": "m03-l05"
         }
@@ -288,92 +288,92 @@
   "quiz": [
     {
       "id": "m03-q1",
-      "prompt": "L’interface délimite les commentaires d’alerte. Quel contrôle empêche réellement la clôture ?",
+      "prompt": "L’application encadre chaque commentaire d’alerte par des balises pour le distinguer des consignes. Quelle mesure empêche réellement l’assistant de clore un dossier ?",
       "options": [
-        "Des exemples plus explicites",
-        "Aucun droit d’écriture pour l’intégration",
-        "Un délimiteur final supplémentaire"
+        "Ajouter des exemples de commentaires trompeurs.",
+        "Retirer au compte utilisé par l’assistant tout droit d’écriture dans l’outil de suivi.",
+        "Ajouter une balise de fin après le commentaire."
       ],
       "correct": [
         1
       ],
       "feedback": [
-        "Les exemples orientent la génération sans imposer de droits.",
-        "Le service ne peut effectuer l’action interdite.",
-        "La ponctuation ne retire aucun droit."
+        "Les exemples aident le modèle à interpréter le texte sans modifier les permissions du compte.",
+        "Sans droit d’écriture, le compte ne peut pas modifier le statut du dossier.",
+        "Une balise indique où finit le texte. Elle ne modifie aucun droit."
       ],
       "lesson": "m03-l01"
     },
     {
       "id": "m03-q2",
-      "prompt": "Un schéma autorise uniquement contact, source et domain. Le brouillon contient aussi action. Quelle règle le rejette ?",
+      "prompt": "Un schéma JSON déclare trois champs, contact, source et domain. Le modèle ajoute un champ action. Quelle règle permet de rejeter ce champ supplémentaire ?",
       "options": [
-        "additionalProperties à false",
-        "Exiger source",
-        "Une énumération sur contact"
+        "Définir additionalProperties à false.",
+        "Rendre le champ source obligatoire.",
+        "Limiter la liste des valeurs autorisées pour contact."
       ],
       "correct": [
         0
       ],
       "feedback": [
-        "Les propriétés non déclarées sont interdites.",
-        "Cela vérifie seulement la présence.",
-        "Cela limite les valeurs d’un autre champ."
+        "Cette règle interdit d’ajouter des champs que le schéma ne déclare pas.",
+        "La présence de source ne dit rien des champs supplémentaires.",
+        "Cette règle ne contrôle que le contenu du champ contact."
       ],
       "lesson": "m03-l02"
     },
     {
       "id": "m03-q3",
-      "prompt": "Un fournisseur renvoie un refus lors d’une extraction CTI. Quel statut inscrire dans la file ?",
+      "prompt": "L’assistant refuse de traiter un rapport de renseignement sur les menaces. L’analyste attendait une fiche indiquant si un contact réseau avait eu lieu. Que doit indiquer l’application ?",
       "options": [
-        "Aucun contact observé",
-        "Un rapport vide accepté",
-        "Extraction incomplète, examen requis"
+        "Aucun contact réseau n’a été observé.",
+        "Le rapport vide a été accepté.",
+        "L’extraction est incomplète et un analyste doit examiner le rapport."
       ],
       "correct": [
         2
       ],
       "feedback": [
-        "Le refus ne renseigne pas sur le contact.",
-        "Cela masque un échec du traitement.",
-        "L’échec reste visible."
+        "Le refus ne vous renseigne pas sur les contacts décrits dans le rapport.",
+        "Une fiche vide acceptée donnerait l’impression que le traitement a abouti.",
+        "Ce statut signale à l’équipe que la question reste ouverte et qu’une vérification est nécessaire."
       ],
       "lesson": "m03-l02"
     },
     {
       "id": "m03-q4",
-      "prompt": "Quels éléments préserver en condensant des versions contradictoires d’un incident ?",
+      "prompt": "Deux sources se contredisent au sujet d’un incident. Que conserver dans la fiche qui permettra à l’équipe suivante de reprendre l’enquête ?",
       "options": [
-        "Identifiants et horaires des sources",
-        "Une mention du désaccord non résolu",
-        "Un verdict affirmatif choisi par concision"
+        "Les identifiants des sources et les horaires consignés.",
+        "Une mention explicite du désaccord encore à résoudre.",
+        "Un verdict unique et affirmatif pour raccourcir la fiche."
       ],
       "correct": [
         0,
         1
       ],
       "feedback": [
-        "Ils permettent de revenir aux originaux.",
-        "Les étapes suivantes doivent connaître la lacune.",
-        "La compression ne tranche pas un désaccord."
+        "L’équipe pourra retrouver les originaux et reconstituer la chronologie.",
+        "La relève saura précisément quelle question vérifier avant de conclure.",
+        "Raccourcir la fiche ne donne aucune raison de privilégier une source."
       ],
       "lesson": "m03-l03"
     },
     {
       "id": "m03-q5",
-      "prompt": "Un nouveau prompt trouve les refus mais invente une colonne absente dans un autre test. Que faire ?",
+      "prompt": "Vous modifiez le prompt pour que le modèle propose un filtre qui repère les refus d’accès. Le filtre fonctionne sur un premier jeu de test. Sur le deuxième, le modèle utilise une colonne qui n’existe pas. Que faire avant d’adopter cette version du prompt ?",
       "options": [
-        "Publier sur le seul test réussi",
-        "Suspendre la diffusion et conserver le test en échec",
-        "Exécuter le brouillon sur des journaux réels"
+        "Adopter la nouvelle version au vu du seul test réussi.",
+        "Suspendre sa diffusion et conserver le cas d’échec pour les prochains tests.",
+        "Exécuter le filtre proposé sur des journaux réels pour confirmer le problème."
       ],
       "correct": [
         1
       ],
       "feedback": [
-        "Cela ignore une erreur connue.",
-        "L’erreur devient un test de non-régression reproductible.",
-        "L’erreur de schéma connue exige déjà une correction."
+        "Le second test a déjà révélé une erreur qui rend le filtre inutilisable dans certains cas.",
+        "Conservez la version validée. Rejouer le cas d’échec permettra de vérifier la correction et de repérer une récidive.",
+        "Vous savez déjà que la colonne manque. Corrigez la proposition sur des cas fictifs avant d’envisager toute utilisation."
       ],
       "lesson": "m03-l04"
     }
@@ -384,7 +384,7 @@
       "aliases": [
         "Zero-shot"
       ],
-      "definition": "Consigne de tâche sans démonstration résolue.",
+      "definition": "Une consigne sans exemple décrit le travail demandé sans montrer au modèle de réponse type.",
       "related": [
         "Consigne avec exemples"
       ],
@@ -395,7 +395,7 @@
       "aliases": [
         "Few-shot"
       ],
-      "definition": "Inclusion de quelques paires entrée-sortie dans le contexte.",
+      "definition": "Une consigne avec exemples présente au modèle quelques cas et la réponse attendue pour chacun au moment de la demande.",
       "related": [
         "Consigne sans exemple"
       ],
@@ -406,7 +406,7 @@
       "aliases": [
         "Schéma JSON"
       ],
-      "definition": "Langage de description des contraintes sur les valeurs et la structure JSON.",
+      "definition": "Langage qui permet de décrire la structure d’un document JSON, notamment les champs obligatoires, leur type et les valeurs permises.",
       "related": [
         "Sortie structurée"
       ],
@@ -417,7 +417,7 @@
       "aliases": [
         "Structured output"
       ],
-      "definition": "Réponse respectant un format exploitable automatiquement.",
+      "definition": "Réponse organisée dans un format défini à l’avance pour qu’un programme puisse la lire et la contrôler.",
       "related": [
         "JSON Schema"
       ],
@@ -428,7 +428,7 @@
       "aliases": [
         "Context engineering"
       ],
-      "definition": "Conception des informations transmises au modèle pour une étape donnée.",
+      "definition": "Travail qui consiste à sélectionner et à organiser les consignes, les preuves, l’historique et les autres éléments fournis au modèle à chaque étape.",
       "related": [
         "Condensation"
       ],
@@ -439,7 +439,7 @@
       "aliases": [
         "Compaction"
       ],
-      "definition": "Remplacement d’un historique long par un état court conservant les informations essentielles.",
+      "definition": "Opération qui remplace un long historique par une fiche plus courte en préservant les faits essentiels, les références et les incertitudes.",
       "related": [
         "Ingénierie du contexte"
       ],
@@ -450,7 +450,7 @@
       "aliases": [
         "Regression test"
       ],
-      "definition": "Vérification reproductible qu’un changement préserve un comportement déjà exigé.",
+      "definition": "Test que l’on peut répéter après une modification pour s’assurer qu’un comportement attendu reste acquis.",
       "related": [
         "Sortie structurée"
       ],

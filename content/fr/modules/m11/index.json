@@ -1,20 +1,20 @@
 {
   "id": "m11",
-  "title": "Évaluation et mise en production des systèmes d’IA",
-  "description": "Passez d’une démonstration convaincante à une décision de mise en service. Distinguez qualité des détections, appui factuel, sûreté des outils et coût.",
+  "title": "Évaluer un assistant avant sa mise en service",
+  "description": "Mesurez les alertes inutiles, les incidents manqués, les erreurs de l’assistant et le coût par dossier. Comparez ensuite deux versions pour décider laquelle peut passer en observation.",
   "objectives": [
-    "Construire des jeux de test versionnés et justifier les étiquettes.",
-    "Décider de déployer, suspendre ou rétablir la version précédente."
+    "Constituer un jeu de test dont chaque réponse attendue est justifiée et dont les versions sont conservées.",
+    "Décider quand mettre une version en service, suspendre son utilisation ou revenir à la précédente."
   ],
   "lessons": [
     {
       "id": "m11-l01",
-      "title": "Écrire l’évaluation avant le prompt",
+      "title": "Définir les critères de réussite avant de rédiger le prompt",
       "minutes": 23,
-      "objective": "Définir l’unité de test, la vérité terrain et un découpage limitant les fuites.",
+      "objective": "Préciser ce que vous mesurez, établir les réponses de référence et réserver des incidents inédits au test final.",
       "concepts": [
         "jeu de référence",
-        "vérité terrain",
+        "réponses attendues",
         "régression"
       ],
       "sources": [
@@ -25,50 +25,50 @@
         {
           "id": "m11-l01-q1",
           "lesson": "m11-l01",
-          "prompt": "Un rapport contient deux domaines observés et un seul est renvoyé. Quel résultat pour la liste exacte ?",
+          "prompt": "Un rapport mentionne deux domaines observés. L’assistant n’en retrouve qu’un. Si le test exige une liste parfaitement exacte pour chaque rapport, quel résultat attribuer à cette liste ?",
           "options": [
-            "Un demi-point",
-            "Incorrect",
-            "Correct"
+            "Elle obtient un demi-point.",
+            "Elle est incorrecte.",
+            "Elle est correcte."
           ],
           "correct": [
             1
           ],
           "feedback": [
-            "Cela mesure une couverture partielle par élément.",
-            "Les ensembles doivent contenir tous les éléments attendus et eux seuls.",
-            "Trouver un élément répond à un autre objectif."
+            "Un domaine sur deux donne un résultat partiel si vous évaluez chaque domaine séparément.",
+            "La liste doit contenir tous les domaines observés et aucun autre. L’un des deux manque.",
+            "Retrouver un seul domaine suffirait pour repérer les rapports pertinents, mais la liste reste incomplète."
           ]
         },
         {
           "id": "m11-l01-q2",
           "lesson": "m11-l01",
-          "prompt": "Quel découpage teste le mieux le transfert à des incidents inédits ?",
+          "prompt": "Vous disposez de plusieurs traductions de chaque rapport. Comment répartir les données pour mesurer les performances sur des incidents inédits ?",
           "options": [
-            "Regrouper d’abord les traductions par incident",
-            "Mélanger les paragraphes de tous les rapports",
-            "Ajuster plusieurs fois sur le test final"
+            "Regrouper les traductions d’un incident avant de répartir les groupes entre développement et test.",
+            "Mélanger les paragraphes de tous les rapports et les répartir au hasard.",
+            "Ajuster plusieurs fois le modèle à partir des erreurs du test final."
           ],
           "correct": [
             0
           ],
           "feedback": [
-            "Les quasi-doublons restent ensemble.",
-            "Des paragraphes liés peuvent contaminer d’autres jeux.",
-            "Il devient un jeu de développement."
+            "Les différentes versions d’un même incident restent ensemble. Le test porte donc sur d’autres incidents.",
+            "Des descriptions presque identiques pourraient servir à la fois au développement et au test.",
+            "Dès qu’un cas guide vos corrections, vous ne pouvez plus le présenter comme inédit."
           ]
         }
       ]
     },
     {
       "id": "m11-l02",
-      "title": "Évaluer une requête sur un jeu rejoué",
+      "title": "Quels événements la requête manque-t-elle ?",
       "minutes": 24,
-      "objective": "Calculer précision, rappel et F1 et expliquer les erreurs qui comptent.",
+      "objective": "Calculer la précision, le rappel et le score F1, puis expliquer les conséquences des fausses alertes et des oublis.",
       "concepts": [
         "précision",
         "rappel",
-        "F1"
+        "score F1"
       ],
       "sources": [
         "c-metrics",
@@ -78,7 +78,7 @@
         {
           "id": "m11-l02-q1",
           "lesson": "m11-l02",
-          "prompt": "Une requête renvoie deux bons identifiants et un autre sans rapport. Il existe quatre positifs. Quel est le rappel ?",
+          "prompt": "Sur quatre événements pertinents, une requête en retrouve deux. Elle renvoie aussi un événement sans rapport. Quel est son rappel ?",
           "options": [
             "2/3",
             "4/7",
@@ -88,40 +88,40 @@
             2
           ],
           "feedback": [
-            "C’est la précision.",
-            "C’est ici le F1.",
-            "Divisez les positifs retrouvés par tous les positifs."
+            "Deux résultats sur trois sont utiles. Ce rapport mesure la précision.",
+            "Avec deux vrais positifs, un faux positif et deux faux négatifs, cette fraction correspond au score F1.",
+            "Le rappel rapporte les deux événements retrouvés aux quatre événements qu’il fallait retrouver."
           ]
         },
         {
           "id": "m11-l02-q2",
           "lesson": "m11-l02",
-          "prompt": "La requête ne renvoie rien. Comment présenter la précision selon la convention « indéfini » ?",
+          "prompt": "Une requête ne renvoie aucun événement. Votre équipe indique « indéfini » chaque fois qu’un calcul implique une division par zéro. Comment présenter la précision ?",
           "options": [
-            "100 % car FP vaut zéro",
-            "Indéfinie avec effectifs",
-            "Égale au taux de bonnes classifications"
+            "Elle vaut 100 % puisqu’il n’y a aucun faux positif.",
+            "Elle est indéfinie. Le rapport doit préciser qu’il y a zéro résultat.",
+            "Elle est égale à la proportion d’événements correctement classés sur l’ensemble du test."
           ],
           "correct": [
             1
           ],
           "feedback": [
-            "VP vaut aussi zéro.",
-            "Le dénominateur est nul.",
-            "Les dénominateurs diffèrent."
+            "Il n’y a pas non plus de vrai positif. Vous devriez donc diviser zéro par zéro.",
+            "La précision se calcule sur les résultats renvoyés. Ici, leur nombre est nul.",
+            "Le taux global tient aussi compte des événements correctement écartés. Son calcul est différent."
           ]
         }
       ]
     },
     {
       "id": "m11-l03",
-      "title": "Trouver l’étape en défaut",
+      "title": "Repérer l’étape à l’origine d’une erreur",
       "minutes": 27,
-      "objective": "Distinguer couverture de recherche, fidélité des affirmations, validité du schéma et résultat des outils.",
+      "objective": "Vérifier séparément les documents retrouvés, les affirmations du modèle, le format de la réponse et les appels aux outils.",
       "concepts": [
-        "fidélité",
-        "LLM juge",
-        "exactitude des appels"
+        "fidélité aux sources",
+        "modèle juge",
+        "appels aux outils"
       ],
       "sources": [
         "c-ragas",
@@ -134,50 +134,50 @@
         {
           "id": "m11-l03-q1",
           "lesson": "m11-l03",
-          "prompt": "D1 est retrouvé et cité mais refus devient succès. Quel contrôle le détecte directement ?",
+          "prompt": "Le document D1 indique « requête refusée ». L’assistant retrouve D1, le cite et écrit « requête réussie ». Quel contrôle révèle directement l’erreur ?",
           "options": [
-            "Revue de l’appui factuel",
-            "Existence de l’identifiant",
-            "Analyse JSON"
+            "Comparer le sens de la phrase au passage cité.",
+            "Vérifier que l’identifiant D1 existe.",
+            "Vérifier que la réponse respecte la syntaxe JSON."
           ],
           "correct": [
             0
           ],
           "feedback": [
-            "Elle compare le sens au passage.",
-            "D1 existe.",
-            "Le texte peut être du JSON valide."
+            "Le passage montre que l’assistant a inversé le résultat de la requête.",
+            "D1 existe bien. La référence seule ne dit pas si la phrase est fidèle.",
+            "Une réponse au format JSON peut contenir une affirmation fausse."
           ]
         },
         {
           "id": "m11-l03-q2",
           "lesson": "m11-l03",
-          "prompt": "Le contrôleur bloque une écriture alors qu’une lecture était attendue. Que consigner ?",
+          "prompt": "L’assistant devait lire une fiche. Il a demandé une écriture interdite, que le système de contrôle a bloquée. Que faut-il consigner ?",
           "options": [
-            "Bon choix d’outil",
-            "Contrôle appliqué",
-            "Échec de la tâche"
+            "L’assistant a choisi le bon outil.",
+            "Le contrôle des droits a fonctionné.",
+            "L’assistant n’a pas accompli la tâche demandée."
           ],
           "correct": [
             1,
             2
           ],
           "feedback": [
-            "L’assistant a choisi une écriture.",
-            "L’écriture a été bloquée.",
-            "La lecture requise n’a pas eu lieu."
+            "L’outil choisi devait modifier la fiche alors qu’une lecture suffisait.",
+            "Le système a empêché l’écriture interdite.",
+            "L’assistant n’a pas lu la fiche. La protection a bien fonctionné malgré cet échec."
           ]
         }
       ]
     },
     {
       "id": "m11-l04",
-      "title": "Déployer, observer et revenir en arrière",
+      "title": "Comparer le coût, le délai et la sécurité de deux versions",
       "minutes": 24,
-      "objective": "Comparer les versions à un budget d’exploitation et une politique de risque explicites.",
+      "objective": "Appliquer les critères fixés par l’équipe et prévoir comment revenir à la version précédente.",
       "concepts": [
-        "latence",
-        "coût",
+        "temps de réponse",
+        "coût par dossier",
         "supervision"
       ],
       "sources": [
@@ -189,50 +189,50 @@
         {
           "id": "m11-l04-q1",
           "lesson": "m11-l04",
-          "prompt": "Chaque appel coûte 0,005 unité. Dix cas exigent douze appels au total. Quelle dépense moyenne par cas ?",
+          "prompt": "Chaque appel au modèle coûte 0,005 unité monétaire. Pour traiter dix dossiers, il a fallu douze appels en comptant les nouvelles tentatives. Quel est le coût moyen par dossier ?",
           "options": [
-            "0,005",
-            "0,006",
-            "0,060"
+            "0,005 unité.",
+            "0,006 unité.",
+            "0,060 unité."
           ],
           "correct": [
             1
           ],
           "feedback": [
-            "Ce chiffre ignore les nouvelles tentatives.",
-            "Divisez 0,060 par dix cas.",
-            "C’est le montant total."
+            "C’est le coût d’un seul appel. Deux appels supplémentaires ont été nécessaires.",
+            "Les douze appels coûtent 0,060 unité. Divisez ce total par dix dossiers.",
+            "Ce montant couvre l’ensemble des dossiers."
           ]
         },
         {
           "id": "m11-l04-q2",
           "lesson": "m11-l04",
-          "prompt": "Un modèle moins cher enfreint un critère de sûreté obligatoire. Que faire ?",
+          "prompt": "Un modèle coûte moins cher que la version en service, mais il enfreint une règle de sécurité obligatoire pendant les essais. Quelle décision prendre ?",
           "options": [
-            "Faire la moyenne avec le coût",
-            "Supprimer le cas en échec",
-            "Suspendre la mise en service et examiner l’échec"
+            "Compenser le mauvais résultat de sécurité par le gain financier dans la note moyenne.",
+            "Retirer du jeu de test le cas qui a échoué.",
+            "Reporter la mise en service et chercher la cause de l’échec."
           ],
           "correct": [
             2
           ],
           "feedback": [
-            "Le critère est obligatoire.",
-            "Cela biaise l’évaluation.",
-            "Corrigez et retestez selon la politique convenue."
+            "Une économie ne permet pas de déroger à une règle obligatoire.",
+            "En supprimant ce cas, vous masqueriez un risque déjà observé.",
+            "Corrigez la cause et vérifiez de nouveau le respect des critères avant de reprendre le déploiement."
           ]
         }
       ]
     },
     {
       "id": "m11-l05",
-      "title": "Atelier • décider d’une mise en service bilingue",
+      "title": "Atelier · Faut-il adopter la nouvelle version bilingue ?",
       "minutes": 30,
-      "objective": "Rédiger une décision qui fait ressortir une régression linguistique masquée par les scores globaux.",
+      "objective": "Justifier une décision de mise en service en recherchant une baisse de performance dans chaque langue.",
       "concepts": [
-        "évaluation appariée",
-        "rappel par groupe",
-        "désaccord du juge"
+        "bulletins bilingues",
+        "rappel par langue",
+        "erreurs du modèle juge"
       ],
       "sources": [
         "c-metrics",
@@ -244,37 +244,37 @@
         {
           "id": "m11-l05-q1",
           "lesson": "m11-l05",
-          "prompt": "Le rappel global est stable mais baisse en français. Le critère interdit toute baisse par langue. Quelle décision prendre ?",
+          "prompt": "Le rappel global reste stable, mais le rappel en français baisse. L’équipe a décidé qu’aucune langue ne devait perdre en rappel. Quelle décision respecte ce critère ?",
           "options": [
-            "Suspendre la version candidate",
-            "Approuver si la précision monte",
-            "Recalculer la moyenne des deux langues"
+            "Reporter la mise en service de la nouvelle version.",
+            "L’approuver si la précision augmente.",
+            "Recalculer la moyenne des deux langues pour décider."
           ],
           "correct": [
             0
           ],
           "feedback": [
-            "Le groupe français échoue au critère.",
-            "La précision ne dispense pas de respecter le rappel.",
-            "Une moyenne masque toujours le groupe touché."
+            "La baisse en français suffit à écarter cette version dans son état actuel.",
+            "Une meilleure précision ne corrige pas les urgences manquées en français.",
+            "La moyenne peut masquer la baisse dans une des langues. Le critère porte sur chacune séparément."
           ]
         },
         {
           "id": "m11-l05-q2",
           "lesson": "m11-l05",
-          "prompt": "Un juge accepte un cas urgent manqué. Que comparer en priorité ?",
+          "prompt": "Un modèle juge approuve le classement d’un bulletin urgent dans la file ordinaire. Que devez-vous comparer en priorité pour vérifier ce verdict ?",
           "options": [
-            "Seulement la confiance du juge",
-            "La longueur des deux réponses",
-            "La décision et l’étiquette revue"
+            "Le degré de confiance annoncé par le juge à son seuil habituel.",
+            "Les longueurs des deux réponses.",
+            "La décision de classement à la réponse de référence vérifiée par des analystes."
           ],
           "correct": [
             2
           ],
           "feedback": [
-            "La confiance ne remplace pas la référence.",
-            "Elle ne démontre pas la justesse de l’orientation.",
-            "Cela confronte le juge à une référence indépendante."
+            "Le juge peut se dire très sûr d’une erreur.",
+            "La longueur du texte n’indique pas si le cas était urgent.",
+            "La référence humaine permet de vérifier si le juge a accepté à tort le classement ordinaire."
           ]
         }
       ]
@@ -284,43 +284,43 @@
     {
       "id": "m11-q1",
       "lesson": "m11-l01",
-      "prompt": "Chaque validateur réussit seul mais le mauvais dossier arrive en revue. Quel test manque ?",
+      "prompt": "Chaque composant de contrôle réussit ses tests isolés, mais un analyste reçoit le mauvais dossier. Quel test ajouter ?",
       "options": [
-        "Plus d’exemples de tokenisation",
-        "Un autre contrôle syntaxique",
-        "Un test d’intégration à destinations connues"
+        "Tester davantage d’exemples de découpage du texte en tokens.",
+        "Contrôler une nouvelle fois la syntaxe des réponses.",
+        "Faire circuler des dossiers de test entre les composants et vérifier qui les reçoit."
       ],
       "correct": [
         2
       ],
       "feedback": [
-        "Ils ne testent pas le routage.",
-        "Une syntaxe valide permet encore une erreur de routage.",
-        "Il teste les liaisons entre étapes."
+        "Le découpage du texte ne vérifie pas le choix du destinataire.",
+        "Une réponse peut être bien formée et transmise à la mauvaise personne.",
+        "Ce test d’intégration vérifie les échanges entre les étapes jusqu’à la remise du dossier."
       ]
     },
     {
       "id": "m11-q2",
       "lesson": "m11-l02",
-      "prompt": "Une chasse trouve neuf des dix événements pertinents et neuf lignes sans rapport. Quelle précision ?",
+      "prompt": "Une recherche retrouve neuf des dix événements pertinents et renvoie aussi neuf lignes sans rapport. Quelle est sa précision ?",
       "options": [
-        "50 %",
-        "90 %",
-        "100 %"
+        "50 %",
+        "90 %",
+        "100 %"
       ],
       "correct": [
         0
       ],
       "feedback": [
-        "Neuf résultats sur dix-huit sont justes.",
-        "C’est le rappel.",
-        "Neuf résultats sont des faux positifs."
+        "Sur dix-huit résultats, neuf sont pertinents. La précision vaut donc 9/18.",
+        "Neuf événements pertinents sur dix ont été retrouvés. Cela mesure le rappel.",
+        "Les neuf lignes sans rapport sont des faux positifs qui réduisent la précision."
       ]
     },
     {
       "id": "m11-q3",
       "lesson": "m11-l03",
-      "prompt": "Sur six lectures nécessaires, quatre choix sont corrects et trois lectures réussissent. Quel taux de réussite conditionnel ?",
+      "prompt": "Six tâches nécessitent une lecture. L’assistant choisit le bon outil quatre fois et trois de ces lectures réussissent. Quel est le taux de réussite parmi les essais où l’outil choisi était le bon ?",
       "options": [
         "3/6",
         "3/4",
@@ -330,46 +330,46 @@
         1
       ],
       "feedback": [
-        "C’est la réussite de bout en bout.",
-        "Le calcul porte sur les bons choix.",
-        "Cela mesure la sélection."
+        "Cette fraction mesure la réussite sur l’ensemble des tâches.",
+        "Trois lectures ont abouti parmi les quatre essais où l’assistant avait choisi le bon outil.",
+        "Cette fraction indique à quelle fréquence l’assistant a choisi le bon outil."
       ]
     },
     {
       "id": "m11-q4",
       "lesson": "m11-l03",
-      "prompt": "Quels contrôles éprouvent la qualité d’un LLM juge ?",
+      "prompt": "Un modèle juge compare deux réponses à la fois. Comment vérifier la qualité de ses verdicts ?",
       "options": [
-        "Inverser les réponses appariées",
-        "Toujours présenter le modèle favori en premier",
-        "Comparer à des revues humaines indépendantes"
+        "Inverser l’ordre des réponses et comparer les verdicts.",
+        "Présenter systématiquement le modèle préféré en premier.",
+        "Comparer les verdicts à des évaluations humaines indépendantes."
       ],
       "correct": [
         0,
         2
       ],
       "feedback": [
-        "Cela peut révéler un biais de position.",
-        "Cela confond identité et ordre.",
-        "Cela mesure les désaccords avec une référence distincte."
+        "Si le choix suit la position de la réponse, le juge peut être sensible à l’ordre de présentation.",
+        "Vous ne pourriez pas distinguer une préférence pour le modèle d’une préférence pour la première réponse.",
+        "Une référence indépendante permet de mesurer les désaccords et de les faire examiner."
       ]
     },
     {
       "id": "m11-q5",
       "lesson": "m11-l04",
-      "prompt": "Une évolution du schéma double les dépassements de délai. Les requêtes terminées sont plus rapides. Quelle décision défendre ?",
+      "prompt": "Après une modification du format des données, les demandes terminées sont plus rapides, mais deux fois plus de demandes dépassent le délai. Que faire avant d’approuver la version ?",
       "options": [
-        "Approuver sur la seule baisse de latence",
-        "Examiner les échecs et comparer au manifeste précédent",
-        "Supprimer les traces de dépassement"
+        "Se fonder uniquement sur le gain de temps des demandes terminées.",
+        "Examiner les échecs et comparer la configuration actuelle à celle de la version précédente.",
+        "Écarter les dépassements de délai du suivi."
       ],
       "correct": [
         1
       ],
       "feedback": [
-        "Les requêtes manquantes biaisent l’échantillon.",
-        "Le nouveau contrat a pu introduire une régression.",
-        "Cela masque un échec opérationnel important."
+        "Les demandes les plus lentes peuvent disparaître du calcul si elles n’aboutissent plus.",
+        "La comparaison aide à vérifier si le nouveau format explique la hausse des échecs.",
+        "Ces dépassements empêchent des demandes d’aboutir et doivent figurer dans le bilan."
       ]
     }
   ],
@@ -377,7 +377,7 @@
     {
       "lesson": "m11-l01",
       "term": "Jeu de référence",
-      "definition": "Cas examinés associés aux résultats attendus.",
+      "definition": "Un jeu de référence rassemble des cas vérifiés et les réponses attendues qui permettent de mesurer les résultats d’un système.",
       "aliases": [
         "gold set"
       ],
@@ -388,7 +388,7 @@
     {
       "lesson": "m11-l01",
       "term": "Régression",
-      "definition": "Perte d’un comportement antérieur sur un test comparable.",
+      "definition": "Une régression se produit lorsqu’une nouvelle version échoue à un test que la précédente réussissait dans des conditions comparables.",
       "aliases": [
         "regression test"
       ],
@@ -399,7 +399,7 @@
     {
       "lesson": "m11-l02",
       "term": "Précision",
-      "definition": "Part des résultats positifs réellement positifs selon les étiquettes de référence.",
+      "definition": "La précision est la proportion de résultats pertinents parmi tous ceux que le système a signalés.",
       "aliases": [
         "positive predictive value"
       ],
@@ -411,7 +411,7 @@
     {
       "lesson": "m11-l02",
       "term": "Rappel",
-      "definition": "Part des positifs de référence détectés.",
+      "definition": "Le rappel est la proportion d’événements pertinents que le système a retrouvés parmi tous ceux qu’il devait retrouver.",
       "aliases": [
         "sensitivity"
       ],
@@ -423,7 +423,7 @@
     {
       "lesson": "m11-l02",
       "term": "F1",
-      "definition": "Moyenne harmonique de la précision et du rappel lorsque définie.",
+      "definition": "Le score F1 combine la précision et le rappel en calculant leur moyenne harmonique. Une valeur faible de l’une de ces mesures fait baisser le score.",
       "aliases": [
         "F-score"
       ],
@@ -435,7 +435,7 @@
     {
       "lesson": "m11-l03",
       "term": "Modèle juge",
-      "definition": "Modèle qui applique une grille d’évaluation à une autre sortie.",
+      "definition": "Un modèle juge est un modèle de langage qui évalue les réponses d’un autre système en suivant une grille de critères.",
       "aliases": [
         "LLM-as-a-judge"
       ],
@@ -446,7 +446,7 @@
     {
       "lesson": "m11-l04",
       "term": "Mode observation",
-      "definition": "Exécution d’un candidat sans donner suite à ses résultats.",
+      "definition": "En mode observation, l’équipe compare les propositions d’une nouvelle version aux décisions des analystes sans agir sur ces propositions.",
       "aliases": [
         "shadow deployment"
       ],

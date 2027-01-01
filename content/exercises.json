@@ -141,7 +141,7 @@
     },
     "description": {
       "en": "Query “login denial A7”. A mentions “A7 policy”. B says “authentication refused”. Keyword counts shared words, semantic scores are hand-assigned, hybrid adds two 0–1 scores for a total of 0–2.",
-      "fr": "Vous cherchez « login denial A7 » (refus de connexion A7). Le document A contient « A7 policy » (règle A7). Le document B contient « authentication refused » (authentification refusée). Comparez le premier résultat selon la méthode choisie. Dans cet exemple simplifié, la recherche par mots-clés et la recherche sémantique donnent chacune un score compris entre 0 et 1. La recherche hybride additionne ces scores et peut donc dépasser 1. Les scores de similarité sont fictifs."
+      "fr": "Vous cherchez « login denial A7 » (refus de connexion A7). Le document A contient « A7 policy » (règle A7). Le document B contient « authentication refused » (authentification refusée). Comparez le premier résultat selon la méthode choisie. La recherche par mots-clés compte les termes communs à la requête et au document. Ici, il y en a au plus un. La recherche sémantique utilise un score fictif de ressemblance entre 0 et 1. La recherche hybride additionne les deux scores et peut donc atteindre 2."
     },
     "steps": [],
     "choices": [],
@@ -300,7 +300,7 @@
     },
     "description": {
       "en": "A read times out, then succeeds on the second attempt. Each attempt costs one unit. Set the total budget. Writes with uncertain outcomes need reconciliation first.",
-      "fr": "L’agent tente de lire un relevé. La première tentative dépasse le délai prévu. Si l’agent peut réessayer, la deuxième tentative réussit. Autorisez un seul essai, puis deux, et comparez les résultats. Pour une opération qui modifie un dossier, vérifiez toujours si la première demande a déjà abouti avant de la relancer."
+      "fr": "L’agent tente de lire un relevé. Chaque tentative consomme une unité du budget. La première tentative dépasse le délai prévu. Si l’agent peut réessayer, la deuxième tentative réussit. Autorisez un seul essai, puis deux, et comparez les résultats. Pour une opération qui modifie un dossier, vérifiez toujours si la première demande a déjà abouti avant de la relancer."
     },
     "steps": [
       {
