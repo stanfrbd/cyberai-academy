@@ -1,5 +1,6 @@
 import {attempts,earned,empty,key,missed,parseState,reset,stats} from './progress.ts'
-import {duration,grade,type Catalog} from './model.ts'
+import {duration,grade} from './calc.ts'
+import type {Catalog} from './model.ts'
 const all=<T extends HTMLElement=HTMLElement>(s:string,r:ParentNode=document)=>Array.from(r.querySelectorAll<T>(s))
 const one=<T extends HTMLElement=HTMLElement>(s:string,r:ParentNode=document)=>r.querySelector<T>(s)
 const root=document.documentElement,lang=root.lang,base=root.dataset.base!,home=base+'/'+lang+'/'

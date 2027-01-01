@@ -187,3 +187,5 @@ footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-col
 }
 @media(max-width:400px){.brand{font-size:1rem}.utility .icon,.utility a{min-width:33px;padding:0}.facts svg{display:none}.ctas .btn{font-size:.84rem}.section .sub{font-size:.86rem}.section h2{font-size:1.31rem}.mod .stamp{display:none}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media(min-width:701px){.hero h1{font-size:min(4.3vw,3.68rem)}.stack{mask-image:linear-gradient(to right,transparent 1%,black 17%)}}
+@media(min-width:701px) and (max-width:1010px){.stack{mask-image:linear-gradient(to right,transparent 10%,black 23%)}}

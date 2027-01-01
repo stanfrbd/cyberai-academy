@@ -18,6 +18,4 @@ exercises:list(z.strictObject({id:z.enum(['threshold','tokens','sampling','schem
 export type Lang='en'|'fr'
 export type Q=z.infer<typeof question>
 export type Catalog={threshold:number,quizMinutes:number,modules:{id:string,optional:boolean,competencies:string[],lessons:{id:string,minutes:number,title:string}[]}[],paths:{id:string,modules:string[]}[],quizzes:Record<string,{ids:string[],version:string}>,badges:{id:string,module:string}[]}
-export const sum=(values:number[])=>values.reduce((a,b)=>a+b,0)
-export function duration(minutes:number){return [minutes>=60?Math.floor(minutes/60)+' h':'',minutes%60?minutes%60+' min':''].filter(Boolean).join(' ')}
-export function grade(selected:number[],correct:number[]){return selected.length===correct.length&&correct.every(x=>selected.includes(x))}
+export {sum,duration,grade} from './calc.ts'

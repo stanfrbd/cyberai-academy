@@ -1,4 +1,5 @@
-import {sum,type Catalog} from './model.ts'
+import {sum} from './calc.ts'
+import type {Catalog} from './model.ts'
 export const key='cyberai-academy:v1'
 type Attempt={quiz:string,version:string,time:number,score:number,missed:string[],responses:Record<string,number[]>}
 export function empty(){
