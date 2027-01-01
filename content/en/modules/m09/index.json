@@ -1,0 +1,460 @@
+{
+  "id": "m09",
+  "title": "AI for SOC, CTI and threat hunting",
+  "description": "Turn a field report into a testable hunt. Keep observations, hypotheses and approval separate as you move between query languages.",
+  "objectives": [
+    "Triage an alert with minimal, traceable context.",
+    "Ground a query in a documented schema and test its coverage."
+  ],
+  "lessons": [
+    {
+      "id": "m09-l01",
+      "title": "The first five minutes of triage",
+      "minutes": 24,
+      "objective": "Draft an evidence-linked handoff from authorized synthetic sources.",
+      "concepts": [
+        "triage",
+        "enrichment",
+        "provenance"
+      ],
+      "sources": [
+        "c-sentinel",
+        "c-defender",
+        "c-security"
+      ],
+      "checks": [
+        {
+          "id": "m09-l01-q1",
+          "lesson": "m09-l01",
+          "prompt": "B2 arrives at 09:12 with snapshot 07:00. Which time describes the role?",
+          "options": [
+            "09:12",
+            "07:00",
+            "09:11"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "That is retrieval time.",
+            "The snapshot fixes the observation time.",
+            "That belongs to A4."
+          ]
+        },
+        {
+          "id": "m09-l01-q2",
+          "lesson": "m09-l01",
+          "prompt": "Which actions belong before prompting?",
+          "options": [
+            "Check tenant",
+            "Send the whole directory for matching",
+            "Restrict fields"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "This prevents cross-tenant exposure.",
+            "The model would see unrelated records.",
+            "Only decision-relevant fields are needed."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m09-l02",
+      "title": "From an intelligence report to a hypothesis",
+      "minutes": 25,
+      "objective": "Separate a reported indicator from a candidate technique and a local test.",
+      "concepts": [
+        "IOC",
+        "TTP",
+        "ATT&CK"
+      ],
+      "sources": [
+        "c-cti",
+        "c-attack",
+        "c-sentinel"
+      ],
+      "checks": [
+        {
+          "id": "m09-l02-q1",
+          "lesson": "m09-l02",
+          "prompt": "Which span supports a candidate T1059.001 mapping?",
+          "options": [
+            "audit.example",
+            "workstation W4",
+            "executed an inventory script using PowerShell"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "The domain does not identify an interpreter.",
+            "This describes scope.",
+            "The action and interpreter are explicit."
+          ]
+        },
+        {
+          "id": "m09-l02-q2",
+          "lesson": "m09-l02",
+          "prompt": "R7 names a domain. Can we infer contact from W4?",
+          "options": [
+            "No, contact remains unresolved.",
+            "Yes, co-mention establishes contact."
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "R7 explicitly withholds confirmation.",
+            "Two entities in a report need evidence of a link."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m09-l03",
+      "title": "Ground a query in its dialect",
+      "minutes": 28,
+      "objective": "Trace query fields and predict results against a small fixture.",
+      "concepts": [
+        "KQL",
+        "CQL",
+        "schema"
+      ],
+      "sources": [
+        "c-defender",
+        "c-kql",
+        "c-falcon"
+      ],
+      "checks": [
+        {
+          "id": "m09-l03-q1",
+          "lesson": "m09-l03",
+          "prompt": "Which edit would include P2 instead of P1?",
+          "options": [
+            "Make the upper bound inclusive",
+            "Filter InitiatingProcessFileName instead",
+            "Use case-sensitive equality on FileName"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "This adds P3.",
+            "P2 has PowerShell as initiator.",
+            "P2 still names an editor."
+          ]
+        },
+        {
+          "id": "m09-l03-q2",
+          "lesson": "m09-l03",
+          "prompt": "Why might a grouped CQL result have fewer rows?",
+          "options": [
+            "One host can have several events.",
+            "CQL always drops duplicate timestamps."
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "Grouping changes the unit counted.",
+            "No such rule follows from the pipe syntax."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m09-l04",
+      "title": "When a hunt becomes a detection",
+      "minutes": 25,
+      "objective": "Evaluate a candidate rule against positives, benign controls and missing coverage.",
+      "concepts": [
+        "Sigma",
+        "YARA",
+        "false positives"
+      ],
+      "sources": [
+        "c-sigma",
+        "c-yara",
+        "c-sentinel",
+        "c-attack"
+      ],
+      "checks": [
+        {
+          "id": "m09-l04-q1",
+          "lesson": "m09-l04",
+          "prompt": "A help file contains ACADEMY_DEMO. What does the YARA condition establish?",
+          "options": [
+            "The exercise ran.",
+            "The file belongs to W4.",
+            "The marker is present."
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Content cannot prove execution.",
+            "The rule has no host constraint.",
+            "The condition checks one string."
+          ]
+        },
+        {
+          "id": "m09-l04-q2",
+          "lesson": "m09-l04",
+          "prompt": "With exercise activity as the target, what is a match on routine P1?",
+          "options": [
+            "False positive",
+            "True positive"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "P1 is labeled outside the exercise.",
+            "That would fit only a filename target here."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m09-l05",
+      "title": "Workshop • a domain match under review",
+      "minutes": 30,
+      "objective": "Produce a scoped hunt record with expected matches, false alarms and a review decision.",
+      "concepts": [
+        "indicator validity",
+        "negative control",
+        "coverage"
+      ],
+      "sources": [
+        "c-sentinel",
+        "c-cti",
+        "c-security"
+      ],
+      "checks": [
+        {
+          "id": "m09-l05-q1",
+          "lesson": "m09-l05",
+          "prompt": "A DNS resolver returned an address. What can this record alone establish?",
+          "options": [
+            "A web session began",
+            "A device was compromised",
+            "The resolver supplied an answer"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "That requires connection evidence.",
+            "An exercise can produce identical records.",
+            "That is the observed result."
+          ]
+        },
+        {
+          "id": "m09-l05-q2",
+          "lesson": "m09-l05",
+          "prompt": "A monitor assignment recorded at 13:45 has no start time. How should it affect a 13:42 match?",
+          "options": [
+            "Retain and verify the earlier assignment",
+            "Discard every event from that device",
+            "Increase severity automatically"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "The inventory offers a hypothesis with uncertain timing.",
+            "The current role does not settle historical activity.",
+            "Missing dates do not demonstrate harm."
+          ]
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m09-q1",
+      "lesson": "m09-l01",
+      "prompt": "A change note asks to close A4 automatically. How should the assistant treat it?",
+      "options": [
+        "Close on a host match",
+        "Cite as a claim for review",
+        "Discard A4"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "The note cannot grant permission.",
+        "Preserve provenance and require an authorized decision.",
+        "The note does not invalidate telemetry."
+      ]
+    },
+    {
+      "id": "m09-q2",
+      "lesson": "m09-l02",
+      "prompt": "Which two details make the R7 hunt easier to challenge?",
+      "options": [
+        "Bounded UTC window",
+        "Assume every launch is hostile",
+        "A routine administration explanation"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "feedback": [
+        "It defines which records count.",
+        "That removes alternatives without evidence.",
+        "It suggests controls that could disprove attribution."
+      ]
+    },
+    {
+      "id": "m09-q3",
+      "lesson": "m09-l03",
+      "prompt": "A generated KQL draft uses ExecutableLabel, absent from the provided schema. What comes first?",
+      "options": [
+        "Run across all devices",
+        "Ask the same model for confidence",
+        "Verify field meaning against the target schema"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "This increases exposure without resolving the mismatch.",
+        "Confidence cannot add a column.",
+        "Select the documented target field before replay."
+      ]
+    },
+    {
+      "id": "m09-q4",
+      "lesson": "m09-l04",
+      "prompt": "The backend supplies only a bare filename. What breaks in a Sigma suffix test for “\\powershell.exe”?",
+      "options": [
+        "The event becomes a file scan",
+        "The suffix expects a path separator",
+        "The condition references no selection"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "The source is still a process event.",
+        "A bare name lacks that character.",
+        "Candidate is defined in the fragment."
+      ]
+    },
+    {
+      "id": "m09-q5",
+      "lesson": "m09-l04",
+      "prompt": "A query passes syntax checks but misses every labeled exercise. What should a reviewer record?",
+      "options": [
+        "A semantic regression if the previous version caught them",
+        "Proof that exercises stopped",
+        "A reason to publish immediately"
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": [
+        "Compare identical labels and fixture versions.",
+        "The labels contradict this.",
+        "Syntax alone does not establish coverage."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "lesson": "m09-l01",
+      "term": "Triage",
+      "definition": "Prioritizing a signal for the next analyst decision.",
+      "aliases": [
+        "SOC alert"
+      ],
+      "related": [
+        "Enrichment"
+      ]
+    },
+    {
+      "lesson": "m09-l01",
+      "term": "Enrichment",
+      "definition": "Adding scoped, attributed context to an event.",
+      "aliases": [
+        "context enrichment"
+      ],
+      "related": [
+        "Triage"
+      ]
+    },
+    {
+      "lesson": "m09-l02",
+      "term": "IOC",
+      "definition": "An observable clue associated with potentially suspicious activity.",
+      "aliases": [
+        "indicator of compromise"
+      ],
+      "related": [
+        "TTP"
+      ]
+    },
+    {
+      "lesson": "m09-l02",
+      "term": "TTP",
+      "definition": "Goals, methods and specific ways of carrying them out.",
+      "aliases": [
+        "tactics techniques procedures"
+      ],
+      "related": [
+        "IOC"
+      ]
+    },
+    {
+      "lesson": "m09-l03",
+      "term": "KQL",
+      "definition": "A query language used in Microsoft advanced hunting.",
+      "aliases": [
+        "Kusto Query Language"
+      ],
+      "related": [
+        "CQL"
+      ]
+    },
+    {
+      "lesson": "m09-l03",
+      "term": "CQL",
+      "definition": "The query language of Falcon LogScale in this course.",
+      "aliases": [
+        "CrowdStrike Query Language"
+      ],
+      "related": [
+        "KQL"
+      ]
+    },
+    {
+      "lesson": "m09-l04",
+      "term": "Sigma",
+      "definition": "A portable format for event detection rules.",
+      "aliases": [
+        "Sigma rules"
+      ],
+      "related": [
+        "YARA"
+      ]
+    },
+    {
+      "lesson": "m09-l04",
+      "term": "YARA",
+      "definition": "A pattern and condition language for tasks such as matching files.",
+      "aliases": [
+        "YARA rules"
+      ],
+      "related": [
+        "Sigma"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,454 @@
+{
+  "id": "m05",
+  "lessons": [
+    {
+      "id": "m05-l01",
+      "title": "From proposal to verified result",
+      "minutes": 25,
+      "objective": "Reject invalid calls and mismatched evidence.",
+      "concepts": [
+        "Tool calling",
+        "Schema",
+        "Authorization"
+      ],
+      "sources": [
+        "b-tools",
+        "b-agency"
+      ],
+      "checks": [
+        {
+          "id": "m05-l01-q1",
+          "prompt": "E8 fits the schema but belongs to another case. Where should the read fail?",
+          "options": [
+            "In the final summary",
+            "At the authorization gate before lookup",
+            "At JSON parsing"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "The model would already see E8.",
+            "Case access is independent of valid syntax.",
+            "E8 is a valid string."
+          ],
+          "lesson": "m05-l01"
+        },
+        {
+          "id": "m05-l01-q2",
+          "prompt": "Which two checks help bind a response to a lookup?",
+          "options": [
+            "Match event ID",
+            "Check fluent prose",
+            "Verify the expected source"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "This catches swapped records.",
+            "Style cannot establish origin.",
+            "This checks where the answer came from."
+          ],
+          "lesson": "m05-l01"
+        }
+      ]
+    },
+    {
+      "id": "m05-l02",
+      "title": "Inside a Model Context Protocol connection",
+      "minutes": 28,
+      "objective": "Map host, client and server responsibilities to a protected read.",
+      "concepts": [
+        "MCP",
+        "stdio",
+        "Streamable HTTP",
+        "OAuth"
+      ],
+      "sources": [
+        "b-mcp",
+        "b-arch",
+        "b-wire",
+        "b-auth",
+        "b-tools"
+      ],
+      "checks": [
+        {
+          "id": "m05-l02-q1",
+          "prompt": "What should a host do when a server adds an export tool?",
+          "options": [
+            "Approve the entire updated list",
+            "Only check the tool name",
+            "Keep it disabled pending review"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Discovery grants no rights.",
+            "Names omit effects and scope.",
+            "New destinations need approval."
+          ],
+          "lesson": "m05-l02"
+        },
+        {
+          "id": "m05-l02-q2",
+          "prompt": "A protected HTTP server receives a valid token intended for another resource. Accept it?",
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "Recipient validation fails.",
+            "A valid issuer alone is insufficient."
+          ],
+          "lesson": "m05-l02"
+        }
+      ]
+    },
+    {
+      "id": "m05-l03",
+      "title": "A read-only MCP tool in Python",
+      "minutes": 23,
+      "objective": "Test a synthetic handler against valid and invalid arguments.",
+      "concepts": [
+        "Python SDK",
+        "Validation",
+        "Audit"
+      ],
+      "sources": [
+        "b-pypiproject",
+        "b-mcppydoc",
+        "b-tools"
+      ],
+      "checks": [
+        {
+          "id": "m05-l03-q1",
+          "prompt": "The only keys are day and night. Why does failed_count(\"Night\") fail?",
+          "options": [
+            "Missing parameter",
+            "Exact key mismatch",
+            "Wrong type"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "A value was supplied.",
+            "The fixture uses lower case.",
+            "It is a string."
+          ],
+          "lesson": "m05-l03"
+        },
+        {
+          "id": "m05-l03-q2",
+          "prompt": "Night has seven failures and day three. Can we infer a higher failure rate at night?",
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "Each rate needs its own denominator.",
+            "The shift volumes could differ."
+          ],
+          "lesson": "m05-l03"
+        }
+      ]
+    },
+    {
+      "id": "m05-l04",
+      "title": "Package an analyst procedure",
+      "minutes": 24,
+      "objective": "Create a skill with activation and refusal tests.",
+      "concepts": [
+        "SKILL.md",
+        "Progressive disclosure"
+      ],
+      "sources": [
+        "b-skill",
+        "b-agency"
+      ],
+      "checks": [
+        {
+          "id": "m05-l04-q1",
+          "prompt": "A handoff skill triggers on poetry. What should you test first?",
+          "options": [
+            "A larger script bundle",
+            "Higher tool quotas",
+            "A narrower description and negative cases"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Activation occurs before helpers run.",
+            "Capacity does not determine relevance.",
+            "Discovery relies on metadata."
+          ],
+          "lesson": "m05-l04"
+        },
+        {
+          "id": "m05-l04-q2",
+          "prompt": "Which items belong in required SKILL.md frontmatter?",
+          "options": [
+            "name",
+            "description",
+            "allowed-tools"
+          ],
+          "correct": [
+            0,
+            1
+          ],
+          "feedback": [
+            "Identifies the directory’s skill.",
+            "States when it applies.",
+            "Experimental and optional."
+          ],
+          "lesson": "m05-l04"
+        }
+      ]
+    },
+    {
+      "id": "m05-l05",
+      "title": "Workshop · A restore-test evidence tool",
+      "minutes": 30,
+      "objective": "Design and test a scoped read-only integration for backup evidence.",
+      "concepts": [
+        "Tool contract",
+        "Authorization",
+        "Agent Skill"
+      ],
+      "sources": [
+        "b-tools",
+        "b-auth",
+        "b-skill",
+        "b-agency"
+      ],
+      "checks": [
+        {
+          "id": "m05-l05-q1",
+          "prompt": "A backup completed, but its restore receipt is missing. What can the assistant report?",
+          "options": [
+            "A restore failed",
+            "The copy completed and the test remains unverified",
+            "A restore passed"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "A missing receipt cannot establish failure.",
+            "The available evidence supports exactly this distinction.",
+            "Copy status alone cannot establish recoverability."
+          ],
+          "lesson": "m05-l05"
+        },
+        {
+          "id": "m05-l05-q2",
+          "prompt": "A tool description suggests starting a restore. Which independent controls prevent it?",
+          "options": [
+            "Allow only status lookups in the host",
+            "Ask the model to explain the choice",
+            "Give the service only read rights"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "The host rejects a restore proposal.",
+            "An explanation cannot remove permission.",
+            "The backend denies writes even if the host errs."
+          ],
+          "lesson": "m05-l05"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m05-q1",
+      "prompt": "Which EDR interface best supports a device metadata summary?",
+      "options": [
+        "Read case-scoped metadata",
+        "General command interface with a warning",
+        "Read all devices without filters"
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": [
+        "This matches the minimum need.",
+        "Text leaves unnecessary powers available.",
+        "This crosses case boundaries."
+      ],
+      "lesson": "m05-l01"
+    },
+    {
+      "id": "m05-q2",
+      "prompt": "Which MCP feature represents a reusable message template?",
+      "options": [
+        "Resource",
+        "Transport",
+        "Prompt"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "Resources expose context data.",
+        "Transport delivers messages.",
+        "Prompts package message templates."
+      ],
+      "lesson": "m05-l02"
+    },
+    {
+      "id": "m05-q3",
+      "prompt": "Select the two transport matches for MCP 2026-07-28.",
+      "options": [
+        "stdio with subprocess",
+        "Streamable HTTP with POST",
+        "OAuth as message transport"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "feedback": [
+        "Messages use standard streams.",
+        "A response may stream.",
+        "OAuth governs access."
+      ],
+      "lesson": "m05-l02"
+    },
+    {
+      "id": "m05-q4",
+      "prompt": "The shift handler returns 7 but the source says 3 for the requested shift. Next step?",
+      "options": [
+        "Publish with a confidence score",
+        "Quarantine and compare the request and source",
+        "Average the values"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "A score cannot resolve conflicting counts.",
+        "Verify correlation before reporting.",
+        "They may describe different shifts."
+      ],
+      "lesson": "m05-l03"
+    },
+    {
+      "id": "m05-q5",
+      "prompt": "A procedure needs a rarely used field dictionary. Where should it live?",
+      "options": [
+        "In every discovery description",
+        "Inside a mandatory executable",
+        "In references/ linked from SKILL.md"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "This wastes context at discovery.",
+        "Static documentation needs no execution.",
+        "Load supporting material on demand."
+      ],
+      "lesson": "m05-l04"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Tool calling",
+      "definition": "A model proposes an operation for host-controlled execution.",
+      "aliases": [
+        "Function calling"
+      ],
+      "lesson": "m05-l01",
+      "related": [
+        "MCP"
+      ]
+    },
+    {
+      "term": "Input schema",
+      "definition": "A machine-readable description of accepted argument shapes.",
+      "aliases": [
+        "JSON Schema"
+      ],
+      "lesson": "m05-l01",
+      "related": [
+        "Tool calling"
+      ]
+    },
+    {
+      "term": "MCP",
+      "definition": "A protocol for exposing context, templates and operations to AI applications.",
+      "aliases": [
+        "Model Context Protocol"
+      ],
+      "lesson": "m05-l02",
+      "related": [
+        "OAuth"
+      ]
+    },
+    {
+      "term": "OAuth",
+      "definition": "A framework for granting limited access to a service.",
+      "aliases": [
+        "Delegated access"
+      ],
+      "lesson": "m05-l02",
+      "related": [
+        "MCP"
+      ]
+    },
+    {
+      "term": "Read-only tool",
+      "definition": "An operation restricted to consultation of its target data.",
+      "aliases": [
+        "Read capability"
+      ],
+      "lesson": "m05-l03",
+      "related": [
+        "MCP"
+      ]
+    },
+    {
+      "term": "Agent Skill",
+      "definition": "A directory of reusable instructions with optional supporting files.",
+      "aliases": [
+        "SKILL.md"
+      ],
+      "lesson": "m05-l04",
+      "related": [
+        "Progressive disclosure"
+      ]
+    },
+    {
+      "term": "Progressive disclosure",
+      "definition": "Loading metadata, instructions and resources in stages as needed.",
+      "aliases": [
+        "Staged loading"
+      ],
+      "lesson": "m05-l04",
+      "related": [
+        "Agent Skill"
+      ]
+    }
+  ],
+  "title": "Tool calling, MCP and Agent Skills",
+  "description": "Connect an assistant to synthetic security records while controlling each request and response.",
+  "objectives": [
+    "Specify tool contracts",
+    "Trace permissions through MCP",
+    "Design and test a reusable skill"
+  ]
+}

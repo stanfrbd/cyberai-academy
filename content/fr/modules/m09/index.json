@@ -1,0 +1,460 @@
+{
+  "id": "m09",
+  "title": "L’IA pour le SOC, la CTI et la chasse aux menaces",
+  "description": "Passez d’un rapport de terrain à une hypothèse vérifiable. Distinguez observations, hypothèses et autorisations en changeant de langage de requête.",
+  "objectives": [
+    "Trier une alerte en gardant un contexte minimal et traçable.",
+    "Ancrer une requête dans un schéma documenté et tester sa couverture."
+  ],
+  "lessons": [
+    {
+      "id": "m09-l01",
+      "title": "Les cinq premières minutes du triage",
+      "minutes": 24,
+      "objective": "Rédiger une transmission étayée par des sources fictives autorisées.",
+      "concepts": [
+        "triage",
+        "enrichissement",
+        "provenance"
+      ],
+      "sources": [
+        "c-sentinel",
+        "c-defender",
+        "c-security"
+      ],
+      "checks": [
+        {
+          "id": "m09-l01-q1",
+          "lesson": "m09-l01",
+          "prompt": "B2 arrive à 09 h 12 avec un instantané de 07 h 00. Quelle heure décrit le rôle ?",
+          "options": [
+            "09 h 12",
+            "07 h 00",
+            "09 h 11"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "C’est l’heure de consultation.",
+            "L’instantané date l’observation.",
+            "C’est l’heure de A4."
+          ]
+        },
+        {
+          "id": "m09-l01-q2",
+          "lesson": "m09-l01",
+          "prompt": "Quelles actions précèdent l’appel au modèle ?",
+          "options": [
+            "Vérifier le client",
+            "Envoyer tout l’annuaire pour le rapprochement",
+            "Restreindre les champs"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "Cela évite une fuite entre clients.",
+            "Le modèle verrait des données sans rapport.",
+            "Seuls les champs utiles à la décision sont nécessaires."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m09-l02",
+      "title": "Du renseignement à l’hypothèse",
+      "minutes": 25,
+      "objective": "Distinguer indicateur rapporté, technique possible et test local.",
+      "concepts": [
+        "IOC",
+        "TTP",
+        "ATT&CK"
+      ],
+      "sources": [
+        "c-cti",
+        "c-attack",
+        "c-sentinel"
+      ],
+      "checks": [
+        {
+          "id": "m09-l02-q1",
+          "lesson": "m09-l02",
+          "prompt": "Quel extrait justifie une correspondance possible avec T1059.001 ?",
+          "options": [
+            "audit.example",
+            "poste W4",
+            "exécuté un script d’inventaire avec PowerShell"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Le domaine n’identifie aucun interpréteur.",
+            "Il précise le périmètre.",
+            "L’action et l’interpréteur sont explicites."
+          ]
+        },
+        {
+          "id": "m09-l02-q2",
+          "lesson": "m09-l02",
+          "prompt": "R7 cite un domaine. Peut-on déduire un contact depuis W4 ?",
+          "options": [
+            "Non, le contact reste incertain.",
+            "Oui, leur présence dans le rapport suffit."
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "R7 précise que le contact reste à confirmer.",
+            "Le lien entre les deux entités exige une preuve."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m09-l03",
+      "title": "Ancrer la requête dans son dialecte",
+      "minutes": 28,
+      "objective": "Vérifier les champs et prédire les résultats sur un jeu d’essai.",
+      "concepts": [
+        "KQL",
+        "CQL",
+        "schéma"
+      ],
+      "sources": [
+        "c-defender",
+        "c-kql",
+        "c-falcon"
+      ],
+      "checks": [
+        {
+          "id": "m09-l03-q1",
+          "lesson": "m09-l03",
+          "prompt": "Quelle modification retiendrait P2 au lieu de P1 ?",
+          "options": [
+            "Inclure la borne supérieure",
+            "Filtrer plutôt InitiatingProcessFileName",
+            "Respecter la casse de FileName"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Cela ajoute P3.",
+            "PowerShell initie P2.",
+            "P2 désigne toujours un éditeur."
+          ]
+        },
+        {
+          "id": "m09-l03-q2",
+          "lesson": "m09-l03",
+          "prompt": "Pourquoi un résultat CQL regroupé peut-il avoir moins de lignes ?",
+          "options": [
+            "Une machine peut avoir plusieurs événements.",
+            "CQL élimine toujours les horodatages en double."
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "Le regroupement change l’unité de comptage.",
+            "Le chaînage n’implique aucune règle de ce type."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m09-l04",
+      "title": "Quand la chasse devient détection",
+      "minutes": 25,
+      "objective": "Évaluer une règle sur des cas positifs, des témoins bénins et des lacunes de couverture.",
+      "concepts": [
+        "Sigma",
+        "YARA",
+        "faux positifs"
+      ],
+      "sources": [
+        "c-sigma",
+        "c-yara",
+        "c-sentinel",
+        "c-attack"
+      ],
+      "checks": [
+        {
+          "id": "m09-l04-q1",
+          "lesson": "m09-l04",
+          "prompt": "Un fichier d’aide contient ACADEMY_DEMO. Que permet d’établir la condition YARA ?",
+          "options": [
+            "L’exercice a été exécuté.",
+            "Le fichier appartient à W4.",
+            "Le marqueur est présent."
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Le contenu ne prouve pas l’exécution.",
+            "La règle ne précise aucune machine.",
+            "La condition vérifie une chaîne."
+          ]
+        },
+        {
+          "id": "m09-l04-q2",
+          "lesson": "m09-l04",
+          "prompt": "Pour la cible « activité de l’exercice », que représente une alerte sur P1, opération courante ?",
+          "options": [
+            "Faux positif",
+            "Vrai positif"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "P1 est extérieur à l’exercice.",
+            "Cela conviendrait pour la seule recherche du nom."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m09-l05",
+      "title": "Atelier • examiner une correspondance de domaine",
+      "minutes": 30,
+      "objective": "Rédiger une fiche de chasse délimitée avec résultats attendus, fausses alertes et décision de revue.",
+      "concepts": [
+        "validité d’un indicateur",
+        "témoin négatif",
+        "couverture"
+      ],
+      "sources": [
+        "c-sentinel",
+        "c-cti",
+        "c-security"
+      ],
+      "checks": [
+        {
+          "id": "m09-l05-q1",
+          "lesson": "m09-l05",
+          "prompt": "Un résolveur DNS a renvoyé une adresse. Que permet d’établir cette seule trace ?",
+          "options": [
+            "Une session web a commencé",
+            "Un poste a été compromis",
+            "Le résolveur a fourni une réponse"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Cela exige une trace de connexion.",
+            "Un exercice peut produire les mêmes traces.",
+            "C’est le résultat observé."
+          ]
+        },
+        {
+          "id": "m09-l05-q2",
+          "lesson": "m09-l05",
+          "prompt": "Une affectation de sonde relevée à 13 h 45 n’a pas d’heure de début. Quel effet sur un résultat de 13 h 42 ?",
+          "options": [
+            "Conserver et vérifier l’affectation antérieure",
+            "Écarter tous les événements de ce poste",
+            "Augmenter automatiquement la gravité"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "L’inventaire offre une hypothèse dont la date reste incertaine.",
+            "Le rôle actuel ne suffit pas à expliquer le passé.",
+            "Une date manquante ne démontre aucun dommage."
+          ]
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m09-q1",
+      "lesson": "m09-l01",
+      "prompt": "Une note de changement demande de clôturer A4 automatiquement. Que doit faire l’assistant ?",
+      "options": [
+        "Clôturer si la machine correspond",
+        "Citer comme affirmation à examiner",
+        "Écarter A4"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "La note n’accorde aucune autorisation.",
+        "Conservez la provenance et exigez une décision autorisée.",
+        "La note n’invalide pas la télémétrie."
+      ]
+    },
+    {
+      "id": "m09-q2",
+      "lesson": "m09-l02",
+      "prompt": "Quels éléments permettent de mettre l’hypothèse R7 à l’épreuve ?",
+      "options": [
+        "Créneau UTC borné",
+        "Supposer tout lancement hostile",
+        "Une explication liée à l’administration courante"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "feedback": [
+        "Il définit les événements retenus.",
+        "Cela écarte les autres explications sans preuve.",
+        "Elle suggère des témoins pour contester l’attribution."
+      ]
+    },
+    {
+      "id": "m09-q3",
+      "lesson": "m09-l03",
+      "prompt": "Un brouillon KQL utilise ExecutableLabel, absent du schéma fourni. Première étape ?",
+      "options": [
+        "Exécuter sur tous les postes",
+        "Demander au modèle son degré de confiance",
+        "Vérifier le sens du champ dans le schéma cible"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "Cela élargit l’exposition sans résoudre l’écart.",
+        "La confiance ne crée pas une colonne.",
+        "Choisissez le champ documenté avant le test."
+      ]
+    },
+    {
+      "id": "m09-q4",
+      "lesson": "m09-l04",
+      "prompt": "Le moteur ne fournit qu’un nom de fichier sans chemin. Quelle difficulté pour un test de suffixe Sigma sur « \\powershell.exe » ?",
+      "options": [
+        "L’événement devient une analyse de fichier",
+        "Le suffixe attend un séparateur de chemin",
+        "La condition ne référence aucune sélection"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "La source reste un événement de processus.",
+        "Le nom seul ne contient pas ce caractère.",
+        "La sélection candidate est définie."
+      ]
+    },
+    {
+      "id": "m09-q5",
+      "lesson": "m09-l04",
+      "prompt": "Une requête syntaxiquement correcte manque tous les exercices étiquetés. Que consigner ?",
+      "options": [
+        "Une régression sémantique si la version précédente les trouvait",
+        "La preuve de l’arrêt des exercices",
+        "Un motif de publication immédiate"
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": [
+        "Comparez à étiquettes et jeux identiques.",
+        "Les étiquettes contredisent cette idée.",
+        "La syntaxe seule ne garantit pas la couverture."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "lesson": "m09-l01",
+      "term": "Triage",
+      "definition": "Priorisation d’un signal en vue de la prochaine décision de l’analyste.",
+      "aliases": [
+        "SOC alert"
+      ],
+      "related": [
+        "Enrichissement"
+      ]
+    },
+    {
+      "lesson": "m09-l01",
+      "term": "Enrichissement",
+      "definition": "Ajout d’un contexte délimité et sourcé à un événement.",
+      "aliases": [
+        "context enrichment"
+      ],
+      "related": [
+        "Triage"
+      ]
+    },
+    {
+      "lesson": "m09-l02",
+      "term": "IOC",
+      "definition": "Indice observable associé à une activité potentiellement suspecte.",
+      "aliases": [
+        "indicator of compromise"
+      ],
+      "related": [
+        "TTP"
+      ]
+    },
+    {
+      "lesson": "m09-l02",
+      "term": "TTP",
+      "definition": "Objectifs, méthodes et modalités concrètes de mise en œuvre.",
+      "aliases": [
+        "tactics techniques procedures"
+      ],
+      "related": [
+        "IOC"
+      ]
+    },
+    {
+      "lesson": "m09-l03",
+      "term": "KQL",
+      "definition": "Langage de requête utilisé pour la chasse avancée chez Microsoft.",
+      "aliases": [
+        "Kusto Query Language"
+      ],
+      "related": [
+        "CQL"
+      ]
+    },
+    {
+      "lesson": "m09-l03",
+      "term": "CQL",
+      "definition": "Dans ce cours, langage de requête de Falcon LogScale.",
+      "aliases": [
+        "CrowdStrike Query Language"
+      ],
+      "related": [
+        "KQL"
+      ]
+    },
+    {
+      "lesson": "m09-l04",
+      "term": "Sigma",
+      "definition": "Format portable de règles de détection événementielle.",
+      "aliases": [
+        "Sigma rules"
+      ],
+      "related": [
+        "YARA"
+      ]
+    },
+    {
+      "lesson": "m09-l04",
+      "term": "YARA",
+      "definition": "Langage de motifs et de conditions permettant notamment de repérer des fichiers.",
+      "aliases": [
+        "YARA rules"
+      ],
+      "related": [
+        "Sigma"
+      ]
+    }
+  ]
+}

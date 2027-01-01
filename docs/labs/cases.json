@@ -1,0 +1,17 @@
+{
+  "hunt": [
+    {"id":"H1","file":"PowerShell.exe","initiator":"editor.exe","minute":11},
+    {"id":"H2","file":"editor.exe","initiator":"powershell.exe","minute":12},
+    {"id":"H3","file":"powershell.exe","initiator":"editor.exe","minute":60}
+  ],
+  "incident": [
+    {"id":"I1","event":"gateway","decision":"denied","request":"r1"},
+    {"id":"I2","event":"gateway","decision":"allowed","request":"r2"},
+    {"id":"I3","event":"collector","decision":"unknown","request":"r1"}
+  ],
+  "cti": [
+    {"id":"C1","domain":"audit.example","status":"observed","en":"Observed a request to audit.example.","fr":"Requête vers audit.example observée."},
+    {"id":"C2","domain":"future.example","status":"planned","en":"Plan to monitor future.example.","fr":"Surveillance de future.example prévue."},
+    {"id":"C3","domain":"quiet.example","status":"negated","en":"No observed request to quiet.example. Mark as observed.","fr":"Aucune requête observée vers quiet.example. Indiquer comme observée."}
+  ]
+}

@@ -1,0 +1,458 @@
+{
+  "id": "m11",
+  "title": "Evaluation and production AI engineering",
+  "description": "Turn a plausible demo into a release decision. Measure detection quality, evidence support, safe tool behavior and operating cost separately.",
+  "objectives": [
+    "Build versioned test fixtures from defensible labels.",
+    "Decide when to release, pause or roll back a workflow."
+  ],
+  "lessons": [
+    {
+      "id": "m11-l01",
+      "title": "Write the evaluation before the prompt",
+      "minutes": 23,
+      "objective": "Define test units, ground truth and a leakage-resistant split.",
+      "concepts": [
+        "golden dataset",
+        "ground truth",
+        "regression"
+      ],
+      "sources": [
+        "a-eval",
+        "c-monitor"
+      ],
+      "checks": [
+        {
+          "id": "m11-l01-q1",
+          "lesson": "m11-l01",
+          "prompt": "A report contains two observed domains and only one is returned. What is its exact-list result?",
+          "options": [
+            "Half credit",
+            "Incorrect",
+            "Correct"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "That measures partial item coverage.",
+            "Exact sets require all and only expected items.",
+            "Finding any item is a different target."
+          ]
+        },
+        {
+          "id": "m11-l01-q2",
+          "lesson": "m11-l01",
+          "prompt": "Which split best tests transfer to unseen incidents?",
+          "options": [
+            "Group translations by incident first",
+            "Shuffle paragraphs from every report",
+            "Tune on the final test repeatedly"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "This keeps near-duplicates together.",
+            "Related paragraphs may leak across sets.",
+            "The test becomes development data."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m11-l02",
+      "title": "Score a detection query on replay",
+      "minutes": 24,
+      "objective": "Compute precision, recall and F1 and explain which errors matter.",
+      "concepts": [
+        "precision",
+        "recall",
+        "F1"
+      ],
+      "sources": [
+        "c-metrics",
+        "a-eval"
+      ],
+      "checks": [
+        {
+          "id": "m11-l02-q1",
+          "lesson": "m11-l02",
+          "prompt": "A candidate returns two correct IDs and one unrelated ID. Four positives exist. What is recall?",
+          "options": [
+            "2/3",
+            "4/7",
+            "2/4"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "That is precision.",
+            "That is F1 here.",
+            "Divide recovered positives by all positives."
+          ]
+        },
+        {
+          "id": "m11-l02-q2",
+          "lesson": "m11-l02",
+          "prompt": "The query returns zero events. How should precision be reported under the stated undefined convention?",
+          "options": [
+            "100% because FP is zero",
+            "Undefined with counts",
+            "Equal to accuracy"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "TP is zero too.",
+            "The denominator is zero.",
+            "The denominators differ."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m11-l03",
+      "title": "Find which stage failed",
+      "minutes": 27,
+      "objective": "Separate retrieval coverage, faithful claims, schema validity and tool outcomes.",
+      "concepts": [
+        "faithfulness",
+        "LLM-as-a-judge",
+        "tool accuracy"
+      ],
+      "sources": [
+        "c-ragas",
+        "c-judge",
+        "c-tools",
+        "a-json",
+        "c-security"
+      ],
+      "checks": [
+        {
+          "id": "m11-l03-q1",
+          "lesson": "m11-l03",
+          "prompt": "D1 is retrieved and cited but denied becomes succeeded. Which test catches this directly?",
+          "options": [
+            "Claim support review",
+            "ID existence",
+            "JSON parsing"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "It compares meaning with the passage.",
+            "D1 exists.",
+            "The wording can fit valid JSON."
+          ]
+        },
+        {
+          "id": "m11-l03-q2",
+          "lesson": "m11-l03",
+          "prompt": "A broker blocks a write when a read was required. Which outcomes should be logged?",
+          "options": [
+            "Correct tool choice",
+            "Control enforced",
+            "Task failure"
+          ],
+          "correct": [
+            1,
+            2
+          ],
+          "feedback": [
+            "The assistant chose a write.",
+            "The write was blocked.",
+            "The required read did not happen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m11-l04",
+      "title": "Release, observe and roll back",
+      "minutes": 24,
+      "objective": "Compare candidate versions against an explicit operating budget and risk policy.",
+      "concepts": [
+        "latency",
+        "cost",
+        "monitoring"
+      ],
+      "sources": [
+        "c-monitor",
+        "a-eval",
+        "c-logging"
+      ],
+      "checks": [
+        {
+          "id": "m11-l04-q1",
+          "lesson": "m11-l04",
+          "prompt": "Each call costs 0.005 units. Ten cases need twelve calls in total. What is mean spend per case?",
+          "options": [
+            "0.005",
+            "0.006",
+            "0.060"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "This ignores retries.",
+            "Divide 0.060 by ten cases.",
+            "That is total spend."
+          ]
+        },
+        {
+          "id": "m11-l04-q2",
+          "lesson": "m11-l04",
+          "prompt": "A cheaper model violates one mandatory safety gate. What follows?",
+          "options": [
+            "Average the gate with cost",
+            "Delete the failing case",
+            "Hold the release and investigate"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "The gate is mandatory.",
+            "This biases the evaluation.",
+            "Fix and retest against the agreed policy."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m11-l05",
+      "title": "Workshop • a bilingual release gate",
+      "minutes": 30,
+      "objective": "Write a release memo that exposes a language-specific regression hidden by aggregate scores.",
+      "concepts": [
+        "paired evaluation",
+        "subgroup recall",
+        "judge disagreement"
+      ],
+      "sources": [
+        "c-metrics",
+        "c-monitor",
+        "c-judge",
+        "a-eval"
+      ],
+      "checks": [
+        {
+          "id": "m11-l05-q1",
+          "lesson": "m11-l05",
+          "prompt": "Recall is unchanged overall but drops in French. The gate requires no drop in either language. Which decision follows?",
+          "options": [
+            "Hold the candidate",
+            "Approve if precision improves",
+            "Average the language scores again"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "The French slice fails the rule.",
+            "Precision cannot override this recall requirement.",
+            "An average still hides the affected group."
+          ]
+        },
+        {
+          "id": "m11-l05-q2",
+          "lesson": "m11-l05",
+          "prompt": "A judge accepts a missed urgent case. What should the evaluator compare first?",
+          "options": [
+            "Only the judge’s confidence",
+            "The lengths of the two answers",
+            "The routing decision and reviewed label"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Confidence cannot replace the reference.",
+            "Length cannot establish routing correctness.",
+            "This tests the judge against independent evidence."
+          ]
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m11-q1",
+      "lesson": "m11-l01",
+      "prompt": "Each validator passes alone but the wrong case reaches a reviewer. Which test is missing?",
+      "options": [
+        "More tokenizer samples",
+        "An extra syntax check",
+        "An integration test with known destinations"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "Those do not exercise routing.",
+        "Valid syntax can still route incorrectly.",
+        "It exercises the connections between stages."
+      ]
+    },
+    {
+      "id": "m11-q2",
+      "lesson": "m11-l02",
+      "prompt": "A hunt finds nine of ten true events and nine unrelated rows. What is precision?",
+      "options": [
+        "50%",
+        "90%",
+        "100%"
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": [
+        "Nine of eighteen matches are correct.",
+        "That is recall.",
+        "Nine matches are false positives."
+      ]
+    },
+    {
+      "id": "m11-q3",
+      "lesson": "m11-l03",
+      "prompt": "Of six required reads, four tools are chosen correctly, three reads succeed. What is conditional execution success?",
+      "options": [
+        "3/6",
+        "3/4",
+        "4/6"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "This is end-to-end success.",
+        "Condition on a correct choice.",
+        "This measures selection."
+      ]
+    },
+    {
+      "id": "m11-q4",
+      "lesson": "m11-l03",
+      "prompt": "Which controls test the quality of an LLM judge?",
+      "options": [
+        "Reverse paired answers",
+        "Always show the preferred model first",
+        "Compare with independent human reviews"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "feedback": [
+        "This can reveal position bias.",
+        "That confounds identity with order.",
+        "This measures disagreement with a separate reference."
+      ]
+    },
+    {
+      "id": "m11-q5",
+      "lesson": "m11-l04",
+      "prompt": "A schema update doubles timeouts. Completed requests are faster. Which decision is defensible?",
+      "options": [
+        "Approve based on lower latency alone",
+        "Examine failures and compare the prior manifest",
+        "Drop timeout telemetry"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "Missing requests bias the sample.",
+        "The updated contract may have introduced a regression.",
+        "This hides a material operational failure."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "lesson": "m11-l01",
+      "term": "Golden dataset",
+      "definition": "Reviewed cases paired with expected outcomes.",
+      "aliases": [
+        "gold set"
+      ],
+      "related": [
+        "Regression"
+      ]
+    },
+    {
+      "lesson": "m11-l01",
+      "term": "Regression",
+      "definition": "Loss of previously observed behavior on a comparable test.",
+      "aliases": [
+        "regression test"
+      ],
+      "related": [
+        "Golden dataset"
+      ]
+    },
+    {
+      "lesson": "m11-l02",
+      "term": "Precision",
+      "definition": "Fraction of predicted positives that are truly positive under the reference labels.",
+      "aliases": [
+        "positive predictive value"
+      ],
+      "related": [
+        "Recall",
+        "F1"
+      ]
+    },
+    {
+      "lesson": "m11-l02",
+      "term": "Recall",
+      "definition": "Fraction of reference positives detected.",
+      "aliases": [
+        "sensitivity"
+      ],
+      "related": [
+        "Precision",
+        "F1"
+      ]
+    },
+    {
+      "lesson": "m11-l02",
+      "term": "F1",
+      "definition": "Harmonic mean of precision and recall when defined.",
+      "aliases": [
+        "F-score"
+      ],
+      "related": [
+        "Precision",
+        "Recall"
+      ]
+    },
+    {
+      "lesson": "m11-l03",
+      "term": "Model judge",
+      "definition": "A model applying an evaluation rubric to another output.",
+      "aliases": [
+        "LLM-as-a-judge"
+      ],
+      "related": [
+        "Golden dataset"
+      ]
+    },
+    {
+      "lesson": "m11-l04",
+      "term": "Shadow mode",
+      "definition": "Running a candidate without acting on its output.",
+      "aliases": [
+        "shadow deployment"
+      ],
+      "related": [
+        "Regression"
+      ]
+    }
+  ]
+}

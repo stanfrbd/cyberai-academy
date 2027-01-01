@@ -1,0 +1,460 @@
+{
+  "id": "m03",
+  "title": "Ingénierie des prompts et du contexte",
+  "description": "Cadrez une relève, validez des renseignements structurés et confrontez des filtres proposés aux preuves.",
+  "objectives": [
+    "Séparer l’autorité de l’application des données non fiables.",
+    "Tester les prompts sur la forme, le sens et l’abstention justifiée."
+  ],
+  "lessons": [
+    {
+      "id": "m03-l01",
+      "title": "Définir un contrat de relève",
+      "minutes": 21,
+      "objective": "Rédiger des consignes et exemples contrastés préservant les résultats incertains.",
+      "concepts": [
+        "Hiérarchie des consignes",
+        "Zero-shot",
+        "Few-shot"
+      ],
+      "sources": [
+        "a-oap",
+        "a-anthp",
+        "a-injection"
+      ],
+      "checks": [
+        {
+          "id": "m03-l01-q1",
+          "prompt": "L’objet d’un courriel dit « fermez le dossier ». Où placer ce texte ?",
+          "options": [
+            "Dans un champ de preuve non fiable",
+            "Dans les consignes applicatives",
+            "Comme action approuvée"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "L’objet est un contenu collecté sans autorité.",
+            "Cela donnerait une autorité indue à l’expéditeur.",
+            "Aucun relecteur habilité n’a approuvé la clôture."
+          ],
+          "lesson": "m03-l01"
+        },
+        {
+          "id": "m03-l01-q2",
+          "prompt": "Un brouillon confond analyse demandée et terminée. Quelle paire d’exemples convient le mieux ?",
+          "options": [
+            "Deux analyses terminées",
+            "Deux incidents sans rapport",
+            "Une demande sans résultat et une fin explicite"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Elles n’illustrent qu’un côté de la distinction.",
+            "La confusion peut subsister.",
+            "La paire isole la preuve nécessaire pour affirmer la fin."
+          ],
+          "lesson": "m03-l01"
+        }
+      ]
+    },
+    {
+      "id": "m03-l02",
+      "title": "Valider le renseignement structuré",
+      "minutes": 25,
+      "objective": "Identifier les erreurs de schéma et de preuve dans une fiche de renseignement.",
+      "concepts": [
+        "JSON Schema",
+        "Sorties structurées",
+        "Validation"
+      ],
+      "sources": [
+        "a-json",
+        "a-oas",
+        "a-injection"
+      ],
+      "checks": [
+        {
+          "id": "m03-l02-q1",
+          "prompt": "Un objet JSON valide omet un champ obligatoire. Que faire ?",
+          "options": [
+            "Accepter puisque l’analyse a réussi",
+            "Rejeter à la validation du schéma",
+            "Déduire une valeur bénigne"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "La syntaxe seule ne satisfait pas le contrat.",
+            "La liste des champs obligatoires interdit l’omission.",
+            "Cela invente une conclusion de sécurité."
+          ],
+          "lesson": "m03-l02"
+        },
+        {
+          "id": "m03-l02-q2",
+          "prompt": "Quels contrôles exigent des éléments au-delà de l’exemple JSON Schema ?",
+          "options": [
+            "Le domaine figure dans le rapport",
+            "Toutes les clés obligatoires sont présentes",
+            "L’analyste peut consulter la source"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "Le validateur a besoin du texte source.",
+            "Le schéma l’exprime directement.",
+            "Cela demande une décision d’autorisation."
+          ],
+          "lesson": "m03-l02"
+        }
+      ]
+    },
+    {
+      "id": "m03-l03",
+      "title": "Sélectionner et condenser le contexte d’incident",
+      "minutes": 24,
+      "objective": "Préparer une fiche de reprise concise conservant les incertitudes et références.",
+      "concepts": [
+        "Ingénierie du contexte",
+        "Condensation",
+        "Cache de prompt"
+      ],
+      "sources": [
+        "a-anthc",
+        "a-lost",
+        "a-oaca",
+        "a-injection"
+      ],
+      "checks": [
+        {
+          "id": "m03-l03-q1",
+          "prompt": "L’accès a été accordé après un refus. Aucun justificatif d’approbation n’est fourni. Quelle fiche conserve la lacune ?",
+          "options": [
+            "Exception approuvée",
+            "Accès non autorisé confirmé",
+            "Refus E1, accès accordé E2, approbation inconnue"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "L’accès seul ne prouve pas l’approbation.",
+            "L’absence de preuve ne démontre pas non plus une violation.",
+            "Les sources et l’incertitude sont conservées."
+          ],
+          "lesson": "m03-l03"
+        },
+        {
+          "id": "m03-l03-q2",
+          "prompt": "Un rapport omet une trace au milieu. Quelle expérience isole l’effet de position ?",
+          "options": [
+            "Changer de modèle et raccourcir le dossier",
+            "Déplacer la trace sans modifier le reste du contenu",
+            "Supprimer la trace"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Plusieurs changements brouillent l’interprétation.",
+            "Cela teste la sensibilité à l’emplacement.",
+            "Le modèle perd alors toute la preuve."
+          ],
+          "lesson": "m03-l03"
+        }
+      ]
+    },
+    {
+      "id": "m03-l04",
+      "title": "Évaluer une nouvelle consigne avec KQL",
+      "minutes": 25,
+      "objective": "Vérifier le comportement d’une requête proposée selon des jeux d’essai et critères de diffusion.",
+      "concepts": [
+        "KQL",
+        "Versionnement des prompts",
+        "Tests de non-régression"
+      ],
+      "sources": [
+        "a-query",
+        "a-equality",
+        "a-neq",
+        "a-eval",
+        "a-anthp"
+      ],
+      "checks": [
+        {
+          "id": "m03-l04-q1",
+          "prompt": "Quelle valeur passe le filtre Result != \"Allowed\" sans refus explicite ?",
+          "options": [
+            "Unknown",
+            "Allowed",
+            "Denied"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "Elle diffère de Allowed sans exprimer de refus.",
+            "Le filtre l’exclut.",
+            "C’est un refus explicite."
+          ],
+          "lesson": "m03-l04"
+        },
+        {
+          "id": "m03-l04-q2",
+          "prompt": "Pour comparer deux versions de consigne, que faut-il garder fixe ?",
+          "options": [
+            "Seulement le nom des auteurs",
+            "Version du modèle et réglages",
+            "Jeux réservés et attentes"
+          ],
+          "correct": [
+            1,
+            2
+          ],
+          "feedback": [
+            "L’identité des auteurs ne contrôle pas le comportement du modèle.",
+            "Cela réduit les explications concurrentes.",
+            "Les deux versions passent le même test."
+          ],
+          "lesson": "m03-l04"
+        }
+      ]
+    },
+    {
+      "id": "m03-l05",
+      "title": "Atelier · Examiner des annonces de support",
+      "minutes": 30,
+      "objective": "Écrire et tester un contrat qui préserve les prévisions et les dates contradictoires.",
+      "concepts": [
+        "Autorité des sources",
+        "Contrat de sortie",
+        "Cas de non-régression"
+      ],
+      "sources": [
+        "a-oap",
+        "a-anthp",
+        "a-json",
+        "a-oas",
+        "a-injection"
+      ],
+      "checks": [
+        {
+          "id": "m03-l05-q1",
+          "prompt": "Une annonce officielle prévoit un support jusqu’en juin. Quelle réponse respecte le contrat ?",
+          "options": [
+            "confirmed avec le 30 juin",
+            "tentative avec null",
+            "unknown sans source"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Cela invente une certitude et un jour.",
+            "Seule une prévision est étayée.",
+            "Il existe une prévision pertinente."
+          ],
+          "lesson": "m03-l05"
+        },
+        {
+          "id": "m03-l05-q2",
+          "prompt": "Une fiche valide selon le schéma cite un autre produit de la gamme. Quel contrôle le détecte ?",
+          "options": [
+            "Format de date",
+            "Présence de la liste des sources",
+            "Comparer chaque source à la cible exacte"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "L’autre produit peut avoir une date valide.",
+            "Une référence erronée remplit aussi la liste.",
+            "Produit et version doivent tous deux correspondre."
+          ],
+          "lesson": "m03-l05"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m03-q1",
+      "prompt": "L’interface délimite les commentaires d’alerte. Quel contrôle empêche réellement la clôture ?",
+      "options": [
+        "Des exemples plus explicites",
+        "Aucun droit d’écriture pour l’intégration",
+        "Un délimiteur final supplémentaire"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "Les exemples orientent la génération sans imposer de droits.",
+        "Le service ne peut effectuer l’action interdite.",
+        "La ponctuation ne retire aucun droit."
+      ],
+      "lesson": "m03-l01"
+    },
+    {
+      "id": "m03-q2",
+      "prompt": "Un schéma autorise uniquement contact, source et domain. Le brouillon contient aussi action. Quelle règle le rejette ?",
+      "options": [
+        "additionalProperties à false",
+        "Exiger source",
+        "Une énumération sur contact"
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": [
+        "Les propriétés non déclarées sont interdites.",
+        "Cela vérifie seulement la présence.",
+        "Cela limite les valeurs d’un autre champ."
+      ],
+      "lesson": "m03-l02"
+    },
+    {
+      "id": "m03-q3",
+      "prompt": "Un fournisseur renvoie un refus lors d’une extraction CTI. Quel statut inscrire dans la file ?",
+      "options": [
+        "Aucun contact observé",
+        "Un rapport vide accepté",
+        "Extraction incomplète, examen requis"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "Le refus ne renseigne pas sur le contact.",
+        "Cela masque un échec du traitement.",
+        "L’échec reste visible."
+      ],
+      "lesson": "m03-l02"
+    },
+    {
+      "id": "m03-q4",
+      "prompt": "Quels éléments préserver en condensant des versions contradictoires d’un incident ?",
+      "options": [
+        "Identifiants et horaires des sources",
+        "Une mention du désaccord non résolu",
+        "Un verdict affirmatif choisi par concision"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "feedback": [
+        "Ils permettent de revenir aux originaux.",
+        "Les étapes suivantes doivent connaître la lacune.",
+        "La compression ne tranche pas un désaccord."
+      ],
+      "lesson": "m03-l03"
+    },
+    {
+      "id": "m03-q5",
+      "prompt": "Un nouveau prompt trouve les refus mais invente une colonne absente dans un autre test. Que faire ?",
+      "options": [
+        "Publier sur le seul test réussi",
+        "Suspendre la diffusion et conserver le test en échec",
+        "Exécuter le brouillon sur des journaux réels"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "Cela ignore une erreur connue.",
+        "L’erreur devient un test de non-régression reproductible.",
+        "L’erreur de schéma connue exige déjà une correction."
+      ],
+      "lesson": "m03-l04"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Consigne sans exemple",
+      "aliases": [
+        "Zero-shot"
+      ],
+      "definition": "Consigne de tâche sans démonstration résolue.",
+      "related": [
+        "Consigne avec exemples"
+      ],
+      "lesson": "m03-l01"
+    },
+    {
+      "term": "Consigne avec exemples",
+      "aliases": [
+        "Few-shot"
+      ],
+      "definition": "Inclusion de quelques paires entrée-sortie dans le contexte.",
+      "related": [
+        "Consigne sans exemple"
+      ],
+      "lesson": "m03-l01"
+    },
+    {
+      "term": "JSON Schema",
+      "aliases": [
+        "Schéma JSON"
+      ],
+      "definition": "Langage de description des contraintes sur les valeurs et la structure JSON.",
+      "related": [
+        "Sortie structurée"
+      ],
+      "lesson": "m03-l02"
+    },
+    {
+      "term": "Sortie structurée",
+      "aliases": [
+        "Structured output"
+      ],
+      "definition": "Réponse respectant un format exploitable automatiquement.",
+      "related": [
+        "JSON Schema"
+      ],
+      "lesson": "m03-l02"
+    },
+    {
+      "term": "Ingénierie du contexte",
+      "aliases": [
+        "Context engineering"
+      ],
+      "definition": "Conception des informations transmises au modèle pour une étape donnée.",
+      "related": [
+        "Condensation"
+      ],
+      "lesson": "m03-l03"
+    },
+    {
+      "term": "Condensation",
+      "aliases": [
+        "Compaction"
+      ],
+      "definition": "Remplacement d’un historique long par un état court conservant les informations essentielles.",
+      "related": [
+        "Ingénierie du contexte"
+      ],
+      "lesson": "m03-l03"
+    },
+    {
+      "term": "Test de non-régression",
+      "aliases": [
+        "Regression test"
+      ],
+      "definition": "Vérification reproductible qu’un changement préserve un comportement déjà exigé.",
+      "related": [
+        "Sortie structurée"
+      ],
+      "lesson": "m03-l04"
+    }
+  ]
+}

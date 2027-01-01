@@ -1,0 +1,184 @@
+[
+  {
+    "id": "final-q01",
+    "lesson": "m01-l01",
+    "prompt": "A deterministic classifier always returns the same score on one message. Can it still be based on learned parameters?",
+    "correct": [
+      0
+    ],
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "feedback": [
+      "Training can learn the rule before fixed inference.",
+      "Repeatability alone says nothing about how the rule was obtained."
+    ]
+  },
+  {
+    "id": "final-q02",
+    "lesson": "m02-l03",
+    "prompt": "An analyst repeats a low-temperature answer three times. Does agreement establish factual accuracy?",
+    "correct": [
+      1
+    ],
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "feedback": [
+      "The same plausible error can repeat.",
+      "Check against an independent record before relying on it."
+    ]
+  },
+  {
+    "id": "final-q03",
+    "lesson": "m03-l02",
+    "prompt": "The summary passes JSON Schema. One citation refers to an event absent from this case. What should the broker do?",
+    "correct": [
+      2
+    ],
+    "options": [
+      "Use the next ID in sequence",
+      "Publish if the ID pattern matches",
+      "Withhold the claim and verify the event against authorized records"
+    ],
+    "feedback": [
+      "A nearby event may be unrelated.",
+      "Format cannot prove case membership.",
+      "Both provenance and support must be checked."
+    ]
+  },
+  {
+    "id": "final-q04",
+    "lesson": "m04-l01",
+    "prompt": "Should the application exclude inaccessible documents before giving the model its evidence packet?",
+    "correct": [
+      0
+    ],
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "feedback": [
+      "Enforce the reader’s access rights before disclosure.",
+      "Filtering the final answer leaves the model exposed to restricted records."
+    ]
+  },
+  {
+    "id": "final-q05",
+    "lesson": "m05-l02",
+    "prompt": "Does a remote tool appearing in discovery authorize a call in the current case?",
+    "correct": [
+      1
+    ],
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "feedback": [
+      "An advertised capability alone grants no permission.",
+      "Enforce case scope and identity at execution."
+    ]
+  },
+  {
+    "id": "final-q06",
+    "lesson": "m06-l03",
+    "prompt": "A case update times out after dispatch. The operation appends a note each time. What next?",
+    "correct": [
+      0
+    ],
+    "options": [
+      "Check the request outcome before retrying",
+      "Send the same note with a new identifier",
+      "Record a definite failure"
+    ],
+    "feedback": [
+      "A delayed success could otherwise produce a duplicate change.",
+      "A fresh identifier cannot deduplicate the original request.",
+      "Timeout describes the wait, not the remote outcome."
+    ]
+  },
+  {
+    "id": "final-q07",
+    "lesson": "m07-l02",
+    "prompt": "Four-bit weights fit in GPU memory with 100 MiB free. Does this alone guarantee a long-context request will fit?",
+    "correct": [
+      1
+    ],
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "feedback": [
+      "Weights are only one allocation.",
+      "Budget cache, buffers and runtime, then measure peak usage."
+    ]
+  },
+  {
+    "id": "final-q08",
+    "lesson": "m08-l02",
+    "prompt": "Can a trusted template safely display arbitrary model output as raw HTML because its source was internal?",
+    "correct": [
+      1
+    ],
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "feedback": [
+      "Internal data can still contain untrusted instructions.",
+      "Encode for the output context and keep execution disabled."
+    ]
+  },
+  {
+    "id": "final-q09",
+    "lesson": "m09-l03",
+    "prompt": "Should a target-image detection include a negative test where only the parent process matches the filename?",
+    "correct": [
+      0
+    ],
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "feedback": [
+      "It catches use of the wrong field even when syntax is valid.",
+      "Positive examples alone can hide a field mix-up."
+    ]
+  },
+  {
+    "id": "final-q10",
+    "lesson": "m10-l03",
+    "prompt": "Two incident summaries repeat the same log entry. Do they provide independent corroboration?",
+    "correct": [
+      1
+    ],
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "feedback": [
+      "Both could inherit the same source error.",
+      "Trace provenance to the single originating observation."
+    ]
+  },
+  {
+    "id": "final-q11",
+    "lesson": "m11-l02",
+    "prompt": "The detector flags eight true and two false positives, missing two. A revision only adds six false positives. What are the new precision and recall?",
+    "correct": [
+      1
+    ],
+    "options": [
+      "80%, 50%",
+      "50%, 80%",
+      "80%, 80%"
+    ],
+    "feedback": [
+      "The denominators are reversed.",
+      "8/16 flagged cases are correct. It still finds 8/10 real positives.",
+      "This was the baseline before adding six false alarms."
+    ]
+  }
+]

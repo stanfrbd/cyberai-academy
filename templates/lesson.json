@@ -1,0 +1,52 @@
+{
+  "id": "m01-l01",
+  "title": "Rules, predictions or generated text?",
+  "minutes": 18,
+  "objective": "Split a handover into exact calculations, uncertain decisions and drafting.",
+  "concepts": [
+    "AI",
+    "Machine learning",
+    "Generative AI"
+  ],
+  "sources": [
+    "a-ml",
+    "a-ms",
+    "a-hallu"
+  ],
+  "checks": [
+    {
+      "id": "m01-l01-q1",
+      "prompt": "Report IDs are clean. Which step should produce a reproducible distinct count?",
+      "options": [
+        "A classifier predicting duplicates",
+        "Group by ID in code",
+        "Ask a generator twice"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "It introduces avoidable prediction error for an exact key.",
+        "Equality defines the operation completely.",
+        "Agreement alone cannot verify arithmetic."
+      ],
+      "lesson": "m01-l01"
+    },
+    {
+      "id": "m01-l01-q2",
+      "prompt": "Can a trained model give the same prediction every time its inputs and state are fixed?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": [
+        "A learned function can run deterministically.",
+        "Learning concerns how parameters were obtained. Sampling is optional in many systems."
+      ],
+      "lesson": "m01-l01"
+    }
+  ]
+}

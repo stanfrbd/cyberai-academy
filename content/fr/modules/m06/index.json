@@ -1,0 +1,454 @@
+{
+  "id": "m06",
+  "lessons": [
+    {
+      "id": "m06-l01",
+      "title": "Qui contrôle la prochaine étape ?",
+      "minutes": 23,
+      "objective": "Choisir entre une chaîne fixe et une boucle d’agent bornée.",
+      "concepts": [
+        "Agent",
+        "Harnais",
+        "Orchestration"
+      ],
+      "sources": [
+        "b-work",
+        "b-agency"
+      ],
+      "checks": [
+        {
+          "id": "m06-l01-q1",
+          "prompt": "Une chaîne effectue un appel au modèle entre des contrôles fixes. Qui en gère le déroulement ?",
+          "options": [
+            "Le modèle de langue",
+            "Le code du workflow",
+            "La fenêtre de contexte"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Il rédige sans choisir l’action suivante.",
+            "La séquence est prédéfinie.",
+            "La capacité ne choisit pas les opérations."
+          ],
+          "lesson": "m06-l01"
+        },
+        {
+          "id": "m06-l01-q2",
+          "prompt": "Quelles conditions justifient l’arrêt de la boucle étudiée ?",
+          "options": [
+            "La même étape infructueuse se répète",
+            "Un plan a été proposé",
+            "La recherche requise est interdite"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "Les tentatives peuvent épuiser le budget.",
+            "Le plan seul ne résout pas la question.",
+            "Escaladez sans étendre les droits."
+          ],
+          "lesson": "m06-l01"
+        }
+      ]
+    },
+    {
+      "id": "m06-l02",
+      "title": "Reprendre avec les preuves et limites intactes",
+      "minutes": 25,
+      "objective": "Restaurer un état sans rétablir les droits obsolètes.",
+      "concepts": [
+        "Point de reprise",
+        "État",
+        "Mémoire",
+        "Budget"
+      ],
+      "sources": [
+        "b-graph",
+        "b-work",
+        "b-ow26"
+      ],
+      "checks": [
+        {
+          "id": "m06-l02-q1",
+          "prompt": "Un dossier reprend après modification des règles. Quelle priorité ?",
+          "options": [
+            "Rejouer la dernière opération",
+            "Réinitialiser le budget",
+            "Vérifier règles et identité actuelles"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Les nouveaux droits peuvent l’interdire.",
+            "Une reprise n’autorise pas des dépenses.",
+            "Le point de reprise décrit un état passé."
+          ],
+          "lesson": "m06-l02"
+        },
+        {
+          "id": "m06-l02-q2",
+          "prompt": "Deux appels parallèles exigent quatre crédits chacun. Il en reste six. Lancer les deux ?",
+          "options": [
+            "Non",
+            "Oui"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "Réservez huit crédits ou réduisez le travail.",
+            "La simultanéité n’augmente pas le budget."
+          ],
+          "lesson": "m06-l02"
+        }
+      ]
+    },
+    {
+      "id": "m06-l03",
+      "title": "Reprendre sans dupliquer les effets",
+      "minutes": 24,
+      "objective": "Borner les tentatives et reconnaître une écriture incertaine.",
+      "concepts": [
+        "Nouvelle tentative",
+        "Délai",
+        "Idempotence"
+      ],
+      "sources": [
+        "b-retry",
+        "b-aws"
+      ],
+      "checks": [
+        {
+          "id": "m06-l03-q1",
+          "prompt": "Le délai de réponse du service de tickets, sans dédoublonnage, est dépassé. Que faire ?",
+          "options": [
+            "Renvoyer immédiatement",
+            "Vérifier d’abord l’état du service",
+            "Déclarer un échec certain"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Le premier ticket peut déjà exister.",
+            "L’expiration laisse l’effet incertain.",
+            "Seule l’absence de réponse est certaine."
+          ],
+          "lesson": "m06-l03"
+        },
+        {
+          "id": "m06-l03-q2",
+          "prompt": "Un nouvel essai débuterait une seconde après l’échéance globale. Quelle règle appliquer ?",
+          "options": [
+            "Épuiser les essais permis",
+            "Ignorer le délai",
+            "Arrêter avec un résultat incomplet"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Le nombre d’essais est un plafond.",
+            "Ignorer l’attente risque de surcharger le service.",
+            "L’échéance limite aussi les reprises."
+          ],
+          "lesson": "m06-l03"
+        }
+      ]
+    },
+    {
+      "id": "m06-l04",
+      "title": "Un agent, plusieurs agents ou du code de test ?",
+      "minutes": 23,
+      "objective": "Évaluer isolation, parallélisme et revue humaine d’une modification.",
+      "concepts": [
+        "Parallélisme",
+        "Bac à sable",
+        "Revue humaine"
+      ],
+      "sources": [
+        "b-work",
+        "b-codexrepo",
+        "b-clauderepo",
+        "b-geminirepo",
+        "b-github"
+      ],
+      "checks": [
+        {
+          "id": "m06-l04-q1",
+          "prompt": "Quelles mesures protègent une modification d’analyseur ?",
+          "options": [
+            "Tester sur une copie jetable",
+            "Relire aussi les modifications des tests",
+            "Fusionner après deux avis de modèles"
+          ],
+          "correct": [
+            0,
+            1
+          ],
+          "feedback": [
+            "L’isolation limite les écritures involontaires.",
+            "Un test affaibli pourrait masquer un défaut.",
+            "Une erreur commune peut échapper aux deux."
+          ],
+          "lesson": "m06-l04"
+        },
+        {
+          "id": "m06-l04-q2",
+          "prompt": "Un test utilise le résultat de l’autre. Les paralléliser tels quels ?",
+          "options": [
+            "Oui",
+            "Non"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "L’entrée attendue pourrait manquer.",
+            "Respectez la dépendance ou séparez les données."
+          ],
+          "lesson": "m06-l04"
+        }
+      ]
+    },
+    {
+      "id": "m06-l05",
+      "title": "Atelier · Reprendre la rédaction d’un bulletin de maintenance",
+      "minutes": 30,
+      "objective": "Tracer l’exécution sous budget et organiser la relève après expiration d’un délai.",
+      "concepts": [
+        "Orchestration",
+        "Échéance",
+        "Point de reprise"
+      ],
+      "sources": [
+        "b-work",
+        "b-graph",
+        "b-retry",
+        "b-aws"
+      ],
+      "checks": [
+        {
+          "id": "m06-l05-q1",
+          "prompt": "La rédaction exige quatre secondes et trois crédits. À la septième seconde sur neuf, il reste trois crédits. Que faire ?",
+          "options": [
+            "Lancer car les fonds suffisent",
+            "Réinitialiser le délai à la reprise",
+            "Utiliser une fiche fixe validée"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Le temps est une contrainte distincte.",
+            "La reprise n’annule pas l’échéance.",
+            "Les deux secondes restantes ne couvrent pas la rédaction."
+          ],
+          "lesson": "m06-l05"
+        },
+        {
+          "id": "m06-l05-q2",
+          "prompt": "Le calendrier change après une comparaison enregistrée. Que faut-il revalider ?",
+          "options": [
+            "La comparaison avec le nouveau calendrier autorisé",
+            "Uniquement la formulation du brouillon",
+            "Rien si les avis sont inchangés"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "La conclusion conservée dépend de l’ancienne version.",
+            "Les preuves ont changé.",
+            "Le calendrier est aussi une dépendance."
+          ],
+          "lesson": "m06-l05"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m06-q1",
+      "prompt": "Une jointure obligatoire résout tous les identifiants. Seul le texte varie. Quel premier choix ?",
+      "options": [
+        "Des agents négocient chaque jointure",
+        "Répéter les recherches jusqu’à accord",
+        "Effectuer la jointure en code et valider un brouillon généré"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "Le chemin est connu.",
+        "La répétition coûte sans apporter de preuve indépendante.",
+        "Les décisions fixes restent déterministes."
+      ],
+      "lesson": "m06-l01"
+    },
+    {
+      "id": "m06-q2",
+      "prompt": "Que placer dans une mémoire partagée autorisée ?",
+      "options": [
+        "Définitions de champs validées",
+        "Toutes les transcriptions",
+        "Jetons des utilisateurs précédents"
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": [
+        "Ces connaissances stables peuvent avoir une finalité commune.",
+        "Elles mélangent des dossiers sensibles.",
+        "Les secrets restent hors de la mémoire."
+      ],
+      "lesson": "m06-l02"
+    },
+    {
+      "id": "m06-q3",
+      "prompt": "Chaque création de ticket porte un identifiant. Que faut-il encore pour répéter sans risque ?",
+      "options": [
+        "Nouvel identifiant à chaque essai",
+        "Dédoublonnage durable côté serveur lié à l’intention",
+        "Contexte plus long"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "Cela masque la répétition de l’intention.",
+        "Le serveur doit associer l’identifiant à l’effet.",
+        "La mémoire du modèle ne contraint pas le service."
+      ],
+      "lesson": "m06-l03"
+    },
+    {
+      "id": "m06-q4",
+      "prompt": "Que consigner dans une trace ?",
+      "options": [
+        "Nombre d’essais",
+        "Jeton d’accès",
+        "Code de résultat expurgé"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "feedback": [
+        "Cela révèle les répétitions.",
+        "Les journaux divulgueraient les secrets.",
+        "Il aide au diagnostic sans données brutes."
+      ],
+      "lesson": "m06-l03"
+    },
+    {
+      "id": "m06-q5",
+      "prompt": "Deux réviseurs utilisent un même dictionnaire erroné. Comment renforcer la confiance ?",
+      "options": [
+        "Ajouter un réviseur identique",
+        "Comparer à un jeu vérifié indépendamment",
+        "Leur donner plus de temps"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "La même erreur peut se propager.",
+        "Cela vérifie leur hypothèse commune.",
+        "Le temps ne corrige pas la source commune."
+      ],
+      "lesson": "m06-l04"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Agent",
+      "definition": "Système où un modèle choisit des actions dans un environnement d’exécution.",
+      "aliases": [
+        "Agent IA"
+      ],
+      "lesson": "m06-l01",
+      "related": [
+        "Harnais"
+      ]
+    },
+    {
+      "term": "Harnais",
+      "definition": "Logiciel qui exécute la boucle et impose les contrôles externes.",
+      "aliases": [
+        "Agent harness"
+      ],
+      "lesson": "m06-l01",
+      "related": [
+        "Agent"
+      ]
+    },
+    {
+      "term": "Point de reprise",
+      "definition": "État d’exécution enregistré pour reprendre un workflow.",
+      "aliases": [
+        "Instantané"
+      ],
+      "lesson": "m06-l02",
+      "related": [
+        "État"
+      ]
+    },
+    {
+      "term": "État",
+      "definition": "Enregistrement des preuves, décisions et limites d’une exécution.",
+      "aliases": [
+        "État du workflow"
+      ],
+      "lesson": "m06-l02",
+      "related": [
+        "Point de reprise"
+      ]
+    },
+    {
+      "term": "Idempotence",
+      "definition": "Répéter la même intention conserve l’effet attendu.",
+      "aliases": [
+        "Opération idempotente"
+      ],
+      "lesson": "m06-l03",
+      "related": [
+        "Nouvelle tentative"
+      ]
+    },
+    {
+      "term": "Nouvelle tentative",
+      "definition": "Nouvel essai après échec sous réserve des règles et du budget.",
+      "aliases": [
+        "Nouvel essai"
+      ],
+      "lesson": "m06-l03",
+      "related": [
+        "Idempotence"
+      ]
+    },
+    {
+      "term": "Bac à sable",
+      "definition": "Environnement limitant les accès et modifications du code exécuté.",
+      "aliases": [
+        "Isolation"
+      ],
+      "lesson": "m06-l04",
+      "related": [
+        "Harnais"
+      ]
+    }
+  ],
+  "title": "IA agentique et conception de workflows",
+  "description": "Choisir le niveau de délégation et prévoir interruptions, échecs et revue.",
+  "objectives": [
+    "Répartir les décisions entre code et modèle",
+    "Imposer budgets et règles de reprise",
+    "Évaluer travail parallèle et assistants de programmation"
+  ]
+}

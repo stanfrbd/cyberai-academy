@@ -1,0 +1,118 @@
+[
+  {
+    "id": "complete",
+    "title": {
+      "en": "Applied AI Engineering",
+      "fr": "Ingénierie de l’IA appliquée"
+    },
+    "description": {
+      "en": "From machine learning fundamentals to evaluating production workflows.",
+      "fr": "Des bases du machine learning à l’évaluation des processus en production."
+    },
+    "modules": [
+      "m01",
+      "m02",
+      "m03",
+      "m04",
+      "m05",
+      "m06",
+      "m07",
+      "m08",
+      "m09",
+      "m10",
+      "m11"
+    ]
+  },
+  {
+    "id": "soc",
+    "title": {
+      "en": "SOC & Threat Hunting",
+      "fr": "SOC et recherche de menaces"
+    },
+    "description": {
+      "en": "Triage alerts, extract intelligence and test detection queries.",
+      "fr": "Trier les alertes, extraire des renseignements et tester des requêtes de détection."
+    },
+    "modules": [
+      "m01",
+      "m03",
+      "m04",
+      "m08",
+      "m09",
+      "m11"
+    ]
+  },
+  {
+    "id": "dfir",
+    "title": {
+      "en": "CSIRT & DFIR",
+      "fr": "CSIRT et DFIR"
+    },
+    "description": {
+      "en": "Reconstruct timelines and write defensible incident reports.",
+      "fr": "Reconstituer une chronologie et rédiger des rapports d’incident étayés."
+    },
+    "modules": [
+      "m02",
+      "m03",
+      "m04",
+      "m08",
+      "m10",
+      "m11"
+    ]
+  },
+  {
+    "id": "security",
+    "title": {
+      "en": "AI Security",
+      "fr": "Sécurité de l’IA"
+    },
+    "description": {
+      "en": "Trace trust boundaries and reduce the impact of unsafe model output.",
+      "fr": "Repérer les frontières de confiance et limiter l’impact des sorties à risque."
+    },
+    "modules": [
+      "m03",
+      "m04",
+      "m05",
+      "m08",
+      "m11"
+    ]
+  },
+  {
+    "id": "agents",
+    "title": {
+      "en": "Agentic Engineering",
+      "fr": "Ingénierie des agents"
+    },
+    "description": {
+      "en": "Build auditable tool integrations with human approval gates.",
+      "fr": "Concevoir des intégrations auditables avec validation humaine."
+    },
+    "modules": [
+      "m02",
+      "m03",
+      "m05",
+      "m06",
+      "m08",
+      "m11"
+    ]
+  },
+  {
+    "id": "local",
+    "title": {
+      "en": "Local AI",
+      "fr": "IA locale"
+    },
+    "description": {
+      "en": "Budget memory, choose open weights and secure inference endpoints.",
+      "fr": "Estimer la mémoire, choisir des poids ouverts et sécuriser l’inférence."
+    },
+    "modules": [
+      "m02",
+      "m07",
+      "m08",
+      "m11"
+    ]
+  }
+]

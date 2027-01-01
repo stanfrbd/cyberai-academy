@@ -1,0 +1,442 @@
+{
+  "id": "m10",
+  "title": "AI for CSIRT, CERT and digital forensics",
+  "description": "Reconstruct an incident from conflicting records and defend every sentence in a handoff. Keep originals, working copies and AI drafts apart.",
+  "objectives": [
+    "Preserve context and evidence integrity during analysis.",
+    "Resolve or disclose uncertainty before recommending action."
+  ],
+  "lessons": [
+    {
+      "id": "m10-l01",
+      "title": "From an evidence item to a working extract",
+      "minutes": 23,
+      "objective": "Design a traceable handoff that keeps a model away from original evidence.",
+      "concepts": [
+        "DFIR",
+        "chain of custody",
+        "working copy"
+      ],
+      "sources": [
+        "c-custody",
+        "c-forensic",
+        "c-artifacts",
+        "c-logging"
+      ],
+      "checks": [
+        {
+          "id": "m10-l01-q1",
+          "lesson": "m10-l01",
+          "prompt": "W8 matches E8’s trusted digest. What can S conclude?",
+          "options": [
+            "The sensor clock was accurate.",
+            "The check supports copy integrity.",
+            "The export contains every event."
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "A byte comparison does not check timekeeping.",
+            "It compares content with a reference.",
+            "Completeness needs separate evidence."
+          ]
+        },
+        {
+          "id": "m10-l01-q2",
+          "lesson": "m10-l01",
+          "prompt": "Which details help interpret an empty artifact result?",
+          "options": [
+            "Collection errors",
+            "Draft word count",
+            "Definition and client versions"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "Failures can hide records.",
+            "Length does not test collection quality.",
+            "Compatibility affects interpretation."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m10-l02",
+      "title": "Reconstruct a timeline without inventing order",
+      "minutes": 26,
+      "objective": "Normalize timestamps and identify when clock uncertainty prevents ordering.",
+      "concepts": [
+        "UTC",
+        "clock skew",
+        "event time"
+      ],
+      "sources": [
+        "c-plaso",
+        "c-forensic",
+        "c-custody"
+      ],
+      "checks": [
+        {
+          "id": "m10-l02-q1",
+          "lesson": "m10-l02",
+          "prompt": "What does to_utc do with 2026-04-04T10:00:04?",
+          "options": [
+            "Raises an error",
+            "Uses local time",
+            "Returns 08:00 UTC"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "The offset is missing.",
+            "The explicit guard prevents this.",
+            "No +02:00 is supplied."
+          ]
+        },
+        {
+          "id": "m10-l02-q2",
+          "lesson": "m10-l02",
+          "prompt": "What does overlap between S1 and F7 intervals imply?",
+          "options": [
+            "Both events occurred simultaneously.",
+            "S1 caused F7.",
+            "Order is unresolved from these times alone."
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Overlap permits several orders.",
+            "Timing does not prove a link.",
+            "Either event may have come first."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m10-l03",
+      "title": "Cross-examine a convincing summary",
+      "minutes": 26,
+      "objective": "Classify claims as observed, inferred, contradicted or unsupported.",
+      "concepts": [
+        "correlation",
+        "hypothesis",
+        "contradiction"
+      ],
+      "sources": [
+        "c-forensic",
+        "c-custody",
+        "c-ragas"
+      ],
+      "checks": [
+        {
+          "id": "m10-l03-q1",
+          "lesson": "m10-l03",
+          "prompt": "How should “G5 shows a successful upload” be labeled?",
+          "options": [
+            "Observed",
+            "Contradicted",
+            "Verified inference"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "The destination alone cannot show success.",
+            "The cited request was denied.",
+            "The verb reverses the result."
+          ]
+        },
+        {
+          "id": "m10-l03-q2",
+          "lesson": "m10-l03",
+          "prompt": "What if S1 and F7 use unrelated session numbering?",
+          "options": [
+            "Seek a reliable mapping",
+            "Treat unequal numbers as proof of different people",
+            "Join on the nearest timestamp"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "The identifiers are not directly comparable.",
+            "Neither namespace identifies a person by itself.",
+            "Proximity alone cannot establish a session."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m10-l04",
+      "title": "A report that supports a decision",
+      "minutes": 21,
+      "objective": "Separate analyst advice from authorized containment and communication.",
+      "concepts": [
+        "playbook",
+        "containment",
+        "escalation"
+      ],
+      "sources": [
+        "c-ir",
+        "c-logging",
+        "c-security"
+      ],
+      "checks": [
+        {
+          "id": "m10-l04-q1",
+          "lesson": "m10-l04",
+          "prompt": "P3 requires escalation for critical assets. Criticality is unknown. What should the draft say?",
+          "options": [
+            "Criticality confirmed",
+            "Close the case",
+            "Verify criticality and flag the gap"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "The exercise supplies no such fact.",
+            "Unknown scope still requires review.",
+            "This preserves the policy condition."
+          ]
+        },
+        {
+          "id": "m10-l04-q2",
+          "lesson": "m10-l04",
+          "prompt": "Who can approve isolation in this example?",
+          "options": [
+            "The model with P3 in context",
+            "The designated incident lead"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Access to policy grants no authority.",
+            "The example assigns this decision explicitly."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m10-l05",
+      "title": "Workshop • correct a briefing after new evidence",
+      "minutes": 30,
+      "objective": "Prepare a versioned correction that preserves evidence, recipients and unresolved questions.",
+      "concepts": [
+        "custody",
+        "correction",
+        "source independence"
+      ],
+      "sources": [
+        "c-custody",
+        "c-forensic",
+        "c-ir",
+        "c-logging"
+      ],
+      "checks": [
+        {
+          "id": "m10-l05-q1",
+          "lesson": "m10-l05",
+          "prompt": "A dashboard repeats the scheduler’s start event. How many independent origins are there?",
+          "options": [
+            "Two",
+            "One",
+            "Zero"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Distinct interfaces can repeat one event.",
+            "The dashboard depends on the scheduler record.",
+            "The scheduler supplied an observation."
+          ]
+        },
+        {
+          "id": "m10-l05-q2",
+          "lesson": "m10-l05",
+          "prompt": "A new verified export contradicts an approved briefing. Which two steps support traceability?",
+          "options": [
+            "Mark the prior briefing superseded",
+            "Overwrite the original approval",
+            "Track acknowledgements of the approved correction"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "This preserves its decision history.",
+            "This erases who approved what.",
+            "This helps identify recipients still relying on the old conclusion."
+          ]
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m10-q1",
+      "lesson": "m10-l01",
+      "prompt": "D8’s digest differs after redaction. What is the right record?",
+      "options": [
+        "Replace the E8 digest",
+        "Assume tampering",
+        "Preserve both digests and the transformation"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "This would destroy the original reference.",
+        "Redaction intentionally changes bytes.",
+        "The derivative needs its own lineage."
+      ]
+    },
+    {
+      "id": "m10-q2",
+      "lesson": "m10-l02",
+      "prompt": "A collector received a record at 08:03. Does that date the underlying login?",
+      "options": [
+        "No, compare the event clock separately.",
+        "Yes, the most precise timestamp wins."
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": [
+        "Ingestion may lag the event.",
+        "Precision does not select the right event."
+      ]
+    },
+    {
+      "id": "m10-q3",
+      "lesson": "m10-l03",
+      "prompt": "Which claims survive review of G5 denied and G6 feed unavailable?",
+      "options": [
+        "All routes blocked",
+        "A request was denied",
+        "Visibility was limited"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "feedback": [
+        "Only one gateway is covered.",
+        "G5 directly supports it.",
+        "G6 reports a coverage gap."
+      ]
+    },
+    {
+      "id": "m10-q4",
+      "lesson": "m10-l03",
+      "prompt": "Two AI notes repeat one claim from S1. How many independent source records support it?",
+      "options": [
+        "Three",
+        "One",
+        "Two"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "The notes are derivatives.",
+        "Both refer back to S1.",
+        "Separate generations do not add observations."
+      ]
+    },
+    {
+      "id": "m10-q5",
+      "lesson": "m10-l04",
+      "prompt": "A draft is factually accurate but contains restricted account IDs. What now?",
+      "options": [
+        "Send it because the facts were checked",
+        "Let the model decide the audience",
+        "Minimize and obtain audience-specific approval"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "Accuracy does not authorize disclosure.",
+        "Audience is a policy decision.",
+        "Both content and recipient permissions matter."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "lesson": "m10-l01",
+      "term": "DFIR",
+      "definition": "Examination of digital traces in support of incident response.",
+      "aliases": [
+        "digital forensics and incident response"
+      ],
+      "related": [
+        "Chain of custody"
+      ]
+    },
+    {
+      "lesson": "m10-l01",
+      "term": "Chain of custody",
+      "definition": "Traceable history of evidence possession and handling.",
+      "aliases": [
+        "custody log"
+      ],
+      "related": [
+        "DFIR"
+      ]
+    },
+    {
+      "lesson": "m10-l02",
+      "term": "Clock skew",
+      "definition": "Difference between clock readings at the same instant in this exercise.",
+      "aliases": [
+        "clock offset"
+      ],
+      "related": [
+        "Event time"
+      ]
+    },
+    {
+      "lesson": "m10-l02",
+      "term": "Event time",
+      "definition": "Time assigned to the occurrence, distinct from receipt.",
+      "aliases": [
+        "event timestamp"
+      ],
+      "related": [
+        "Clock skew"
+      ]
+    },
+    {
+      "lesson": "m10-l03",
+      "term": "Correlation",
+      "definition": "Linking observations through shared attributes while checking alternatives.",
+      "aliases": [
+        "event correlation"
+      ],
+      "related": [
+        "DFIR"
+      ]
+    },
+    {
+      "lesson": "m10-l04",
+      "term": "Playbook",
+      "definition": "Approved steps and decision rights for a class of incidents.",
+      "aliases": [
+        "response procedure"
+      ],
+      "related": [
+        "DFIR"
+      ]
+    }
+  ]
+}

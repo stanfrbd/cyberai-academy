@@ -1,0 +1,98 @@
+[
+  {
+    "id": "badge-m01",
+    "module": "m01",
+    "title": {
+      "en": "AI Foundations",
+      "fr": "Bases de l’IA"
+    }
+  },
+  {
+    "id": "badge-m02",
+    "module": "m02",
+    "title": {
+      "en": "Inference Analyst",
+      "fr": "Analyse de l’inférence"
+    }
+  },
+  {
+    "id": "badge-m03",
+    "module": "m03",
+    "title": {
+      "en": "Context Engineer",
+      "fr": "Ingénierie du contexte"
+    }
+  },
+  {
+    "id": "badge-m04",
+    "module": "m04",
+    "title": {
+      "en": "Evidence Curator",
+      "fr": "Sélection des sources"
+    }
+  },
+  {
+    "id": "badge-m05",
+    "module": "m05",
+    "title": {
+      "en": "MCP Explorer",
+      "fr": "Exploration MCP"
+    }
+  },
+  {
+    "id": "badge-m06",
+    "module": "m06",
+    "title": {
+      "en": "Workflow Designer",
+      "fr": "Conception de processus"
+    }
+  },
+  {
+    "id": "badge-m07",
+    "module": "m07",
+    "title": {
+      "en": "Local AI Practitioner",
+      "fr": "Pratique de l’IA locale"
+    }
+  },
+  {
+    "id": "badge-m08",
+    "module": "m08",
+    "title": {
+      "en": "AI Security Defender",
+      "fr": "Défense des systèmes d’IA"
+    }
+  },
+  {
+    "id": "badge-m09",
+    "module": "m09",
+    "title": {
+      "en": "Threat Hunting Engineer",
+      "fr": "Recherche de menaces"
+    }
+  },
+  {
+    "id": "badge-m10",
+    "module": "m10",
+    "title": {
+      "en": "DFIR Practitioner",
+      "fr": "Pratique DFIR"
+    }
+  },
+  {
+    "id": "badge-m11",
+    "module": "m11",
+    "title": {
+      "en": "Evaluation Engineer",
+      "fr": "Ingénierie de l’évaluation"
+    }
+  },
+  {
+    "id": "badge-m12",
+    "module": "m12",
+    "title": {
+      "en": "Capstone Builder",
+      "fr": "Projet réalisé"
+    }
+  }
+]

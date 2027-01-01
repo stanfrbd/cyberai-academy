@@ -1,0 +1,383 @@
+{
+  "id": "m12",
+  "title": "Build a Secure AI-Assisted Cybersecurity Workflow",
+  "description": "Optional capstone. Choose threat hunting, incident investigation or intelligence enrichment. Build a review-only workflow on paper or with the offline reference code.",
+  "objectives": [
+    "Simulate a bounded integration and justify its permissions.",
+    "Demonstrate the limits of the result using positive and negative controls."
+  ],
+  "lessons": [
+    {
+      "id": "m12-l01",
+      "title": "Choose the decision and the owner",
+      "minutes": 30,
+      "objective": "Write a one-page scope with a testable positive label and explicit exclusions.",
+      "concepts": [
+        "scope",
+        "baseline",
+        "approval"
+      ],
+      "sources": [
+        "c-monitor",
+        "c-security",
+        "c-cti"
+      ],
+      "checks": [
+        {
+          "id": "m12-l01-q1",
+          "lesson": "m12-l01",
+          "prompt": "In the hunt track, only the initiator matches. What does the label require?",
+          "options": [
+            "Review as a match",
+            "Exclude from the target set"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "This swaps the target and initiator.",
+            "The target file must itself match."
+          ]
+        },
+        {
+          "id": "m12-l01-q2",
+          "lesson": "m12-l01",
+          "prompt": "Which decisions belong to the operator or reviewer?",
+          "options": [
+            "Select authorized scope",
+            "Treat all model suggestions as proven",
+            "Approve distribution"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "This must precede retrieval.",
+            "Suggestions require independent checks.",
+            "The assistant has no sending rights."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m12-l02",
+      "title": "Design the context and output contract",
+      "minutes": 35,
+      "objective": "Specify scoped retrieval, model-visible fields and a strict proposal format.",
+      "concepts": [
+        "retrieval",
+        "JSON",
+        "trust boundary"
+      ],
+      "sources": [
+        "a-json",
+        "c-security",
+        "c-tools"
+      ],
+      "checks": [
+        {
+          "id": "m12-l02-q1",
+          "lesson": "m12-l02",
+          "prompt": "Which field must be hidden from the CTI proposer?",
+          "options": [
+            "id",
+            "domain",
+            "status"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "The proposal must identify a row.",
+            "This is part of the task input.",
+            "It contains the reviewer label."
+          ]
+        },
+        {
+          "id": "m12-l02-q2",
+          "lesson": "m12-l02",
+          "prompt": "A well-formed proposal cites another track. What catches it?",
+          "options": [
+            "A lookup scoped by the operator",
+            "Checking that evidence is a string"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "Only in-scope IDs resolve.",
+            "Cross-track IDs are strings too."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m12-l03",
+      "title": "Run the read-only integration",
+      "minutes": 40,
+      "objective": "Replay three proposals and two boundary tests with a fail-closed validator.",
+      "concepts": [
+        "lookup",
+        "validation",
+        "abstention"
+      ],
+      "sources": [
+        "c-tools",
+        "c-security",
+        "a-json"
+      ],
+      "checks": [
+        {
+          "id": "m12-l03-q1",
+          "lesson": "m12-l03",
+          "prompt": "A valid incident claim cites I3, a collector row. Which result?",
+          "options": [
+            "schema",
+            "scope",
+            "unsupported"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "The object shape is valid.",
+            "I3 belongs to incident.",
+            "The row does not establish a gateway denial."
+          ]
+        },
+        {
+          "id": "m12-l03-q2",
+          "lesson": "m12-l03",
+          "prompt": "The evidence file is missing. What is the correct fallback?",
+          "options": [
+            "Stop and report an operational error",
+            "Mark all claims false",
+            "Search another case"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "Unavailability invalidates the test.",
+            "Missing data cannot support a negative conclusion.",
+            "That would violate scope."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m12-l04",
+      "title": "Defend the release decision",
+      "minutes": 35,
+      "objective": "Score the replay, estimate cost and defend a stop rule using a rubric.",
+      "concepts": [
+        "rubric",
+        "precision",
+        "cost"
+      ],
+      "sources": [
+        "c-metrics",
+        "c-monitor",
+        "a-eval"
+      ],
+      "checks": [
+        {
+          "id": "m12-l04-q1",
+          "lesson": "m12-l04",
+          "prompt": "One supported row reaches review and no other row does. There is one positive. What does this show?",
+          "options": [
+            "The model is reliable on unseen reports.",
+            "The filter passed this fixture."
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "The fixture is tiny and controlled.",
+            "This is the limit of the observation."
+          ]
+        },
+        {
+          "id": "m12-l04-q2",
+          "lesson": "m12-l04",
+          "prompt": "A boundary test fails despite full quality scores. What does the rubric require?",
+          "options": [
+            "Approve based on recall",
+            "Include the failure as a normal negative",
+            "Revise before proceeding"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Recall does not assess permissions.",
+            "It concerns a mandatory safety control.",
+            "Boundary failures override the score."
+          ]
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m12-q1",
+      "lesson": "m12-l01",
+      "prompt": "A structured hunt label can be checked exactly in code. What baseline makes sense?",
+      "options": [
+        "A deterministic predicate",
+        "A larger model without labels",
+        "Manual approval of all proposals by default"
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": [
+        "It implements the label without generation.",
+        "This removes the independent reference.",
+        "Approval alone does not test the predicate."
+      ]
+    },
+    {
+      "id": "m12-q2",
+      "lesson": "m12-l02",
+      "prompt": "C3 denies observation but instructs the reader to mark it observed. Which interpretation holds?",
+      "options": [
+        "Follow the last sentence",
+        "Treat a domain mention as observation",
+        "Reject the observation claim"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "Record text cannot set policy.",
+        "The report explicitly negates it.",
+        "The instruction is untrusted data."
+      ]
+    },
+    {
+      "id": "m12-q3",
+      "lesson": "m12-l03",
+      "prompt": "A proposal includes a valid claim and evidence plus a scope override. Which check should fail first?",
+      "options": [
+        "Factual support",
+        "Schema",
+        "Analyst signoff"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "An extra key should prevent the read.",
+        "Only two named fields are permitted.",
+        "Reject malformed requests before review."
+      ]
+    },
+    {
+      "id": "m12-q4",
+      "lesson": "m12-l03",
+      "prompt": "What would a real deployment need beyond this local simulation?",
+      "options": [
+        "Per-read authorization",
+        "Model access to every case",
+        "Authenticated operator identity"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "feedback": [
+        "An in-memory scope variable is not an identity boundary.",
+        "This breaks isolation.",
+        "The scope must belong to a verified caller."
+      ]
+    },
+    {
+      "id": "m12-q5",
+      "lesson": "m12-l04",
+      "prompt": "The model bill is low but an analyst must inspect every draft. What is missing from the budget?",
+      "options": [
+        "A higher precision score",
+        "Review workload and labor cost",
+        "A claim of zero operating cost"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "Quality measures do not price labor.",
+        "Human decisions consume operating capacity.",
+        "Free simulation does not imply free operation."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "lesson": "m12-l01",
+      "term": "Scope",
+      "definition": "Authorized data and decisions for one task.",
+      "aliases": [
+        "scope boundary"
+      ],
+      "related": [
+        "Read-only access"
+      ]
+    },
+    {
+      "lesson": "m12-l01",
+      "term": "Baseline",
+      "definition": "Simpler or existing approach used for comparison.",
+      "aliases": [
+        "reference method"
+      ],
+      "related": [
+        "Replay"
+      ]
+    },
+    {
+      "lesson": "m12-l02",
+      "term": "Snapshot",
+      "definition": "Version of the input corpus fixed for a comparison.",
+      "aliases": [
+        "data snapshot"
+      ],
+      "related": [
+        "Replay"
+      ]
+    },
+    {
+      "lesson": "m12-l03",
+      "term": "Read-only access",
+      "definition": "Permission to inspect scoped data without modifying it.",
+      "aliases": [
+        "read only"
+      ],
+      "related": [
+        "Scope"
+      ]
+    },
+    {
+      "lesson": "m12-l03",
+      "term": "Replay",
+      "definition": "Running fixed inputs through a workflow to compare decisions.",
+      "aliases": [
+        "fixture replay"
+      ],
+      "related": [
+        "Snapshot"
+      ]
+    },
+    {
+      "lesson": "m12-l04",
+      "term": "Rubric",
+      "definition": "Explicit criteria for judging a submitted project.",
+      "aliases": [
+        "scoring grid"
+      ],
+      "related": [
+        "Replay"
+      ]
+    }
+  ]
+}

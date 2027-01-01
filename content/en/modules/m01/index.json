@@ -1,0 +1,467 @@
+{
+  "id": "m01",
+  "title": "AI and machine learning fundamentals",
+  "description": "Choose between rules, predictions and generated text for an email queue. Trace a score and test a review policy.",
+  "objectives": [
+    "Match each decision to its feedback and error cost.",
+    "Design an evaluation that respects time and workload."
+  ],
+  "lessons": [
+    {
+      "id": "m01-l01",
+      "title": "Rules, predictions or generated text?",
+      "minutes": 18,
+      "objective": "Split a handover into exact calculations, uncertain decisions and drafting.",
+      "concepts": [
+        "AI",
+        "Machine learning",
+        "Generative AI"
+      ],
+      "sources": [
+        "a-ml",
+        "a-ms",
+        "a-hallu"
+      ],
+      "checks": [
+        {
+          "id": "m01-l01-q1",
+          "prompt": "Report IDs are clean. Which step should produce a reproducible distinct count?",
+          "options": [
+            "A classifier predicting duplicates",
+            "Group by ID in code",
+            "Ask a generator twice"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "It introduces avoidable prediction error for an exact key.",
+            "Equality defines the operation completely.",
+            "Agreement alone cannot verify arithmetic."
+          ],
+          "lesson": "m01-l01"
+        },
+        {
+          "id": "m01-l01-q2",
+          "prompt": "Can a trained model give the same prediction every time its inputs and state are fixed?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "A learned function can run deterministically.",
+            "Learning concerns how parameters were obtained. Sampling is optional in many systems."
+          ],
+          "lesson": "m01-l01"
+        }
+      ]
+    },
+    {
+      "id": "m01-l02",
+      "title": "What can sign-ins teach us?",
+      "minutes": 20,
+      "objective": "Choose a learning regime for labeled, unlabeled or sequential cases.",
+      "concepts": [
+        "Supervision",
+        "Clustering",
+        "Reinforcement learning"
+      ],
+      "sources": [
+        "a-ml",
+        "a-harvard",
+        "a-anomaly"
+      ],
+      "checks": [
+        {
+          "id": "m01-l02-q1",
+          "prompt": "Analysts have recorded durations. Which task predicts minutes for a new case?",
+          "options": [
+            "Clustering",
+            "Binary classification",
+            "Regression"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Groups alone do not supply durations.",
+            "This gives one of two categories.",
+            "Elapsed minutes form a quantitative target."
+          ],
+          "lesson": "m01-l02"
+        },
+        {
+          "id": "m01-l02-q2",
+          "prompt": "A service account doubles its activity. Which checks support an anomaly review?",
+          "options": [
+            "Compare with similar services",
+            "Check a scheduled upgrade",
+            "Assign a misuse label from volume alone"
+          ],
+          "correct": [
+            0,
+            1
+          ],
+          "feedback": [
+            "Peers help establish a baseline.",
+            "A change may explain the increase.",
+            "Volume does not establish intent."
+          ],
+          "lesson": "m01-l02"
+        }
+      ]
+    },
+    {
+      "id": "m01-l03",
+      "title": "Inside a phishing score",
+      "minutes": 20,
+      "objective": "Trace a signal through a hidden unit and distinguish training from inference.",
+      "concepts": [
+        "Weights",
+        "Activation",
+        "Inference"
+      ],
+      "sources": [
+        "a-nn",
+        "a-relu",
+        "a-back",
+        "a-ml"
+      ],
+      "checks": [
+        {
+          "id": "m01-l03-q1",
+          "prompt": "For max(0, 2 × new + 3 × file − 3), what does new=1 and file=0 produce?",
+          "options": [
+            "−1",
+            "0",
+            "2"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "That is the value before activation.",
+            "ReLU suppresses the negative sum.",
+            "This leaves out the bias."
+          ],
+          "lesson": "m01-l03"
+        },
+        {
+          "id": "m01-l03-q2",
+          "prompt": "A reviewer fixes a label. When would this normally affect the deployed weights?",
+          "options": [
+            "At the next inference",
+            "When the ticket closes",
+            "After training with the correction and deploying the update"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Ordinary inference keeps parameters fixed.",
+            "A case update alone does no training.",
+            "The optimizer must use that feedback to adjust parameters."
+          ],
+          "lesson": "m01-l03"
+        }
+      ]
+    },
+    {
+      "id": "m01-l04",
+      "title": "Test on tomorrow’s alerts",
+      "minutes": 22,
+      "objective": "Detect leakage and choose a threshold within review capacity.",
+      "concepts": [
+        "Generalization",
+        "Data leakage",
+        "Threshold"
+      ],
+      "sources": [
+        "a-clas",
+        "a-over",
+        "a-sk"
+      ],
+      "checks": [
+        {
+          "id": "m01-l04-q1",
+          "prompt": "Which feature leaks future information at report arrival?",
+          "options": [
+            "Time to closure",
+            "Recorded arrival hour",
+            "Current attachment count"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "It is known only after resolution.",
+            "This is already available.",
+            "Visible attachments can be counted on arrival."
+          ],
+          "lesson": "m01-l04"
+        },
+        {
+          "id": "m01-l04-q2",
+          "prompt": "Lower a review threshold from 0.8 to 0.5 on fixed scores. What can happen?",
+          "options": [
+            "Fewer cases qualify",
+            "More benign cases qualify",
+            "Previously selected cases drop out"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "All earlier qualifiers remain eligible.",
+            "Benign scores between the thresholds now qualify.",
+            "A lower minimum preserves their eligibility."
+          ],
+          "lesson": "m01-l04"
+        }
+      ]
+    },
+    {
+      "id": "m01-l05",
+      "title": "Workshop · Set backup review priorities",
+      "minutes": 30,
+      "objective": "Compare a model with a criticality rule using explicit costs and independent labels.",
+      "concepts": [
+        "Decision costs",
+        "Selection bias",
+        "Supervision"
+      ],
+      "sources": [
+        "a-ml",
+        "a-clas",
+        "a-sk",
+        "a-over"
+      ],
+      "checks": [
+        {
+          "id": "m01-l05-q1",
+          "prompt": "Two policies each inspect two jobs and find one of two gaps with different penalties. Why does one policy cost less?",
+          "options": [
+            "It inspects fewer jobs",
+            "It misses the less costly gap",
+            "It never inspects usable data"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Both spend two inspection slots.",
+            "The missed tiers incur different penalties.",
+            "Each selects one usable job."
+          ],
+          "lesson": "m01-l05"
+        },
+        {
+          "id": "m01-l05-q2",
+          "prompt": "Which choices improve the next evaluation?",
+          "options": [
+            "Audit some unselected jobs",
+            "Use future drill results as input features",
+            "Replay on later cases"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "This can reveal hidden misses.",
+            "This leaks the target.",
+            "Fresh cases reduce dependence on this sample."
+          ],
+          "lesson": "m01-l05"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m01-q1",
+      "prompt": "A shift report always contains three exact counts and fixed wording. What baseline should a proposed generator beat?",
+      "options": [
+        "A phishing classifier",
+        "A clustering model",
+        "A template populated by code"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "It predicts a different target.",
+        "Similarity is irrelevant to the format.",
+        "It reproduces the specified output directly."
+      ],
+      "lesson": "m01-l01"
+    },
+    {
+      "id": "m01-q2",
+      "prompt": "A simulator awards one point per closed case. Agents skip investigation. What should change first?",
+      "options": [
+        "Increase the closure bonus",
+        "Include missed incidents in the reward calculation",
+        "Remove all feedback"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "This strengthens the shortcut.",
+        "The policy needs feedback on investigative quality.",
+        "The agent then loses its learning signal."
+      ],
+      "lesson": "m01-l02"
+    },
+    {
+      "id": "m01-q3",
+      "prompt": "A network flags every invoice from a new supplier. Which test probes a shortcut?",
+      "options": [
+        "Compare equivalent cases across invoice layouts",
+        "Read the largest weight as a probability",
+        "Repeat one identical invoice"
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": [
+        "Holding other features fixed helps isolate formatting effects.",
+        "Weights have no such guarantee.",
+        "The suspected cue never changes."
+      ],
+      "lesson": "m01-l03"
+    },
+    {
+      "id": "m01-q4",
+      "prompt": "Which two practices protect a final test?",
+      "options": [
+        "Keep each campaign’s near-duplicates together in one partition",
+        "Retune after each test error on the same set",
+        "Choose the threshold on validation data"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "feedback": [
+        "This limits memorization across partitions.",
+        "Repeated tuning uses up the holdout.",
+        "Final outcomes remain unseen during selection."
+      ],
+      "lesson": "m01-l04"
+    },
+    {
+      "id": "m01-q5",
+      "prompt": "Scores are 0.91 benign, 0.80 phishing, 0.60 phishing. At a cutoff of at least 0.80, what happens?",
+      "options": [
+        "One reviewed, two missed",
+        "Two reviewed, one phishing missed",
+        "Two reviewed, no false alarm"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "The tie qualifies too.",
+        "0.91 and 0.80 qualify. The 0.60 case is missed.",
+        "The highest score is benign."
+      ],
+      "lesson": "m01-l04"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Machine learning",
+      "aliases": [
+        "ML"
+      ],
+      "definition": "Fitting patterns from examples to perform a task.",
+      "related": [
+        "Feature",
+        "Inference"
+      ],
+      "lesson": "m01-l01"
+    },
+    {
+      "term": "Generative AI",
+      "aliases": [
+        "GenAI"
+      ],
+      "definition": "Models that compose content from learned patterns.",
+      "related": [
+        "Machine learning"
+      ],
+      "lesson": "m01-l01"
+    },
+    {
+      "term": "Feature",
+      "aliases": [
+        "Input variable"
+      ],
+      "definition": "An input attribute available when making a prediction.",
+      "related": [
+        "Label"
+      ],
+      "lesson": "m01-l02"
+    },
+    {
+      "term": "Label",
+      "aliases": [
+        "Target"
+      ],
+      "definition": "The reference answer attached to a supervised example.",
+      "related": [
+        "Feature"
+      ],
+      "lesson": "m01-l02"
+    },
+    {
+      "term": "Clustering",
+      "aliases": [
+        "Cluster analysis"
+      ],
+      "definition": "Grouping examples by similarity without supplied group labels.",
+      "related": [
+        "Feature"
+      ],
+      "lesson": "m01-l02"
+    },
+    {
+      "term": "Inference",
+      "aliases": [
+        "Model prediction"
+      ],
+      "definition": "Applying a trained model to an input.",
+      "related": [
+        "Machine learning"
+      ],
+      "lesson": "m01-l03"
+    },
+    {
+      "term": "Overfitting",
+      "aliases": [
+        "Overtraining"
+      ],
+      "definition": "Fitting sample-specific details that transfer poorly to new data.",
+      "related": [
+        "Data leakage"
+      ],
+      "lesson": "m01-l04"
+    },
+    {
+      "term": "Data leakage",
+      "aliases": [
+        "Target leakage"
+      ],
+      "definition": "Using unavailable information when fitting or evaluating a predictor.",
+      "related": [
+        "Overfitting"
+      ],
+      "lesson": "m01-l04"
+    }
+  ]
+}

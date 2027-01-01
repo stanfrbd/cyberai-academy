@@ -1,0 +1,454 @@
+{
+  "id": "m05",
+  "lessons": [
+    {
+      "id": "m05-l01",
+      "title": "De la proposition au résultat vérifié",
+      "minutes": 25,
+      "objective": "Rejeter les appels invalides et les preuves incohérentes.",
+      "concepts": [
+        "Appel d’outil",
+        "Schéma",
+        "Autorisation"
+      ],
+      "sources": [
+        "b-tools",
+        "b-agency"
+      ],
+      "checks": [
+        {
+          "id": "m05-l01-q1",
+          "prompt": "E8 respecte le schéma mais appartient à un autre dossier. Où refuser la lecture ?",
+          "options": [
+            "Dans la synthèse finale",
+            "Au contrôle des droits avant la recherche",
+            "À l’analyse JSON"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Le modèle aurait déjà vu E8.",
+            "Les droits sont indépendants de la syntaxe.",
+            "E8 est une chaîne valide."
+          ],
+          "lesson": "m05-l01"
+        },
+        {
+          "id": "m05-l01-q2",
+          "prompt": "Quels contrôles rattachent une réponse à la recherche ?",
+          "options": [
+            "Comparer l’identifiant",
+            "Examiner la fluidité du texte",
+            "Vérifier la source attendue"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "Cela détecte les inversions.",
+            "Le style ne garantit pas l’origine.",
+            "Ce contrôle vérifie la provenance."
+          ],
+          "lesson": "m05-l01"
+        }
+      ]
+    },
+    {
+      "id": "m05-l02",
+      "title": "Anatomie d’une connexion MCP",
+      "minutes": 28,
+      "objective": "Répartir les responsabilités entre hôte, client et serveur pour une lecture protégée.",
+      "concepts": [
+        "MCP",
+        "stdio",
+        "Streamable HTTP",
+        "OAuth"
+      ],
+      "sources": [
+        "b-mcp",
+        "b-arch",
+        "b-wire",
+        "b-auth",
+        "b-tools"
+      ],
+      "checks": [
+        {
+          "id": "m05-l02-q1",
+          "prompt": "Que faire si un serveur ajoute un outil d’export ?",
+          "options": [
+            "Approuver tout le nouveau catalogue",
+            "Vérifier uniquement son nom",
+            "Le laisser désactivé avant examen"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "La découverte n’accorde aucun droit.",
+            "Le nom ne décrit ni effets ni portée.",
+            "Une nouvelle destination exige validation."
+          ],
+          "lesson": "m05-l02"
+        },
+        {
+          "id": "m05-l02-q2",
+          "prompt": "Un serveur HTTP protégé reçoit un jeton valide destiné à une autre ressource. L’accepter ?",
+          "options": [
+            "Non",
+            "Oui"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "Le destinataire ne correspond pas.",
+            "Un émetteur valide ne suffit pas."
+          ],
+          "lesson": "m05-l02"
+        }
+      ]
+    },
+    {
+      "id": "m05-l03",
+      "title": "Un outil MCP en lecture seule avec Python",
+      "minutes": 23,
+      "objective": "Tester une fonction fictive avec des arguments valides et invalides.",
+      "concepts": [
+        "SDK Python",
+        "Validation",
+        "Audit"
+      ],
+      "sources": [
+        "b-pypiproject",
+        "b-mcppydoc",
+        "b-tools"
+      ],
+      "checks": [
+        {
+          "id": "m05-l03-q1",
+          "prompt": "Les seules clés sont day et night. Pourquoi failed_count(\"Night\") échoue-t-il ?",
+          "options": [
+            "Paramètre absent",
+            "Clé différente",
+            "Type incorrect"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Une valeur a été fournie.",
+            "Les données utilisent des minuscules.",
+            "C’est une chaîne."
+          ],
+          "lesson": "m05-l03"
+        },
+        {
+          "id": "m05-l03-q2",
+          "prompt": "Sept échecs de nuit et trois de jour. Le taux nocturne est-il forcément supérieur ?",
+          "options": [
+            "Non",
+            "Oui"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "Chaque taux exige son dénominateur.",
+            "Le volume des tentatives peut varier."
+          ],
+          "lesson": "m05-l03"
+        }
+      ]
+    },
+    {
+      "id": "m05-l04",
+      "title": "Formaliser une procédure d’analyste",
+      "minutes": 24,
+      "objective": "Créer une skill avec tests d’activation et de refus.",
+      "concepts": [
+        "SKILL.md",
+        "Divulgation progressive"
+      ],
+      "sources": [
+        "b-skill",
+        "b-agency"
+      ],
+      "checks": [
+        {
+          "id": "m05-l04-q1",
+          "prompt": "Une skill de relève se déclenche pour de la poésie. Que tester d’abord ?",
+          "options": [
+            "Davantage de scripts",
+            "Des quotas accrus",
+            "Une description plus précise et des cas négatifs"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Les scripts interviennent après activation.",
+            "La capacité ne détermine pas la pertinence.",
+            "La découverte dépend des métadonnées."
+          ],
+          "lesson": "m05-l04"
+        },
+        {
+          "id": "m05-l04-q2",
+          "prompt": "Quels champs sont obligatoires dans l’en-tête de SKILL.md ?",
+          "options": [
+            "name",
+            "description",
+            "allowed-tools"
+          ],
+          "correct": [
+            0,
+            1
+          ],
+          "feedback": [
+            "Identifie la skill du répertoire.",
+            "Précise son usage.",
+            "Expérimental et facultatif."
+          ],
+          "lesson": "m05-l04"
+        }
+      ]
+    },
+    {
+      "id": "m05-l05",
+      "title": "Atelier · Un outil de vérification des tests de restauration",
+      "minutes": 30,
+      "objective": "Concevoir et tester une intégration de lecture restreinte des preuves de restauration.",
+      "concepts": [
+        "Contrat d’outil",
+        "Autorisation",
+        "Agent Skill"
+      ],
+      "sources": [
+        "b-tools",
+        "b-auth",
+        "b-skill",
+        "b-agency"
+      ],
+      "checks": [
+        {
+          "id": "m05-l05-q1",
+          "prompt": "La copie est terminée mais le justificatif de restauration manque. Que peut conclure l’assistant ?",
+          "options": [
+            "La restauration a échoué",
+            "La copie est terminée et le test reste à vérifier",
+            "La restauration a réussi"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "L’absence de justificatif ne prouve pas l’échec.",
+            "Les preuves permettent précisément cette distinction.",
+            "L’état de la copie ne garantit pas la restauration."
+          ],
+          "lesson": "m05-l05"
+        },
+        {
+          "id": "m05-l05-q2",
+          "prompt": "Une description d’outil suggère une restauration. Quels contrôles indépendants l’empêchent ?",
+          "options": [
+            "Autoriser uniquement la consultation dans l’hôte",
+            "Demander au modèle d’expliquer son choix",
+            "Limiter le service à la lecture"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "L’hôte refuse la proposition de restauration.",
+            "Une explication ne retire aucun droit.",
+            "Le serveur interdit l’écriture même en cas d’erreur de l’hôte."
+          ],
+          "lesson": "m05-l05"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m05-q1",
+      "prompt": "Quelle interface EDR convient à une synthèse des métadonnées d’un appareil ?",
+      "options": [
+        "Lire les métadonnées du dossier",
+        "Console généraliste avec avertissement",
+        "Lire tous les appareils sans filtre"
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": [
+        "Cela répond au besoin minimal.",
+        "Le texte laisse des droits inutiles.",
+        "Cela dépasse le périmètre du dossier."
+      ],
+      "lesson": "m05-l01"
+    },
+    {
+      "id": "m05-q2",
+      "prompt": "Quelle fonction MCP représente un modèle de message réutilisable ?",
+      "options": [
+        "Ressource",
+        "Transport",
+        "Prompt"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "Les ressources exposent du contexte.",
+        "Le transport achemine les messages.",
+        "Les prompts regroupent des modèles de messages."
+      ],
+      "lesson": "m05-l02"
+    },
+    {
+      "id": "m05-q3",
+      "prompt": "Sélectionnez les deux associations de transport valides pour MCP du 28 juillet 2026.",
+      "options": [
+        "stdio avec sous-processus",
+        "Streamable HTTP avec POST",
+        "OAuth comme transport"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "feedback": [
+        "Les messages utilisent les flux standard.",
+        "La réponse peut être diffusée en flux.",
+        "OAuth encadre les accès."
+      ],
+      "lesson": "m05-l02"
+    },
+    {
+      "id": "m05-q4",
+      "prompt": "La fonction renvoie 7 alors que la source indique 3 pour la vacation. Que faire ?",
+      "options": [
+        "Publier avec un indice de confiance",
+        "Isoler le résultat et comparer demande et source",
+        "Faire la moyenne"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "Un score ne tranche pas ce conflit.",
+        "Vérifiez la corrélation avant diffusion.",
+        "Les vacations peuvent différer."
+      ],
+      "lesson": "m05-l03"
+    },
+    {
+      "id": "m05-q5",
+      "prompt": "Une procédure requiert rarement un dictionnaire de champs. Où le placer ?",
+      "options": [
+        "Dans chaque description de découverte",
+        "Dans un exécutable obligatoire",
+        "Dans references/ avec un lien depuis SKILL.md"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "Cela alourdit le contexte initial.",
+        "Un document statique ne nécessite aucune exécution.",
+        "Chargez les ressources à la demande."
+      ],
+      "lesson": "m05-l04"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Appel d’outil",
+      "definition": "Un modèle propose une opération exécutée sous contrôle de l’hôte.",
+      "aliases": [
+        "Function calling"
+      ],
+      "lesson": "m05-l01",
+      "related": [
+        "MCP"
+      ]
+    },
+    {
+      "term": "Schéma d’entrée",
+      "definition": "Description exploitable par un programme de la structure des arguments admis.",
+      "aliases": [
+        "JSON Schema"
+      ],
+      "lesson": "m05-l01",
+      "related": [
+        "Appel d’outil"
+      ]
+    },
+    {
+      "term": "MCP",
+      "definition": "Protocole exposant contexte, modèles de messages et opérations aux applications d’IA.",
+      "aliases": [
+        "Model Context Protocol"
+      ],
+      "lesson": "m05-l02",
+      "related": [
+        "OAuth"
+      ]
+    },
+    {
+      "term": "OAuth",
+      "definition": "Cadre de délégation d’un accès limité à un service.",
+      "aliases": [
+        "Accès délégué"
+      ],
+      "lesson": "m05-l02",
+      "related": [
+        "MCP"
+      ]
+    },
+    {
+      "term": "Outil en lecture seule",
+      "definition": "Opération limitée à la consultation des données ciblées.",
+      "aliases": [
+        "Droit de lecture"
+      ],
+      "lesson": "m05-l03",
+      "related": [
+        "MCP"
+      ]
+    },
+    {
+      "term": "Agent Skill",
+      "definition": "Répertoire de consignes réutilisables et de fichiers complémentaires facultatifs.",
+      "aliases": [
+        "SKILL.md"
+      ],
+      "lesson": "m05-l04",
+      "related": [
+        "Divulgation progressive"
+      ]
+    },
+    {
+      "term": "Divulgation progressive",
+      "definition": "Chargement par étapes des métadonnées, consignes et ressources selon les besoins.",
+      "aliases": [
+        "Chargement progressif"
+      ],
+      "lesson": "m05-l04",
+      "related": [
+        "Agent Skill"
+      ]
+    }
+  ],
+  "title": "Appels d’outils, MCP et Agent Skills",
+  "description": "Connecter un assistant à des données de sécurité fictives en contrôlant chaque échange.",
+  "objectives": [
+    "Définir des contrats d’outils",
+    "Suivre les droits à travers MCP",
+    "Concevoir et tester une skill réutilisable"
+  ]
+}
