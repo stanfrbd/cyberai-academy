@@ -9,6 +9,8 @@
   "scripts": {
     "build": "node scripts/build.ts",
     "dev": "node scripts/dev.ts",
+    "pages": "npm run build && node scripts/pages-snapshot.ts --write",
+    "pages:check": "node scripts/pages-snapshot.ts",
     "preview": "node scripts/serve.ts",
     "validate": "node scripts/validate.ts",
     "translations": "npm run validate",

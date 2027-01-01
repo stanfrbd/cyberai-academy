@@ -11,3 +11,7 @@ Use Node 24 native TypeScript and a small static generator. The site has one sha
 - Keep topic-specific source notes in a.md, b.md and c.md. Deduplicate identical URLs in the final bibliography. Preserve coverage through source IDs. Common stable metadata such as level, objective ID, prerequisites and review date is inherited or derived.
 - Use standard native inputs and submit-time module feedback. Do not gate material on scores. Derive awards from saved attempts and completion. Store no free-form learner responses or sensitive case data.
 - Use pull request review for publication because substantial generated material requires human review. Keep main as the deployment branch. The integration can push commits but could not activate Pages.
+
+## Pages branch deployment
+
+The owner enabled main /docs and authorized direct merge after an independent agent review of PR #1. Publish the exact HTML, assets, export, notices and .nojekyll from the validated build. Keep the existing guides and project records. The Academy CI job checks for stale output. GitHub's built-in branch publisher is the sole deployment mechanism. This avoids competing releases and removes write and OIDC permissions from the project workflow.

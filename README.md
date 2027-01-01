@@ -36,7 +36,7 @@ Local tests prefer installed /usr/bin/chromium. Linux CI installs Chromium and s
 
 ## Publish and reuse
 
-`npm run build` generates dist/ for the /cyberai-academy/ prefix. The default Pages workflow verifies PRs and deploys main after review and merge. See [maintenance](docs/maintenance.md) for activation, verification and alternative hosts. The generated curriculum.json contains both languages, Markdown bodies, quiz data and references. No database or proprietary service is required.
+`npm run build` generates dist/ for the /cyberai-academy/ prefix. Run `npm run pages` to refresh the checked-in site. CI verifies it against a fresh build. GitHub Pages publishes `main` from `/docs` after merge. See [maintenance](docs/maintenance.md) for activation, verification and alternative hosts. The generated curriculum.json contains both languages, Markdown bodies, quiz data and references. No database or proprietary service is required.
 
 - [Architecture, scoring and state](docs/architecture.md)
 - [Content guide](docs/content-authoring.md) and [translation workflow](docs/translation-guide.md)

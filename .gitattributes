@@ -1,0 +1,10 @@
+# The Pages branch source is a reproducible snapshot. Review its inputs in content/, scripts/, src/ and public/.
+docs/assets/** linguist-generated=true
+docs/en/** linguist-generated=true
+docs/fr/** linguist-generated=true
+docs/labs/** linguist-generated=true
+docs/*.json linguist-generated=true
+docs/*.svg linguist-generated=true
+docs/*.txt linguist-generated=true
+docs/sitemap.xml linguist-generated=true
+docs/index.html linguist-generated=true
