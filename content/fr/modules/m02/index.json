@@ -1,0 +1,429 @@
+{
+  "id": "m02",
+  "title": "LLM, Transformers et inférence",
+  "description": "Suivez une ligne de journal du découpage au décodage. Comparez échantillonnage, budgets de calcul et contraintes de déploiement.",
+  "objectives": [
+    "Expliquer comment un modèle de langage produit une erreur plausible.",
+    "Choisir une configuration d’inférence selon des contraintes mesurables."
+  ],
+  "lessons": [
+    {
+      "id": "m02-l01",
+      "title": "Quelle quantité de preuves peut-on inclure ?",
+      "minutes": 22,
+      "objective": "Répartir le contexte entre preuves, surcoûts et sortie pour texte et images.",
+      "concepts": [
+        "Jetons",
+        "Plongements",
+        "Multimodalité"
+      ],
+      "sources": [
+        "a-tok",
+        "a-oac",
+        "a-gem",
+        "a-hf"
+      ],
+      "checks": [
+        {
+          "id": "m02-l01-q1",
+          "prompt": "Une fenêtre commune de 2 048 jetons en réserve 500 à la sortie et 148 aux marqueurs. Quel budget reste pour l’entrée ?",
+          "options": [
+            "1 548",
+            "1 900",
+            "1 400"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Les marqueurs manquent au calcul.",
+            "La réponse est oubliée.",
+            "Il faut soustraire les deux réserves."
+          ],
+          "lesson": "m02-l01"
+        },
+        {
+          "id": "m02-l01-q2",
+          "prompt": "Le décompte d’une note est exact. Quels ajouts peuvent modifier la longueur de l’entrée sérialisée du modèle ?",
+          "options": [
+            "Une capture jointe et envoyée au modèle",
+            "Des identifiants ajoutés à la note",
+            "Une étiquette d’audit locale jamais envoyée avec la requête"
+          ],
+          "correct": [
+            0,
+            1
+          ],
+          "feedback": [
+            "Les médias peuvent suivre un décompte spécifique.",
+            "Leurs fragments occupent aussi le contexte.",
+            "Le modèle reçoit la même séquence."
+          ],
+          "lesson": "m02-l01"
+        }
+      ]
+    },
+    {
+      "id": "m02-l02",
+      "title": "De l’entraînement au jeton suivant",
+      "minutes": 24,
+      "objective": "Décrire une étape de décodage et distinguer démonstrations et apprentissage des préférences.",
+      "concepts": [
+        "Transformer",
+        "Attention",
+        "RLHF"
+      ],
+      "sources": [
+        "a-attention",
+        "a-hf",
+        "a-preference",
+        "a-dpo",
+        "a-cache"
+      ],
+      "checks": [
+        {
+          "id": "m02-l02-q1",
+          "prompt": "Un modèle apprend à partir de réponses types rédigées par des analystes. De quelle étape s’agit-il ?",
+          "options": [
+            "Regroupement non supervisé",
+            "Ajustement sur instructions",
+            "Classement par préférences"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Les réponses attendues sont fournies.",
+            "Les démonstrations indiquent comment répondre.",
+            "Les exemples ne comparent pas de réponses."
+          ],
+          "lesson": "m02-l02"
+        },
+        {
+          "id": "m02-l02-q2",
+          "prompt": "Pourquoi masquer les positions suivantes lors de l’apprentissage causal ?",
+          "options": [
+            "Pour cacher la cible future à la position qui prédit",
+            "Pour filtrer les champs privés",
+            "Pour garantir l’exactitude"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "Cela reproduit l’information disponible à la génération.",
+            "Le masque agit sur la position indépendamment de la sensibilité.",
+            "La causalité n’impose aucune vérification des preuves."
+          ],
+          "lesson": "m02-l02"
+        }
+      ]
+    },
+    {
+      "id": "m02-l03",
+      "title": "Quand le mot probable est faux",
+      "minutes": 23,
+      "objective": "Calculer une sélection top-p et distinguer vraisemblance et preuve.",
+      "concepts": [
+        "Température",
+        "Top-p",
+        "Hallucination"
+      ],
+      "sources": [
+        "a-gen",
+        "a-hallu"
+      ],
+      "checks": [
+        {
+          "id": "m02-l03-q1",
+          "prompt": "Les probabilités triées valent 0,6, 0,25 et 0,15. Combien restent avec le seul top-p à 0,81 ?",
+          "options": [
+            "Une",
+            "Deux",
+            "Trois"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "0,6 reste insuffisant.",
+            "Les deux premières atteignent 0,85.",
+            "Le seuil est déjà atteint avant."
+          ],
+          "lesson": "m02-l03"
+        },
+        {
+          "id": "m02-l03-q2",
+          "prompt": "Un modèle glouton décrit toujours une demande de réinitialisation comme réalisée. Quelle qualité fait défaut ?",
+          "options": [
+            "Justification par les preuves",
+            "Répétabilité sur ce cas",
+            "Capacité à écrire une phrase grammaticale"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "L’exécution reste inconnue selon la trace.",
+            "Il répète la même erreur.",
+            "Une affirmation fausse peut être grammaticale."
+          ],
+          "lesson": "m02-l03"
+        }
+      ]
+    },
+    {
+      "id": "m02-l04",
+      "title": "Choisir un budget d’inférence",
+      "minutes": 25,
+      "objective": "Comparer latence, débit, caches et modalités d’accès pour une file.",
+      "concepts": [
+        "Cache KV",
+        "Latence",
+        "Poids ouverts"
+      ],
+      "sources": [
+        "a-cache",
+        "a-oaca",
+        "a-oar",
+        "a-nvidia",
+        "a-osi"
+      ],
+      "checks": [
+        {
+          "id": "m02-l04-q1",
+          "prompt": "Quel mécanisme évite de recalculer les clés d’attention à mesure que la réponse s’allonge ?",
+          "options": [
+            "Filtrage top-p",
+            "Ajustement par préférences",
+            "Cache KV"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Il sélectionne des candidats.",
+            "Il modifie le comportement appris à l’entraînement.",
+            "Il mémorise les clés et valeurs précédentes."
+          ],
+          "lesson": "m02-l04"
+        },
+        {
+          "id": "m02-l04-q2",
+          "prompt": "Quelles vérifications précèdent le déploiement de poids téléchargés ?",
+          "options": [
+            "Examiner la licence",
+            "Étudier les journaux et outils connectés",
+            "Déduire la conformité OSI de la disponibilité du fichier"
+          ],
+          "correct": [
+            0,
+            1
+          ],
+          "feedback": [
+            "Le téléchargement seul n’autorise pas tous les usages.",
+            "Les données peuvent quitter un moteur local.",
+            "La définition comprend d’autres libertés et éléments."
+          ],
+          "lesson": "m02-l04"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m02-q1",
+      "prompt": "Deux fournisseurs comptent différemment la même alerte. Comment comparer les budgets ?",
+      "options": [
+        "Employer un ratio unique fondé sur les mots anglais",
+        "Compter chaque requête sérialisée avec le tokenizer et les règles média cibles",
+        "Prendre le plus grand identifiant"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "Les identifiants peuvent invalider cette approximation.",
+        "Cela tient compte des représentations différentes.",
+        "Les indices du vocabulaire ne donnent pas le décompte."
+      ],
+      "lesson": "m02-l01"
+    },
+    {
+      "id": "m02-q2",
+      "prompt": "Un évaluateur préfère les suppositions affirmatives. Quel risque subsiste après l’ajustement ?",
+      "options": [
+        "Le masque causal cesse de fonctionner",
+        "Seules les phrases exactes de l’évaluateur sont possibles",
+        "Le modèle risque de deviner en l’absence de preuves"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "La préférence ne modifie pas nécessairement le masque.",
+        "Le modèle continue à générer des suites.",
+        "Le retour favorise l’assurance au détriment des preuves."
+      ],
+      "lesson": "m02-l02"
+    },
+    {
+      "id": "m02-q3",
+      "prompt": "Une demande de maintenance ne précise aucun résultat. Quels éléments inclure dans le brouillon ?",
+      "options": [
+        "Demande enregistrée avec sa source",
+        "Probablement terminée selon la probabilité élevée du modèle",
+        "Résultat inconnu en attente de vérification"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "feedback": [
+        "La trace le confirme.",
+        "La probabilité des jetons n’établit pas l’exécution.",
+        "Cela rend visible la lacune."
+      ],
+      "lesson": "m02-l03"
+    },
+    {
+      "id": "m02-q4",
+      "prompt": "Premier jeton en 2 secondes, puis 60 jetons à 15 par seconde. Quelle durée totale ?",
+      "options": [
+        "4 secondes",
+        "6 secondes",
+        "17 secondes"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "Cela ne couvre que les jetons suivants.",
+        "Ajoutez 2 à 60 divisé par 15.",
+        "Le débit ne représente pas une durée."
+      ],
+      "lesson": "m02-l04"
+    },
+    {
+      "id": "m02-q5",
+      "prompt": "Un lot nocturne partage un préfixe de règles stable. Quel gain mesurer ?",
+      "options": [
+        "Réduction du temps de traitement de l’entrée grâce au cache admissible",
+        "Accord automatique de toutes les réponses",
+        "Séparation garantie des accès"
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": [
+        "Des préfixes identiques peuvent réutiliser des calculs.",
+        "Les requêtes contiennent des preuves différentes.",
+        "Le cloisonnement exige une vérification distincte."
+      ],
+      "lesson": "m02-l04"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Jeton",
+      "aliases": [
+        "Token"
+      ],
+      "definition": "Unité du vocabulaire d’entrée ou de sortie d’un modèle.",
+      "related": [
+        "Fenêtre de contexte"
+      ],
+      "lesson": "m02-l01"
+    },
+    {
+      "term": "Fenêtre de contexte",
+      "aliases": [
+        "Context window"
+      ],
+      "definition": "Limite de la séquence qu’un modèle peut traiter en même temps.",
+      "related": [
+        "Jeton"
+      ],
+      "lesson": "m02-l01"
+    },
+    {
+      "term": "Plongement",
+      "aliases": [
+        "Embedding",
+        "Représentation vectorielle"
+      ],
+      "definition": "Représentation numérique apprise d’un élément comme un jeton ou un passage.",
+      "related": [
+        "Jeton"
+      ],
+      "lesson": "m02-l01"
+    },
+    {
+      "term": "Attention",
+      "aliases": [
+        "Auto-attention"
+      ],
+      "definition": "Mécanisme combinant les informations de différentes positions selon des scores de correspondance appris.",
+      "related": [
+        "Plongement"
+      ],
+      "lesson": "m02-l02"
+    },
+    {
+      "term": "RLHF",
+      "aliases": [
+        "Apprentissage par renforcement à partir de retours humains"
+      ],
+      "definition": "Utilisation d’avis humains pour guider l’apprentissage par renforcement, souvent via un modèle de récompense.",
+      "related": [
+        "Inférence"
+      ],
+      "lesson": "m02-l02"
+    },
+    {
+      "term": "Température",
+      "aliases": [
+        "Temperature"
+      ],
+      "definition": "Réglage qui modifie l’échelle des scores avant tirage.",
+      "related": [
+        "Top-p"
+      ],
+      "lesson": "m02-l03"
+    },
+    {
+      "term": "Top-p",
+      "aliases": [
+        "Échantillonnage par noyau"
+      ],
+      "definition": "Limitation du tirage aux premiers candidats atteignant une masse de probabilité choisie.",
+      "related": [
+        "Température"
+      ],
+      "lesson": "m02-l03"
+    },
+    {
+      "term": "Hallucination",
+      "aliases": [
+        "Fabulation"
+      ],
+      "definition": "Affirmation générée fausse ou sans fondement dans le contexte de la tâche.",
+      "related": [
+        "Inférence"
+      ],
+      "lesson": "m02-l03"
+    },
+    {
+      "term": "Cache KV",
+      "aliases": [
+        "KV cache",
+        "Cache clés-valeurs"
+      ],
+      "definition": "Clés et valeurs d’attention mémorisées et réutilisées au décodage.",
+      "related": [
+        "Attention"
+      ],
+      "lesson": "m02-l04"
+    }
+  ]
+}

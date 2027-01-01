@@ -1,0 +1,386 @@
+{
+  "id": "m10",
+  "title": "L’IA pour les CSIRT, les CERT et l’investigation numérique",
+  "description": "Reconstituez un incident à partir de traces contradictoires et justifiez chaque phrase d’une note de relève. Séparez originaux, copies de travail et brouillons produits par l’IA.",
+  "objectives": [
+    "Préserver le contexte et l’intégrité des preuves pendant l’analyse.",
+    "Lever ou signaler les incertitudes avant de préconiser une action."
+  ],
+  "lessons": [
+    {
+      "id": "m10-l01",
+      "title": "D’une pièce à un extrait de travail",
+      "minutes": 23,
+      "objective": "Concevoir une transmission traçable qui préserve les originaux de tout accès du modèle.",
+      "concepts": [
+        "DFIR",
+        "chaîne de conservation",
+        "copie de travail"
+      ],
+      "sources": [
+        "c-custody",
+        "c-forensic",
+        "c-artifacts",
+        "c-logging"
+      ],
+      "checks": [
+        {
+          "id": "m10-l01-q1",
+          "lesson": "m10-l01",
+          "prompt": "L’empreinte de W8 correspond à la référence fiable de E8. Que peut conclure S ?",
+          "options": [
+            "L’horloge du capteur était exacte.",
+            "Le contrôle étaye l’intégrité de la copie.",
+            "L’export contient tous les événements."
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Une comparaison d’octets ne contrôle pas l’horloge.",
+            "Il compare le contenu à une référence.",
+            "L’exhaustivité exige une autre vérification."
+          ]
+        },
+        {
+          "id": "m10-l01-q2",
+          "lesson": "m10-l01",
+          "prompt": "Quels détails aident à interpréter un résultat d’artefact vide ?",
+          "options": [
+            "Erreurs de collecte",
+            "Longueur du brouillon",
+            "Versions de la définition et du client"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "Un échec peut masquer des traces.",
+            "Elle ne teste pas la collecte.",
+            "La compatibilité influe sur l’interprétation."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m10-l02",
+      "title": "Reconstituer une chronologie sans inventer d’ordre",
+      "minutes": 26,
+      "objective": "Normaliser les horodatages et reconnaître quand l’incertitude empêche d’établir l’ordre.",
+      "concepts": [
+        "UTC",
+        "décalage d’horloge",
+        "heure de l’événement"
+      ],
+      "sources": [
+        "c-plaso",
+        "c-forensic",
+        "c-custody"
+      ],
+      "checks": [
+        {
+          "id": "m10-l02-q1",
+          "lesson": "m10-l02",
+          "prompt": "Que fait to_utc avec 2026-04-04T10:00:04 ?",
+          "options": [
+            "Déclenche une erreur",
+            "Utilise l’heure locale",
+            "Renvoie 08 h UTC"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "Il manque le décalage.",
+            "Le contrôle explicite l’empêche.",
+            "Aucun +02:00 n’est fourni."
+          ]
+        },
+        {
+          "id": "m10-l02-q2",
+          "lesson": "m10-l02",
+          "prompt": "Que signifie le chevauchement des intervalles de S1 et F7 ?",
+          "options": [
+            "Les événements ont été simultanés.",
+            "S1 a provoqué F7.",
+            "Ces heures seules ne suffisent pas à établir l’ordre."
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Plusieurs ordres restent possibles.",
+            "Les heures ne prouvent aucun lien.",
+            "Chaque événement peut avoir précédé l’autre."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m10-l03",
+      "title": "Examiner un résumé convaincant",
+      "minutes": 26,
+      "objective": "Classer les affirmations en observations, déductions, contradictions ou propos sans fondement.",
+      "concepts": [
+        "corrélation",
+        "hypothèse",
+        "contradiction"
+      ],
+      "sources": [
+        "c-forensic",
+        "c-custody",
+        "c-ragas"
+      ],
+      "checks": [
+        {
+          "id": "m10-l03-q1",
+          "lesson": "m10-l03",
+          "prompt": "Comment classer « G5 montre un transfert réussi » ?",
+          "options": [
+            "Observation",
+            "Contradiction",
+            "Déduction vérifiée"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "La destination seule ne prouve aucun succès.",
+            "La requête citée a été refusée.",
+            "Le verbe inverse le résultat."
+          ]
+        },
+        {
+          "id": "m10-l03-q2",
+          "lesson": "m10-l03",
+          "prompt": "Et si S1 et F7 utilisent des numérotations de session indépendantes ?",
+          "options": [
+            "Chercher une correspondance fiable",
+            "En déduire deux personnes distinctes",
+            "Rapprocher les heures les plus proches"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "Les identifiants ne sont pas directement comparables.",
+            "Aucun référentiel ne suffit à identifier une personne.",
+            "La proximité seule ne prouve pas la session."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m10-l04",
+      "title": "Un rapport au service de la décision",
+      "minutes": 21,
+      "objective": "Distinguer conseil de l’analyste, confinement autorisé et communication.",
+      "concepts": [
+        "procédure",
+        "confinement",
+        "escalade"
+      ],
+      "sources": [
+        "c-ir",
+        "c-logging",
+        "c-security"
+      ],
+      "checks": [
+        {
+          "id": "m10-l04-q1",
+          "lesson": "m10-l04",
+          "prompt": "P3 exige une escalade pour les actifs critiques. La criticité est inconnue. Que proposer ?",
+          "options": [
+            "Criticité confirmée",
+            "Clôturer le dossier",
+            "Vérifier la criticité et signaler la lacune"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "L’exercice ne fournit pas ce fait.",
+            "Le périmètre incertain exige un examen.",
+            "La condition prévue reste explicite."
+          ]
+        },
+        {
+          "id": "m10-l04-q2",
+          "lesson": "m10-l04",
+          "prompt": "Qui peut approuver l’isolement dans cet exemple ?",
+          "options": [
+            "Le modèle qui consulte P3",
+            "Le responsable d’incident désigné"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Lire la procédure ne donne aucun pouvoir.",
+            "Cette décision lui est explicitement attribuée."
+          ]
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m10-q1",
+      "lesson": "m10-l01",
+      "prompt": "L’empreinte de D8 diffère après expurgation. Que consigner ?",
+      "options": [
+        "Remplacer l’empreinte de E8",
+        "Conclure à une altération malveillante",
+        "Conserver les deux empreintes et la transformation"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "Cela détruirait la référence initiale.",
+        "L’expurgation modifie volontairement les octets.",
+        "L’extrait doit avoir sa propre traçabilité."
+      ]
+    },
+    {
+      "id": "m10-q2",
+      "lesson": "m10-l02",
+      "prompt": "Un collecteur reçoit une trace à 08 h 03. Cela date-t-il la connexion ?",
+      "options": [
+        "Non, vérifiez l’horloge de l’événement séparément.",
+        "Oui, l’heure la plus précise prime."
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": [
+        "La réception peut être tardive.",
+        "La précision ne désigne pas le bon événement."
+      ]
+    },
+    {
+      "id": "m10-q3",
+      "lesson": "m10-l03",
+      "prompt": "Quelles affirmations résistent à l’examen de G5 refus et G6 flux indisponible ?",
+      "options": [
+        "Tous les canaux sont bloqués",
+        "Une requête a été refusée",
+        "La visibilité était limitée"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "feedback": [
+        "Une seule passerelle est couverte.",
+        "G5 l’étaye directement.",
+        "G6 indique une lacune de couverture."
+      ]
+    },
+    {
+      "id": "m10-q4",
+      "lesson": "m10-l03",
+      "prompt": "Deux notes générées répètent la même affirmation de S1. Combien de traces indépendantes l’étayent ?",
+      "options": [
+        "Trois",
+        "Une",
+        "Deux"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "Les notes sont dérivées.",
+        "Les deux renvoient à S1.",
+        "Deux générations n’ajoutent aucune observation."
+      ]
+    },
+    {
+      "id": "m10-q5",
+      "lesson": "m10-l04",
+      "prompt": "Un brouillon exact contient des identifiants de compte à diffusion restreinte. Que faire ?",
+      "options": [
+        "L’envoyer car les faits sont vérifiés",
+        "Laisser le modèle choisir les destinataires",
+        "Minimiser et obtenir une validation adaptée au public"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "L’exactitude ne vaut pas autorisation.",
+        "Ce choix relève de la politique de diffusion.",
+        "Le contenu et les droits des destinataires comptent."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "lesson": "m10-l01",
+      "term": "DFIR",
+      "definition": "Examen des traces numériques au service de la réponse aux incidents.",
+      "aliases": [
+        "digital forensics and incident response"
+      ],
+      "related": [
+        "Chaîne de conservation"
+      ]
+    },
+    {
+      "lesson": "m10-l01",
+      "term": "Chaîne de conservation",
+      "definition": "Historique traçable de la détention et de la manipulation des pièces.",
+      "aliases": [
+        "custody log"
+      ],
+      "related": [
+        "DFIR"
+      ]
+    },
+    {
+      "lesson": "m10-l02",
+      "term": "Décalage d’horloge",
+      "definition": "Dans cet exercice, écart entre les heures indiquées au même instant.",
+      "aliases": [
+        "clock offset"
+      ],
+      "related": [
+        "Heure de l’événement"
+      ]
+    },
+    {
+      "lesson": "m10-l02",
+      "term": "Heure de l’événement",
+      "definition": "Heure attribuée au fait, distincte de sa réception.",
+      "aliases": [
+        "event timestamp"
+      ],
+      "related": [
+        "Décalage d’horloge"
+      ]
+    },
+    {
+      "lesson": "m10-l03",
+      "term": "Corrélation",
+      "definition": "Rapprochement d’observations par attributs communs en examinant les autres explications.",
+      "aliases": [
+        "event correlation"
+      ],
+      "related": [
+        "DFIR"
+      ]
+    },
+    {
+      "lesson": "m10-l04",
+      "term": "Procédure d’intervention",
+      "definition": "Étapes et pouvoirs de décision approuvés pour une catégorie d’incidents.",
+      "aliases": [
+        "response procedure"
+      ],
+      "related": [
+        "DFIR"
+      ]
+    }
+  ]
+}

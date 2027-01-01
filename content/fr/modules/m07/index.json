@@ -1,0 +1,435 @@
+{
+  "id": "m07",
+  "lessons": [
+    {
+      "id": "m07-l01",
+      "title": "Choisir un modèle sous contraintes de données",
+      "minutes": 21,
+      "objective": "Justifier le déploiement par les fiches de modèles et les flux de données.",
+      "concepts": [
+        "Poids ouverts",
+        "Fiche de modèle",
+        "Souveraineté"
+      ],
+      "sources": [
+        "b-qwen",
+        "b-q35",
+        "b-modelcard",
+        "b-ollama"
+      ],
+      "checks": [
+        {
+          "id": "m07-l01-q1",
+          "prompt": "Un modèle local transfère ses recherches au cloud. Le traitement est-il entièrement local ?",
+          "options": [
+            "Oui",
+            "Non"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Le trafic des outils déplace aussi des données.",
+            "Cartographiez chaque destination externe."
+          ],
+          "lesson": "m07-l01"
+        },
+        {
+          "id": "m07-l01-q2",
+          "prompt": "Que vérifier pour une nouvelle variante ?",
+          "options": [
+            "Licence et révision précises",
+            "Uniquement le nom de famille",
+            "Prise en charge de l’architecture"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "Les droits varient selon les artefacts.",
+            "Le nom ne prouve pas la compatibilité.",
+            "Couches et modalités peuvent varier."
+          ],
+          "lesson": "m07-l01"
+        }
+      ]
+    },
+    {
+      "id": "m07-l02",
+      "title": "Estimer la mémoire des poids et du contexte",
+      "minutes": 30,
+      "objective": "Calculer un minimum de mémoire et tester les hypothèses de cache et de concurrence.",
+      "concepts": [
+        "VRAM",
+        "Quantification",
+        "GGUF",
+        "Cache KV"
+      ],
+      "sources": [
+        "b-quant",
+        "b-quantconcept",
+        "b-memory",
+        "b-vadd",
+        "b-nvidia",
+        "b-nvidiatypes",
+        "b-llserver",
+        "b-safe"
+      ],
+      "checks": [
+        {
+          "id": "m07-l02-q1",
+          "prompt": "Quelle mémoire pour les seuls poids de 12 milliards de paramètres uniformes à quatre bits ?",
+          "options": [
+            "48 Go",
+            "12 Go",
+            "6 Go"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Cela confond bits et octets.",
+            "Cela correspond à huit bits par poids.",
+            "Multipliez par quatre et divisez par huit."
+          ],
+          "lesson": "m07-l02"
+        },
+        {
+          "id": "m07-l02-q2",
+          "prompt": "À attention complète et séquences indépendantes, on double longueur et nombre de séquences. Quel effet sur le cache KV estimé ?",
+          "options": [
+            "Quatre fois plus",
+            "Deux fois plus",
+            "Inchangé"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "Les deux facteurs se multiplient.",
+            "Cela compte un seul changement.",
+            "Les poids restent fixes mais le cache croît."
+          ],
+          "lesson": "m07-l02"
+        }
+      ]
+    },
+    {
+      "id": "m07-l03",
+      "title": "Comparer coûts et vitesse des moteurs",
+      "minutes": 25,
+      "objective": "Calculer débit de décodage et coût par rapport accepté.",
+      "concepts": [
+        "Débit",
+        "Latence",
+        "Moteur"
+      ],
+      "sources": [
+        "b-llama",
+        "b-llserver",
+        "b-ollama",
+        "b-olapi",
+        "b-lmrepo",
+        "b-vlrepo",
+        "b-stratarepo",
+        "b-ollamaapi"
+      ],
+      "checks": [
+        {
+          "id": "m07-l03-q1",
+          "prompt": "100 tokens sont générés en cinq secondes après cinq secondes de chargement. Quel débit de décodage ?",
+          "options": [
+            "10 tokens/s",
+            "20 tokens/s",
+            "50 tokens/s"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Cela inclut le chargement.",
+            "Le décodage exclut ici le chargement.",
+            "Divisez 100 par cinq."
+          ],
+          "lesson": "m07-l03"
+        },
+        {
+          "id": "m07-l03-q2",
+          "prompt": "Un serveur local accepte une requête au format OpenAI. Que sait-on ?",
+          "options": [
+            "L’authentification fonctionne",
+            "Tous les outils fonctionnent",
+            "Cette forme de requête est acceptée"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "La clé peut être ignorée.",
+            "Chaque fonction doit être testée.",
+            "Seul le comportement testé est démontré."
+          ],
+          "lesson": "m07-l03"
+        }
+      ]
+    },
+    {
+      "id": "m07-l04",
+      "title": "Encadrer une extraction locale",
+      "minutes": 22,
+      "objective": "Valider une réponse locale et restreindre le service.",
+      "concepts": [
+        "Qwen",
+        "Ollama",
+        "Boucle locale"
+      ],
+      "sources": [
+        "b-olcli",
+        "b-ollamaq",
+        "b-ollama",
+        "b-ollamaapi",
+        "b-qwen",
+        "b-agency"
+      ],
+      "checks": [
+        {
+          "id": "m07-l04-q1",
+          "prompt": "Quels contrôles limitent le périmètre de l’atelier ?",
+          "options": [
+            "Écoute sur la boucle locale",
+            "Désactiver le repli distant",
+            "Donner un shell au modèle"
+          ],
+          "correct": [
+            0,
+            1
+          ],
+          "feedback": [
+            "Cela limite l’exposition distante.",
+            "Cela ferme une voie de sortie.",
+            "Cela élargit les droits d’exécution."
+          ],
+          "lesson": "m07-l04"
+        },
+        {
+          "id": "m07-l04-q2",
+          "prompt": "La réponse est « LAB7 compromis ». Le contrat exige seulement un identifiant. Accepter ?",
+          "options": [
+            "Oui",
+            "Non"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Une correspondance partielle masque des ajouts.",
+            "Rejetez texte supplémentaire et déduction injustifiée."
+          ],
+          "lesson": "m07-l04"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m07-q1",
+      "prompt": "Un mélange d’experts active une partie des poids. Que faut-il prévoir ?",
+      "options": [
+        "Stocker les seuls poids actifs",
+        "Aucun cache",
+        "L’accès aux autres experts aussi"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "D’autres experts peuvent être sélectionnés.",
+        "Le choix des experts ne supprime pas le coût de l’attention.",
+        "Calcul actif et poids accessibles sont distincts."
+      ],
+      "lesson": "m07-l01"
+    },
+    {
+      "id": "m07-q2",
+      "prompt": "Un artefact de 4 Go semble tenir dans 4 Go de VRAM libre. Quelle suite ?",
+      "options": [
+        "Garantir le contexte maximal",
+        "Prévoir tampons et cache KV puis tester le pic",
+        "Compter deux fois la RAM"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "Le cache exige aussi de la place.",
+        "La taille du fichier ne prédit pas toutes les allocations.",
+        "La mémoire partagée ne se compte pas deux fois."
+      ],
+      "lesson": "m07-l02"
+    },
+    {
+      "id": "m07-q3",
+      "prompt": "Deux quantifications tiennent en mémoire. Comment tester le compromis ?",
+      "options": [
+        "Rejouer les mêmes cas d’extraction et de synthèse",
+        "Choisir immédiatement le moins de bits",
+        "Se fier uniquement au GGUF"
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": [
+        "Comparez erreurs et ressources ensemble.",
+        "La qualité peut varier.",
+        "Un conteneur ne garantit pas la qualité."
+      ],
+      "lesson": "m07-l02"
+    },
+    {
+      "id": "m07-q4",
+      "prompt": "Un essai coûte 12 unités pour 120 brouillons dont 80 validés. Coût par rapport accepté ?",
+      "options": [
+        "0,10",
+        "0,30",
+        "0,15"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "Cela divise par tous les brouillons.",
+        "Cela divise par les brouillons rejetés.",
+        "Divisez 12 par 80 rapports acceptés."
+      ],
+      "lesson": "m07-l03"
+    },
+    {
+      "id": "m07-q5",
+      "prompt": "Le service dessert plusieurs équipes. Quelles mesures protègent les frontières de confiance ?",
+      "options": [
+        "Authentifier chaque appelant",
+        "Contrôler les droits du dossier dans un intermédiaire",
+        "Placer un secret partagé dans le prompt système"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "feedback": [
+        "Les droits reposent sur une identité.",
+        "Un contrôle externe limite les propositions du modèle.",
+        "Le contexte du modèle ne sert pas de coffre."
+      ],
+      "lesson": "m07-l04"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Poids ouverts",
+      "definition": "Paramètres appris distribués sous conditions précises.",
+      "aliases": [
+        "Modèle à poids ouverts"
+      ],
+      "lesson": "m07-l01",
+      "related": [
+        "Fiche de modèle"
+      ]
+    },
+    {
+      "term": "Fiche de modèle",
+      "definition": "Description des usages visés, limites et provenance d’un modèle.",
+      "aliases": [
+        "Documentation du modèle"
+      ],
+      "lesson": "m07-l01",
+      "related": [
+        "Poids ouverts"
+      ]
+    },
+    {
+      "term": "Quantification",
+      "definition": "Projection des valeurs sur un ensemble réduit qui diminue souvent le stockage des poids.",
+      "aliases": [
+        "Inférence à faible précision"
+      ],
+      "lesson": "m07-l02",
+      "related": [
+        "GGUF"
+      ]
+    },
+    {
+      "term": "GGUF",
+      "definition": "Conteneur de tenseurs et métadonnées acceptant plusieurs précisions.",
+      "aliases": [
+        "Format GGUF"
+      ],
+      "lesson": "m07-l02",
+      "related": [
+        "Quantification"
+      ]
+    },
+    {
+      "term": "VRAM",
+      "definition": "Mémoire vidéo servant aux données GPU comme les poids et caches.",
+      "aliases": [
+        "Mémoire vidéo"
+      ],
+      "lesson": "m07-l02",
+      "related": [
+        "Quantification"
+      ]
+    },
+    {
+      "term": "Débit de décodage",
+      "definition": "Tokens générés divisés par la durée de génération.",
+      "aliases": [
+        "Tokens par seconde"
+      ],
+      "lesson": "m07-l03",
+      "related": [
+        "Latence"
+      ]
+    },
+    {
+      "term": "Latence",
+      "definition": "Durée entre requête et étape de réponse indiquée.",
+      "aliases": [
+        "Temps de réponse"
+      ],
+      "lesson": "m07-l03",
+      "related": [
+        "Débit de décodage"
+      ]
+    },
+    {
+      "term": "Boucle locale",
+      "definition": "Interface réseau de communication interne à la machine.",
+      "aliases": [
+        "localhost"
+      ],
+      "lesson": "m07-l04",
+      "related": [
+        "Inférence locale"
+      ]
+    },
+    {
+      "term": "Inférence locale",
+      "definition": "Exécution des prédictions sur une infrastructure locale contrôlée.",
+      "aliases": [
+        "Inférence sur appareil"
+      ],
+      "lesson": "m07-l04",
+      "related": [
+        "Boucle locale"
+      ]
+    }
+  ],
+  "title": "IA locale et modèles à poids ouverts",
+  "description": "Dimensionner un déploiement local et comparer coûts, qualité des preuves et périmètre des données.",
+  "objectives": [
+    "Choisir un artefact et un moteur",
+    "Estimer mémoire et coût d’inférence",
+    "Sécuriser et tester l’inférence locale"
+  ]
+}

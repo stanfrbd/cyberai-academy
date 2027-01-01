@@ -1,0 +1,427 @@
+{
+  "id": "m02",
+  "title": "LLMs, Transformers and inference",
+  "description": "Follow a log line from tokenization to decoding. Compare sampling, compute budgets and deployment constraints.",
+  "objectives": [
+    "Explain how a language model can produce a plausible error.",
+    "Select an inference configuration against measurable constraints."
+  ],
+  "lessons": [
+    {
+      "id": "m02-l01",
+      "title": "How much evidence fits?",
+      "minutes": 22,
+      "objective": "Allocate context to evidence, overhead and output across text and images.",
+      "concepts": [
+        "Tokens",
+        "Embeddings",
+        "Multimodality"
+      ],
+      "sources": [
+        "a-tok",
+        "a-oac",
+        "a-gem",
+        "a-hf"
+      ],
+      "checks": [
+        {
+          "id": "m02-l01-q1",
+          "prompt": "A 2,048-token shared window reserves 500 for output and 148 for wrappers. What is the remaining input allowance?",
+          "options": [
+            "1,548",
+            "1,900",
+            "1,400"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "This misses the wrappers.",
+            "This ignores the answer.",
+            "Both reservations consume space."
+          ],
+          "lesson": "m02-l01"
+        },
+        {
+          "id": "m02-l01-q2",
+          "prompt": "A note already has an exact count. Which additions can change its serialized model input length?",
+          "options": [
+            "An attached screenshot sent to the model",
+            "Event identifiers inserted in the note",
+            "A local audit label never sent with the request"
+          ],
+          "correct": [
+            0,
+            1
+          ],
+          "feedback": [
+            "Media may use a separate counting scheme.",
+            "Their fragments also occupy context.",
+            "The model receives no change to the sequence."
+          ],
+          "lesson": "m02-l01"
+        }
+      ]
+    },
+    {
+      "id": "m02-l02",
+      "title": "From training to the next token",
+      "minutes": 24,
+      "objective": "Trace a decoder step and distinguish demonstrations from preference learning.",
+      "concepts": [
+        "Transformer",
+        "Attention",
+        "RLHF"
+      ],
+      "sources": [
+        "a-attention",
+        "a-hf",
+        "a-preference",
+        "a-dpo",
+        "a-cache"
+      ],
+      "checks": [
+        {
+          "id": "m02-l02-q1",
+          "prompt": "A model learns from a set of analyst-written example responses. What is this step most like?",
+          "options": [
+            "Unlabeled clustering",
+            "Instruction tuning",
+            "Preference ranking"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "The desired responses are supplied.",
+            "Demonstrations show how to respond.",
+            "The examples contain no comparisons."
+          ],
+          "lesson": "m02-l02"
+        },
+        {
+          "id": "m02-l02-q2",
+          "prompt": "Why mask later positions while learning causal next-token prediction?",
+          "options": [
+            "To hide the future target from the predicting position",
+            "To filter private fields",
+            "To ensure factual accuracy"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "This matches what is available at generation time.",
+            "The mask controls position, independent of sensitivity.",
+            "Causality imposes no evidence check."
+          ],
+          "lesson": "m02-l02"
+        }
+      ]
+    },
+    {
+      "id": "m02-l03",
+      "title": "When the likely word is wrong",
+      "minutes": 23,
+      "objective": "Calculate a top-p pool and distinguish plausibility from evidence.",
+      "concepts": [
+        "Temperature",
+        "Top-p",
+        "Hallucination"
+      ],
+      "sources": [
+        "a-gen",
+        "a-hallu"
+      ],
+      "checks": [
+        {
+          "id": "m02-l03-q1",
+          "prompt": "Sorted probabilities are 0.6, 0.25 and 0.15. With top-p 0.81 alone, how many remain?",
+          "options": [
+            "One",
+            "Two",
+            "Three"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "0.6 falls short.",
+            "The first two reach 0.85.",
+            "The threshold is already reached earlier."
+          ],
+          "lesson": "m02-l03"
+        },
+        {
+          "id": "m02-l03-q2",
+          "prompt": "A greedy model always describes a requested reset as completed. Which property is failing?",
+          "options": [
+            "Evidence support",
+            "Repeatability on that case",
+            "Ability to write a grammatical sentence"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "The record leaves completion unknown.",
+            "It repeats the same error.",
+            "A false claim can be grammatical."
+          ],
+          "lesson": "m02-l03"
+        }
+      ]
+    },
+    {
+      "id": "m02-l04",
+      "title": "Choose an inference budget",
+      "minutes": 25,
+      "objective": "Compare latency, throughput, caching and model access for a queue.",
+      "concepts": [
+        "KV cache",
+        "Latency",
+        "Open weights"
+      ],
+      "sources": [
+        "a-cache",
+        "a-oaca",
+        "a-oar",
+        "a-nvidia",
+        "a-osi"
+      ],
+      "checks": [
+        {
+          "id": "m02-l04-q1",
+          "prompt": "Which mechanism avoids recomputing earlier attention keys as an answer grows?",
+          "options": [
+            "Top-p filtering",
+            "Preference tuning",
+            "KV cache"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "It selects candidates.",
+            "It changes learned behavior during training.",
+            "It stores previous keys and values."
+          ],
+          "lesson": "m02-l04"
+        },
+        {
+          "id": "m02-l04-q2",
+          "prompt": "Which checks belong before deploying downloaded weights?",
+          "options": [
+            "Review the license",
+            "Trace logs and connected tools",
+            "Assume OSI compliance from file availability"
+          ],
+          "correct": [
+            0,
+            1
+          ],
+          "feedback": [
+            "Download access alone does not grant every use.",
+            "Data can leave even a local runtime.",
+            "The definition covers additional freedoms and materials."
+          ],
+          "lesson": "m02-l04"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m02-q1",
+      "prompt": "Two providers count the same alert differently. How should the team compare budgets?",
+      "options": [
+        "Use a single English word ratio",
+        "Count each serialized request using the target tokenizer and media rules",
+        "Use the largest token ID"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "Event identifiers can break this approximation.",
+        "This reflects differences in representation.",
+        "Vocabulary indices are unrelated to count."
+      ],
+      "lesson": "m02-l01"
+    },
+    {
+      "id": "m02-q2",
+      "prompt": "A reviewer prefers confident guesses. What risk persists after preference training?",
+      "options": [
+        "Causal masking stops functioning",
+        "Only exact reviewer sentences are possible",
+        "The model may learn to guess on missing evidence"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "The preference signal need not change the mask.",
+        "The model still generates continuations.",
+        "The feedback favors confidence over support."
+      ],
+      "lesson": "m02-l02"
+    },
+    {
+      "id": "m02-q3",
+      "prompt": "A maintenance request lacks any outcome. Select defensible draft elements.",
+      "options": [
+        "Request recorded with its source",
+        "Likely completed because the model assigns high probability",
+        "Outcome unknown pending analyst review"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "feedback": [
+        "The record supports it.",
+        "Token likelihood does not establish completion.",
+        "This exposes the evidence gap."
+      ],
+      "lesson": "m02-l03"
+    },
+    {
+      "id": "m02-q4",
+      "prompt": "First token in 2 seconds, 60 further tokens at 15 per second. How long to finish?",
+      "options": [
+        "4 seconds",
+        "6 seconds",
+        "17 seconds"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "This covers only later tokens.",
+        "Add 2 to 60 divided by 15.",
+        "The rate is not a duration."
+      ],
+      "lesson": "m02-l04"
+    },
+    {
+      "id": "m02-q5",
+      "prompt": "A stable policy prefix is shared across a nightly batch. What benefit should be measured?",
+      "options": [
+        "Lower input processing time from eligible cache reuse",
+        "Automatic agreement on all answers",
+        "Guaranteed access separation"
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": [
+        "Identical prefixes may reuse prior computation.",
+        "Requests still contain different evidence.",
+        "Isolation needs its own review."
+      ],
+      "lesson": "m02-l04"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Token",
+      "aliases": [
+        "Text fragment"
+      ],
+      "definition": "One unit in a model’s input or output vocabulary.",
+      "related": [
+        "Context window"
+      ],
+      "lesson": "m02-l01"
+    },
+    {
+      "term": "Context window",
+      "aliases": [
+        "Context limit"
+      ],
+      "definition": "Bound on how much sequence a model can process together.",
+      "related": [
+        "Token"
+      ],
+      "lesson": "m02-l01"
+    },
+    {
+      "term": "Embedding",
+      "aliases": [
+        "Vector representation"
+      ],
+      "definition": "Learned numerical representation of an item such as a token or passage.",
+      "related": [
+        "Token"
+      ],
+      "lesson": "m02-l01"
+    },
+    {
+      "term": "Attention",
+      "aliases": [
+        "Self-attention"
+      ],
+      "definition": "Mechanism that mixes information from positions according to learned matching scores.",
+      "related": [
+        "Embedding"
+      ],
+      "lesson": "m02-l02"
+    },
+    {
+      "term": "RLHF",
+      "aliases": [
+        "Reinforcement learning from human feedback"
+      ],
+      "definition": "Using human feedback to guide reinforcement learning, often via a reward model.",
+      "related": [
+        "Inference"
+      ],
+      "lesson": "m02-l02"
+    },
+    {
+      "term": "Temperature",
+      "aliases": [
+        "Sampling temperature"
+      ],
+      "definition": "Setting that rescales token scores before sampling.",
+      "related": [
+        "Top-p"
+      ],
+      "lesson": "m02-l03"
+    },
+    {
+      "term": "Top-p",
+      "aliases": [
+        "Nucleus sampling"
+      ],
+      "definition": "Restricting sampling to leading candidates reaching a chosen probability mass.",
+      "related": [
+        "Temperature"
+      ],
+      "lesson": "m02-l03"
+    },
+    {
+      "term": "Hallucination",
+      "aliases": [
+        "Confabulation"
+      ],
+      "definition": "Generated claim that is false or unsupported in the task context.",
+      "related": [
+        "Inference"
+      ],
+      "lesson": "m02-l03"
+    },
+    {
+      "term": "KV cache",
+      "aliases": [
+        "Key-value cache"
+      ],
+      "definition": "Stored attention keys and values reused during decoding.",
+      "related": [
+        "Attention"
+      ],
+      "lesson": "m02-l04"
+    }
+  ]
+}

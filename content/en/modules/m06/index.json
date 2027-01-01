@@ -1,0 +1,399 @@
+{
+  "id": "m06",
+  "lessons": [
+    {
+      "id": "m06-l01",
+      "title": "Who controls the next step?",
+      "minutes": 23,
+      "objective": "Choose between a fixed pipeline and a bounded agent loop.",
+      "concepts": [
+        "Agent",
+        "Harness",
+        "Orchestration"
+      ],
+      "sources": [
+        "b-work",
+        "b-agency"
+      ],
+      "checks": [
+        {
+          "id": "m06-l01-q1",
+          "prompt": "A pipeline performs one model call between fixed checks. What controls its routing?",
+          "options": [
+            "The language model",
+            "The workflow code",
+            "The context window"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "It drafts content without selecting the next action.",
+            "The sequence is predetermined.",
+            "Capacity does not choose operations."
+          ],
+          "lesson": "m06-l01"
+        },
+        {
+          "id": "m06-l01-q2",
+          "prompt": "Which conditions justify stopping the example loop?",
+          "options": [
+            "The same unresolved step repeats",
+            "A plan has been proposed",
+            "The required lookup is forbidden"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "Further attempts can waste budget.",
+            "A plan alone cannot resolve the question.",
+            "Escalate without expanding access."
+          ],
+          "lesson": "m06-l01"
+        }
+      ]
+    },
+    {
+      "id": "m06-l02",
+      "title": "Resume with evidence and limits intact",
+      "minutes": 25,
+      "objective": "Restore a checkpoint without restoring obsolete permissions.",
+      "concepts": [
+        "Checkpoint",
+        "State",
+        "Memory",
+        "Budget"
+      ],
+      "sources": [
+        "b-graph",
+        "b-work",
+        "b-ow26"
+      ],
+      "checks": [
+        {
+          "id": "m06-l02-q1",
+          "prompt": "A paused case resumes after a policy change. What comes first?",
+          "options": [
+            "Replay the last operation",
+            "Start with a fresh budget",
+            "Check current policy and identity"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Replay may exceed new rights.",
+            "A restart cannot authorize spending.",
+            "A checkpoint records prior state only."
+          ],
+          "lesson": "m06-l02"
+        },
+        {
+          "id": "m06-l02-q2",
+          "prompt": "Two parallel calls each need four credits. Six remain. Can both start?",
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "Reserve eight in total or reduce work.",
+            "Concurrency cannot enlarge the budget."
+          ],
+          "lesson": "m06-l02"
+        }
+      ]
+    },
+    {
+      "id": "m06-l03",
+      "title": "Recover without duplicating effects",
+      "minutes": 24,
+      "objective": "Set retry limits and recognize an uncertain write.",
+      "concepts": [
+        "Retry",
+        "Timeout",
+        "Idempotency"
+      ],
+      "sources": [
+        "b-retry",
+        "b-aws"
+      ],
+      "checks": [
+        {
+          "id": "m06-l03-q1",
+          "prompt": "The ticket service timed out and lacks deduplication. What now?",
+          "options": [
+            "Submit again immediately",
+            "Reconcile service status first",
+            "Report definite failure"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "The first ticket may already exist.",
+            "The timeout leaves the effect unknown.",
+            "Only the missing reply is known."
+          ],
+          "lesson": "m06-l03"
+        },
+        {
+          "id": "m06-l03-q2",
+          "prompt": "A retry would start one second after the overall deadline. Which rule applies?",
+          "options": [
+            "Use all permitted attempts",
+            "Ignore the delay",
+            "Stop incomplete"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Attempts are a ceiling.",
+            "Skipping required waiting can overload the service.",
+            "The deadline also bounds retries."
+          ],
+          "lesson": "m06-l03"
+        }
+      ]
+    },
+    {
+      "id": "m06-l04",
+      "title": "One agent, several agents or test code?",
+      "minutes": 23,
+      "objective": "Evaluate isolation, parallelism and human review for a code change.",
+      "concepts": [
+        "Parallelism",
+        "Sandbox",
+        "Human review"
+      ],
+      "sources": [
+        "b-work",
+        "b-codexrepo",
+        "b-clauderepo",
+        "b-geminirepo",
+        "b-github"
+      ],
+      "checks": [
+        {
+          "id": "m06-l04-q1",
+          "prompt": "Which controls protect a parser change?",
+          "options": [
+            "Run tests in a disposable copy",
+            "Review the test diff too",
+            "Merge after two model approvals"
+          ],
+          "correct": [
+            0,
+            1
+          ],
+          "feedback": [
+            "Isolation limits unintended writes.",
+            "A weaker test could hide a defect.",
+            "Correlated errors can survive both reviews."
+          ],
+          "lesson": "m06-l04"
+        },
+        {
+          "id": "m06-l04-q2",
+          "prompt": "A fixture requires the other test’s output. Parallelize them unchanged?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "The dependent input might not exist yet.",
+            "Respect the dependency or decouple the fixtures."
+          ],
+          "lesson": "m06-l04"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m06-q1",
+      "prompt": "All device IDs are resolved by a required join. Only prose varies. Best starting design?",
+      "options": [
+        "Agents negotiate each join",
+        "Repeat lookups until agreement",
+        "Join in code and validate one generated draft"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "No routing uncertainty remains.",
+        "Repeats add cost without independent evidence.",
+        "Keep fixed decisions deterministic."
+      ],
+      "lesson": "m06-l01"
+    },
+    {
+      "id": "m06-q2",
+      "prompt": "What belongs in approved cross-case memory?",
+      "options": [
+        "Reviewed field definitions",
+        "All transcripts",
+        "Prior users’ tokens"
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": [
+        "Stable shared knowledge can have an explicit purpose.",
+        "They mix sensitive cases.",
+        "Credentials must stay out of memory."
+      ],
+      "lesson": "m06-l02"
+    },
+    {
+      "id": "m06-q3",
+      "prompt": "An ID is attached to every ticket request. What else ensures safe repetition?",
+      "options": [
+        "Fresh ID for every retry",
+        "Durable server-side deduplication tied to intent",
+        "Longer model context"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "That obscures duplicate intent.",
+        "The server must bind the ID to the effect.",
+        "Model memory cannot enforce a service contract."
+      ],
+      "lesson": "m06-l03"
+    },
+    {
+      "id": "m06-q4",
+      "prompt": "What belongs in a run trace?",
+      "options": [
+        "Attempt count",
+        "Access token",
+        "Redacted outcome code"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "feedback": [
+        "This shows repeated work.",
+        "Secrets would leak through logs.",
+        "It supports diagnosis without raw data."
+      ],
+      "lesson": "m06-l03"
+    },
+    {
+      "id": "m06-q5",
+      "prompt": "Two reviewers rely on one incorrect field map. Best way to increase confidence?",
+      "options": [
+        "Add another identical reviewer",
+        "Compare to an independently verified fixture",
+        "Give both more runtime"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "The same mistake can propagate.",
+        "This tests their shared assumption.",
+        "Time cannot repair the shared source."
+      ],
+      "lesson": "m06-l04"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Agent",
+      "definition": "A system where a model chooses actions within an execution environment.",
+      "aliases": [
+        "AI agent"
+      ],
+      "lesson": "m06-l01",
+      "related": [
+        "Harness"
+      ]
+    },
+    {
+      "term": "Harness",
+      "definition": "Software that runs the loop and enforces external controls.",
+      "aliases": [
+        "Agent harness"
+      ],
+      "lesson": "m06-l01",
+      "related": [
+        "Agent"
+      ]
+    },
+    {
+      "term": "Checkpoint",
+      "definition": "A saved execution state used to resume a workflow.",
+      "aliases": [
+        "Snapshot"
+      ],
+      "lesson": "m06-l02",
+      "related": [
+        "State"
+      ]
+    },
+    {
+      "term": "State",
+      "definition": "The working record of evidence, decisions and limits for one run.",
+      "aliases": [
+        "Workflow state"
+      ],
+      "lesson": "m06-l02",
+      "related": [
+        "Checkpoint"
+      ]
+    },
+    {
+      "term": "Idempotency",
+      "definition": "Repeating the same intent preserves its intended effect.",
+      "aliases": [
+        "Idempotent operation"
+      ],
+      "lesson": "m06-l03",
+      "related": [
+        "Retry"
+      ]
+    },
+    {
+      "term": "Retry",
+      "definition": "Another attempt after a failure, subject to policy and budget.",
+      "aliases": [
+        "Reattempt"
+      ],
+      "lesson": "m06-l03",
+      "related": [
+        "Idempotency"
+      ]
+    },
+    {
+      "term": "Sandbox",
+      "definition": "An environment restricting what executed code can access or modify.",
+      "aliases": [
+        "Isolation"
+      ],
+      "lesson": "m06-l04",
+      "related": [
+        "Harness"
+      ]
+    }
+  ],
+  "title": "Agentic AI and workflow engineering",
+  "description": "Choose how much control to delegate, then design for pauses, failures and review.",
+  "objectives": [
+    "Place decisions in code or in the model",
+    "Set enforceable budgets and recovery rules",
+    "Evaluate parallel work and coding assistants"
+  ]
+}

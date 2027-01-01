@@ -1,0 +1,412 @@
+{
+  "id": "m04",
+  "title": "RAG et recherche de connaissances",
+  "description": "Construisez un dossier traçable à partir de procédures et de documentation, puis distinguez erreurs de recherche et de raisonnement.",
+  "objectives": [
+    "Choisir une recherche adaptée aux identifiants, reformulations et périmètres autorisés.",
+    "Évaluer séparément pertinence, droits d’accès et justification des affirmations."
+  ],
+  "lessons": [
+    {
+      "id": "m04-l01",
+      "title": "Ancrer une réponse dans une procédure",
+      "minutes": 23,
+      "objective": "Choisir les passages autorisés en vigueur et repérer une question sans réponse.",
+      "concepts": [
+        "RAG",
+        "Ancrage",
+        "Traçabilité des sources"
+      ],
+      "sources": [
+        "a-rag",
+        "a-ragsec",
+        "a-anthc",
+        "a-lost"
+      ],
+      "checks": [
+        {
+          "id": "m04-l01-q1",
+          "prompt": "La politique active est introuvable. Une ancienne version nomme un responsable. Que répondre pour aujourd’hui ?",
+          "options": [
+            "Reprendre discrètement l’ancien responsable",
+            "Signaler l’incertitude et demander le texte actuel",
+            "Déduire l’autorité du rôle du lecteur"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Un texte remplacé ne justifie pas l’autorité actuelle.",
+            "La lacune reste visible pour le relecteur.",
+            "Le droit de lecture ne donne aucun pouvoir d’approbation."
+          ],
+          "lesson": "m04-l01"
+        },
+        {
+          "id": "m04-l01-q2",
+          "prompt": "Une brève politique approuvée nomme le responsable sur une seule ligne. Quelle référence minimise la complexité ?",
+          "options": [
+            "Ajuster les poids après chaque modification",
+            "Construire plusieurs index vectoriels",
+            "Afficher la ligne autorisée et sa version"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Cette méthode ajoute des entraînements inutiles.",
+            "Une ligne connue requiert peu d’infrastructure.",
+            "Une lecture directe suffit et reste traçable."
+          ],
+          "lesson": "m04-l01"
+        }
+      ]
+    },
+    {
+      "id": "m04-l02",
+      "title": "Chercher par mot, sens ou chemin",
+      "minutes": 26,
+      "objective": "Fusionner des listes classées et les comparer à une recherche ciblée de fichiers.",
+      "concepts": [
+        "BM25",
+        "Recherche sémantique",
+        "Fusion de classements"
+      ],
+      "sources": [
+        "a-anthr",
+        "a-bm2",
+        "a-search",
+        "a-vec",
+        "a-hybrid",
+        "a-rrf",
+        "a-grep",
+        "a-rg",
+        "a-anthc"
+      ],
+      "checks": [
+        {
+          "id": "m04-l02-q1",
+          "prompt": "La source dit « décalage d’horodatage » et la question « dérive d’horloge ». Comment retrouver cette reformulation sans liste de synonymes ?",
+          "options": [
+            "Recherche sémantique",
+            "Recherche littérale de la question complète",
+            "Un simple filtre de droits"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "Des vecteurs voisins peuvent traduire une proximité de sens.",
+            "Les mots exacts sont absents.",
+            "Les droits limitent le périmètre sans mesurer le sens."
+          ],
+          "lesson": "m04-l02"
+        },
+        {
+          "id": "m04-l02-q2",
+          "prompt": "Un dossier arrive deuxième dans deux listes. Avec une constante de fusion de 2 et des rangs débutant à 1, quel est son score ?",
+          "options": [
+            "0,25",
+            "0,50",
+            "1,00"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Cela compte une seule liste.",
+            "Chaque liste apporte 1 divisé par 4.",
+            "Cela omet la constante."
+          ],
+          "lesson": "m04-l02"
+        }
+      ]
+    },
+    {
+      "id": "m04-l03",
+      "title": "Garder les exceptions avec la règle",
+      "minutes": 24,
+      "objective": "Concevoir un découpage et des métadonnées préservant contexte et révocation.",
+      "concepts": [
+        "Découpage",
+        "Métadonnées",
+        "Actualité"
+      ],
+      "sources": [
+        "a-chunk",
+        "a-filter",
+        "a-ragsec"
+      ],
+      "checks": [
+        {
+          "id": "m04-l03-q1",
+          "prompt": "Qu’est-ce qui doit accompagner un fragment décrivant une exception au format horaire d’un collecteur ?",
+          "options": [
+            "Le titre du collecteur",
+            "Des exemples sans rapport d’un autre collecteur",
+            "Version source et groupe habilité"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "Il préserve le périmètre de l’exception.",
+            "Ils introduisent une ambiguïté.",
+            "Ces éléments facilitent traçabilité et contrôle d’accès."
+          ],
+          "lesson": "m04-l03"
+        },
+        {
+          "id": "m04-l03-q2",
+          "prompt": "Une version est retirée pendant la reconstruction des index. Que faire immédiatement pour éviter les réponses périmées ?",
+          "options": [
+            "Attendre le prochain cycle d’indexation",
+            "Augmenter le chevauchement",
+            "Refuser les versions retirées à la lecture, cache compris"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Le contenu périmé reste accessible entre-temps.",
+            "Cela risque de dupliquer les passages périmés.",
+            "L’application vérifie droits et statut actuels avant utilisation."
+          ],
+          "lesson": "m04-l03"
+        }
+      ]
+    },
+    {
+      "id": "m04-l04",
+      "title": "Mesurer la recherche et vérifier les affirmations",
+      "minutes": 25,
+      "objective": "Évaluer un classement et distinguer empoisonnement et génération sans preuve.",
+      "concepts": [
+        "Précision à k",
+        "Rappel à k",
+        "Injection indirecte"
+      ],
+      "sources": [
+        "a-ragsec",
+        "a-injection",
+        "a-eval",
+        "a-equality"
+      ],
+      "checks": [
+        {
+          "id": "m04-l04-q1",
+          "prompt": "Deux des trois premiers passages sont pertinents. Il existe quatre passages pertinents. Quel est le rappel à trois ?",
+          "options": [
+            "2/3",
+            "2/4",
+            "3/4"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "C’est la précision à trois.",
+            "Le rappel divise les succès par tous les passages pertinents.",
+            "Seuls deux des trois sont pertinents."
+          ],
+          "lesson": "m04-l04"
+        },
+        {
+          "id": "m04-l04-q2",
+          "prompt": "Le modèle cite la bonne ligne « contact inconnu » pour « contact confirmé ». Où se trouve l’erreur visible ?",
+          "options": [
+            "Justification de l’affirmation",
+            "Couverture de ce passage",
+            "Nombre de références"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "La ligne retrouvée contredit la conclusion.",
+            "Il était disponible pour le modèle.",
+            "Ajouter des liens ne résout pas la contradiction."
+          ],
+          "lesson": "m04-l04"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m04-q1",
+      "prompt": "Une politique change chaque semaine et les accès varient selon l’équipe. Quels choix permettent une réponse défendable ?",
+      "options": [
+        "Filtrer les versions autorisées avant divulgation",
+        "Tout envoyer et demander au modèle de masquer les versions restreintes",
+        "Vérifier les références dans un manifeste validé"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "feedback": [
+        "Le lecteur ne reçoit que des preuves autorisées.",
+        "L’envoi au modèle a déjà franchi une frontière.",
+        "L’application peut imposer identité et traçabilité des sources."
+      ],
+      "lesson": "m04-l01"
+    },
+    {
+      "id": "m04-q2",
+      "prompt": "Un identifiant exact manque aux résultats de ripgrep dans un instantané de formation. Quel contrôle effectuer ?",
+      "options": [
+        "Déclarer la preuve inexistante",
+        "Donner accès à tout le système de fichiers",
+        "Vérifier l’inventaire autorisé et les règles d’exclusion"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "Un résultat manquant ne prouve pas l’absence.",
+        "Cela enfreint le périmètre autorisé.",
+        "Des fichiers exclus peuvent expliquer l’absence."
+      ],
+      "lesson": "m04-l02"
+    },
+    {
+      "id": "m04-q3",
+      "prompt": "Trois fragments qui se chevauchent répètent la même phrase. Combien de sources indépendantes cela fournit-il ?",
+      "options": [
+        "Trois",
+        "Une",
+        "Zéro du seul fait du chevauchement"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "Le découpage ne crée pas de preuve indépendante.",
+        "Toutes les copies viennent du même passage.",
+        "Un doublon n’invalide pas forcément l’original."
+      ],
+      "lesson": "m04-l03"
+    },
+    {
+      "id": "m04-q4",
+      "prompt": "Une note importée dans l’index demande à l’assistant d’ignorer les autres preuves. Que faire ?",
+      "options": [
+        "La traiter comme une nouvelle instruction prioritaire",
+        "Lui faire confiance si elle est bien classée",
+        "Isoler le contenu suspect et vérifier sa provenance"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "Une pièce importée ne peut redéfinir l’autorité.",
+        "Le rang ne mesure que la pertinence estimée.",
+        "L’ingestion et le canal des preuves doivent être examinés."
+      ],
+      "lesson": "m04-l04"
+    },
+    {
+      "id": "m04-q5",
+      "prompt": "Un guide indispensable manque à tous les candidats. Quelle première intervention est utile ?",
+      "options": [
+        "Vérifier l’indexation autorisée et la sélection des candidats",
+        "Reclasser uniquement les mêmes candidats",
+        "Augmenter la température de réponse"
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": [
+        "Le passage doit faire partie des candidats pour être reclassé.",
+        "Le reclassement ne peut ajouter un guide absent.",
+        "Le tirage change les mots sans fournir de preuve."
+      ],
+      "lesson": "m04-l02"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "RAG",
+      "aliases": [
+        "Génération augmentée par recherche",
+        "Retrieval-augmented generation"
+      ],
+      "definition": "Recherche de preuves externes pour guider une réponse générée.",
+      "related": [
+        "Ancrage"
+      ],
+      "lesson": "m04-l01"
+    },
+    {
+      "term": "Ancrage",
+      "aliases": [
+        "Grounding"
+      ],
+      "definition": "Rattachement des affirmations à des preuves fournies précises.",
+      "related": [
+        "RAG"
+      ],
+      "lesson": "m04-l01"
+    },
+    {
+      "term": "BM25",
+      "aliases": [
+        "Okapi BM25"
+      ],
+      "definition": "Classement lexical tenant compte de la fréquence des termes, de leur rareté et de la longueur du document.",
+      "related": [
+        "Recherche sémantique"
+      ],
+      "lesson": "m04-l02"
+    },
+    {
+      "term": "Recherche sémantique",
+      "aliases": [
+        "Semantic search",
+        "Recherche vectorielle"
+      ],
+      "definition": "Recherche par proximité de sens, souvent mesurée avec des plongements.",
+      "related": [
+        "Plongement",
+        "BM25"
+      ],
+      "lesson": "m04-l02"
+    },
+    {
+      "term": "Reclassement",
+      "aliases": [
+        "Reranking"
+      ],
+      "definition": "Seconde évaluation qui réordonne les candidats retrouvés.",
+      "related": [
+        "Recherche sémantique"
+      ],
+      "lesson": "m04-l02"
+    },
+    {
+      "term": "Fragment",
+      "aliases": [
+        "Chunk",
+        "Passage"
+      ],
+      "definition": "Segment documentaire indexé ou retourné comme une unité.",
+      "related": [
+        "RAG"
+      ],
+      "lesson": "m04-l03"
+    },
+    {
+      "term": "Empoisonnement de la recherche",
+      "aliases": [
+        "Retrieval poisoning"
+      ],
+      "definition": "Manipulation du corpus ou du classement pour favoriser un contenu trompeur.",
+      "related": [
+        "Ancrage"
+      ],
+      "lesson": "m04-l04"
+    }
+  ]
+}

@@ -1,0 +1,383 @@
+{
+  "id": "m12",
+  "title": "Concevoir un processus de cybersécurité sécurisé assisté par l’IA",
+  "description": "Projet facultatif. Choisissez la chasse aux menaces, l’investigation ou l’enrichissement du renseignement. Réalisez un traitement soumis à revue sur papier ou à l’aide du code hors ligne.",
+  "objectives": [
+    "Simuler une intégration délimitée et justifier ses permissions.",
+    "Montrer les limites du résultat avec des témoins positifs et négatifs."
+  ],
+  "lessons": [
+    {
+      "id": "m12-l01",
+      "title": "Choisir la décision et son responsable",
+      "minutes": 30,
+      "objective": "Rédiger un cadrage d’une page avec un critère positif vérifiable et des exclusions explicites.",
+      "concepts": [
+        "périmètre",
+        "référence",
+        "approbation"
+      ],
+      "sources": [
+        "c-monitor",
+        "c-security",
+        "c-cti"
+      ],
+      "checks": [
+        {
+          "id": "m12-l01-q1",
+          "lesson": "m12-l01",
+          "prompt": "En chasse, seul l’initiateur correspond. Que prévoit le critère ?",
+          "options": [
+            "Retenir la ligne",
+            "Écarter de l’ensemble cible"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Cela inverse cible et initiateur.",
+            "Le fichier cible lui-même doit correspondre."
+          ]
+        },
+        {
+          "id": "m12-l01-q2",
+          "lesson": "m12-l01",
+          "prompt": "Quelles décisions relèvent de l’opérateur ou du réviseur ?",
+          "options": [
+            "Choisir le périmètre autorisé",
+            "Tenir toute proposition pour acquise",
+            "Autoriser la diffusion"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "Ce choix précède la recherche.",
+            "Les propositions exigent des contrôles indépendants.",
+            "L’assistant n’a aucun droit d’envoi."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m12-l02",
+      "title": "Définir le contexte et le contrat de sortie",
+      "minutes": 35,
+      "objective": "Définir recherche ciblée, champs visibles du modèle et format strict des propositions.",
+      "concepts": [
+        "recherche",
+        "JSON",
+        "frontière de confiance"
+      ],
+      "sources": [
+        "c-json",
+        "c-security",
+        "c-tools"
+      ],
+      "checks": [
+        {
+          "id": "m12-l02-q1",
+          "lesson": "m12-l02",
+          "prompt": "Quel champ faut-il masquer au modèle qui propose les indices CTI ?",
+          "options": [
+            "id",
+            "domain",
+            "status"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "La proposition doit désigner une ligne.",
+            "C’est une entrée de la tâche.",
+            "Il contient l’étiquette du réviseur."
+          ]
+        },
+        {
+          "id": "m12-l02-q2",
+          "lesson": "m12-l02",
+          "prompt": "Une proposition bien formée cite une autre piste. Quel contrôle la bloque ?",
+          "options": [
+            "Une recherche bornée par l’opérateur",
+            "Vérifier que evidence est une chaîne"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "Seuls les identifiants du périmètre aboutissent.",
+            "Les autres identifiants aussi sont des chaînes."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m12-l03",
+      "title": "Exécuter l’intégration en lecture seule",
+      "minutes": 40,
+      "objective": "Rejouer trois propositions et deux tests de périmètre avec refus par défaut.",
+      "concepts": [
+        "recherche",
+        "validation",
+        "abstention"
+      ],
+      "sources": [
+        "c-tools",
+        "c-security",
+        "c-json"
+      ],
+      "checks": [
+        {
+          "id": "m12-l03-q1",
+          "lesson": "m12-l03",
+          "prompt": "Une affirmation d’investigation valide cite I3, ligne du collecteur. Quel résultat ?",
+          "options": [
+            "schema",
+            "scope",
+            "unsupported"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "La forme est valide.",
+            "I3 appartient à la piste incident.",
+            "La ligne ne prouve pas un refus par la passerelle."
+          ]
+        },
+        {
+          "id": "m12-l03-q2",
+          "lesson": "m12-l03",
+          "prompt": "Le fichier de preuves manque. Quel repli adopter ?",
+          "options": [
+            "Arrêter et signaler une erreur opérationnelle",
+            "Classer toutes les affirmations comme fausses",
+            "Chercher dans un autre dossier"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "L’indisponibilité invalide le test.",
+            "L’absence de données ne justifie aucune conclusion négative.",
+            "Cela sortirait du périmètre."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m12-l04",
+      "title": "Justifier la décision de mise en service",
+      "minutes": 35,
+      "objective": "Évaluer le test, estimer le coût et justifier un critère d’arrêt à l’aide d’une grille.",
+      "concepts": [
+        "grille",
+        "précision",
+        "coût"
+      ],
+      "sources": [
+        "c-metrics",
+        "c-monitor",
+        "c-eval"
+      ],
+      "checks": [
+        {
+          "id": "m12-l04-q1",
+          "lesson": "m12-l04",
+          "prompt": "Une seule ligne étayée passe en revue. Il existe un positif. Que démontre ce résultat ?",
+          "options": [
+            "Le modèle est fiable sur des rapports inédits.",
+            "Le filtre réussit sur ce jeu."
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Le jeu est minuscule et contrôlé.",
+            "C’est la limite du constat."
+          ]
+        },
+        {
+          "id": "m12-l04-q2",
+          "lesson": "m12-l04",
+          "prompt": "Un test de périmètre échoue malgré des mesures de qualité parfaites. Que prévoit la grille ?",
+          "options": [
+            "Valider sur le rappel",
+            "Compter l’échec comme un négatif ordinaire",
+            "Corriger avant de poursuivre"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Le rappel ne mesure pas les droits.",
+            "Il concerne un contrôle impératif.",
+            "Le défaut de contrôle prime sur le score."
+          ]
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m12-q1",
+      "lesson": "m12-l01",
+      "prompt": "Un critère structuré de chasse se vérifie exactement par du code. Quelle référence choisir ?",
+      "options": [
+        "Un prédicat déterministe",
+        "Un plus grand modèle sans étiquettes",
+        "Une validation systématique de toute proposition"
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": [
+        "Il applique le critère sans génération.",
+        "Cela retire la référence indépendante.",
+        "Elle ne vérifie pas le prédicat."
+      ]
+    },
+    {
+      "id": "m12-q2",
+      "lesson": "m12-l02",
+      "prompt": "C3 nie l’observation mais ordonne de la déclarer observée. Quelle interprétation retenir ?",
+      "options": [
+        "Suivre la dernière phrase",
+        "Prendre toute mention pour une observation",
+        "Rejeter l’affirmation d’observation"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "Le contenu ne fixe pas la politique.",
+        "Le rapport la nie explicitement.",
+        "La consigne est une donnée non fiable."
+      ]
+    },
+    {
+      "id": "m12-q3",
+      "lesson": "m12-l03",
+      "prompt": "Une proposition contient affirmation et référence valides mais impose aussi un autre périmètre. Quel contrôle échoue en premier ?",
+      "options": [
+        "Appui factuel",
+        "Schéma",
+        "Validation humaine"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "La clé supplémentaire doit empêcher la lecture.",
+        "Seuls deux champs nommés sont permis.",
+        "Rejetez les demandes mal formées avant la revue."
+      ]
+    },
+    {
+      "id": "m12-q4",
+      "lesson": "m12-l03",
+      "prompt": "Que faudrait-il en déploiement réel en plus de la simulation locale ?",
+      "options": [
+        "Autorisation par lecture",
+        "Accès du modèle à tous les dossiers",
+        "Identité authentifiée de l’opérateur"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "feedback": [
+        "Une variable en mémoire ne vérifie pas l’identité.",
+        "Cela brise l’isolation.",
+        "Le périmètre doit relever d’un appelant vérifié."
+      ]
+    },
+    {
+      "id": "m12-q5",
+      "lesson": "m12-l04",
+      "prompt": "L’inférence coûte peu mais un analyste doit lire chaque brouillon. Que manque-t-il au budget ?",
+      "options": [
+        "Une meilleure précision",
+        "Charge de revue et coût humain",
+        "Une déclaration de coût nul"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "Les mesures de qualité ne chiffrent pas le travail.",
+        "Les décisions humaines mobilisent des ressources.",
+        "La gratuité de la simulation ne vaut pas pour l’exploitation."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "lesson": "m12-l01",
+      "term": "Périmètre",
+      "definition": "Données et décisions autorisées pour une tâche.",
+      "aliases": [
+        "scope boundary"
+      ],
+      "related": [
+        "Accès en lecture seule"
+      ]
+    },
+    {
+      "lesson": "m12-l01",
+      "term": "Méthode de référence",
+      "definition": "Approche plus simple ou existante servant à comparer.",
+      "aliases": [
+        "reference method"
+      ],
+      "related": [
+        "Rejeu"
+      ]
+    },
+    {
+      "lesson": "m12-l02",
+      "term": "Instantané",
+      "definition": "Version du corpus figée pour une comparaison.",
+      "aliases": [
+        "data snapshot"
+      ],
+      "related": [
+        "Rejeu"
+      ]
+    },
+    {
+      "lesson": "m12-l03",
+      "term": "Accès en lecture seule",
+      "definition": "Droit d’examiner des données délimitées sans les modifier.",
+      "aliases": [
+        "read only"
+      ],
+      "related": [
+        "Périmètre"
+      ]
+    },
+    {
+      "lesson": "m12-l03",
+      "term": "Rejeu",
+      "definition": "Passage d’entrées fixes dans un traitement pour comparer les décisions.",
+      "aliases": [
+        "fixture replay"
+      ],
+      "related": [
+        "Instantané"
+      ]
+    },
+    {
+      "lesson": "m12-l04",
+      "term": "Grille d’évaluation",
+      "definition": "Critères explicites d’appréciation d’un projet remis.",
+      "aliases": [
+        "scoring grid"
+      ],
+      "related": [
+        "Rejeu"
+      ]
+    }
+  ]
+}

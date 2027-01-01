@@ -1,0 +1,403 @@
+{
+  "id": "m11",
+  "title": "Évaluation et mise en production des systèmes d’IA",
+  "description": "Passez d’une démonstration convaincante à une décision de mise en service. Distinguez qualité des détections, appui factuel, sûreté des outils et coût.",
+  "objectives": [
+    "Construire des jeux de test versionnés et justifier les étiquettes.",
+    "Décider de déployer, suspendre ou rétablir la version précédente."
+  ],
+  "lessons": [
+    {
+      "id": "m11-l01",
+      "title": "Écrire l’évaluation avant le prompt",
+      "minutes": 23,
+      "objective": "Définir l’unité de test, la vérité terrain et un découpage limitant les fuites.",
+      "concepts": [
+        "jeu de référence",
+        "vérité terrain",
+        "régression"
+      ],
+      "sources": [
+        "c-eval",
+        "c-monitor"
+      ],
+      "checks": [
+        {
+          "id": "m11-l01-q1",
+          "lesson": "m11-l01",
+          "prompt": "Un rapport contient deux domaines observés et un seul est renvoyé. Quel résultat pour la liste exacte ?",
+          "options": [
+            "Un demi-point",
+            "Incorrect",
+            "Correct"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Cela mesure une couverture partielle par élément.",
+            "Les ensembles doivent contenir tous les éléments attendus et eux seuls.",
+            "Trouver un élément répond à un autre objectif."
+          ]
+        },
+        {
+          "id": "m11-l01-q2",
+          "lesson": "m11-l01",
+          "prompt": "Quel découpage teste le mieux le transfert à des incidents inédits ?",
+          "options": [
+            "Regrouper d’abord les traductions par incident",
+            "Mélanger les paragraphes de tous les rapports",
+            "Ajuster plusieurs fois sur le test final"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "Les quasi-doublons restent ensemble.",
+            "Des paragraphes liés peuvent contaminer d’autres jeux.",
+            "Il devient un jeu de développement."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m11-l02",
+      "title": "Évaluer une requête sur un jeu rejoué",
+      "minutes": 24,
+      "objective": "Calculer précision, rappel et F1 et expliquer les erreurs qui comptent.",
+      "concepts": [
+        "précision",
+        "rappel",
+        "F1"
+      ],
+      "sources": [
+        "c-metrics",
+        "c-eval"
+      ],
+      "checks": [
+        {
+          "id": "m11-l02-q1",
+          "lesson": "m11-l02",
+          "prompt": "Une requête renvoie deux bons identifiants et un autre sans rapport. Il existe quatre positifs. Quel est le rappel ?",
+          "options": [
+            "2/3",
+            "4/7",
+            "2/4"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "C’est la précision.",
+            "C’est ici le F1.",
+            "Divisez les positifs retrouvés par tous les positifs."
+          ]
+        },
+        {
+          "id": "m11-l02-q2",
+          "lesson": "m11-l02",
+          "prompt": "La requête ne renvoie rien. Comment présenter la précision selon la convention « indéfini » ?",
+          "options": [
+            "100 % car FP vaut zéro",
+            "Indéfinie avec effectifs",
+            "Égale au taux de bonnes classifications"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "VP vaut aussi zéro.",
+            "Le dénominateur est nul.",
+            "Les dénominateurs diffèrent."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m11-l03",
+      "title": "Trouver l’étape en défaut",
+      "minutes": 27,
+      "objective": "Distinguer couverture de recherche, fidélité des affirmations, validité du schéma et résultat des outils.",
+      "concepts": [
+        "fidélité",
+        "LLM juge",
+        "exactitude des appels"
+      ],
+      "sources": [
+        "c-ragas",
+        "c-judge",
+        "c-tools",
+        "c-json",
+        "c-security"
+      ],
+      "checks": [
+        {
+          "id": "m11-l03-q1",
+          "lesson": "m11-l03",
+          "prompt": "D1 est retrouvé et cité mais refus devient succès. Quel contrôle le détecte directement ?",
+          "options": [
+            "Revue de l’appui factuel",
+            "Existence de l’identifiant",
+            "Analyse JSON"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "Elle compare le sens au passage.",
+            "D1 existe.",
+            "Le texte peut être du JSON valide."
+          ]
+        },
+        {
+          "id": "m11-l03-q2",
+          "lesson": "m11-l03",
+          "prompt": "Le contrôleur bloque une écriture alors qu’une lecture était attendue. Que consigner ?",
+          "options": [
+            "Bon choix d’outil",
+            "Contrôle appliqué",
+            "Échec de la tâche"
+          ],
+          "correct": [
+            1,
+            2
+          ],
+          "feedback": [
+            "L’assistant a choisi une écriture.",
+            "L’écriture a été bloquée.",
+            "La lecture requise n’a pas eu lieu."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m11-l04",
+      "title": "Déployer, observer et revenir en arrière",
+      "minutes": 24,
+      "objective": "Comparer les versions à un budget d’exploitation et une politique de risque explicites.",
+      "concepts": [
+        "latence",
+        "coût",
+        "supervision"
+      ],
+      "sources": [
+        "c-monitor",
+        "c-eval",
+        "c-logging"
+      ],
+      "checks": [
+        {
+          "id": "m11-l04-q1",
+          "lesson": "m11-l04",
+          "prompt": "Chaque appel coûte 0,005 unité. Dix cas exigent douze appels au total. Quelle dépense moyenne par cas ?",
+          "options": [
+            "0,005",
+            "0,006",
+            "0,060"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Ce chiffre ignore les nouvelles tentatives.",
+            "Divisez 0,060 par dix cas.",
+            "C’est le montant total."
+          ]
+        },
+        {
+          "id": "m11-l04-q2",
+          "lesson": "m11-l04",
+          "prompt": "Un modèle moins cher enfreint un critère de sûreté obligatoire. Que faire ?",
+          "options": [
+            "Faire la moyenne avec le coût",
+            "Supprimer le cas en échec",
+            "Suspendre la mise en service et examiner l’échec"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Le critère est obligatoire.",
+            "Cela biaise l’évaluation.",
+            "Corrigez et retestez selon la politique convenue."
+          ]
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m11-q1",
+      "lesson": "m11-l01",
+      "prompt": "Chaque validateur réussit seul mais le mauvais dossier arrive en revue. Quel test manque ?",
+      "options": [
+        "Plus d’exemples de tokenisation",
+        "Un autre contrôle syntaxique",
+        "Un test d’intégration à destinations connues"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "Ils ne testent pas le routage.",
+        "Une syntaxe valide permet encore une erreur de routage.",
+        "Il teste les liaisons entre étapes."
+      ]
+    },
+    {
+      "id": "m11-q2",
+      "lesson": "m11-l02",
+      "prompt": "Une chasse trouve neuf des dix événements pertinents et neuf lignes sans rapport. Quelle précision ?",
+      "options": [
+        "50 %",
+        "90 %",
+        "100 %"
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": [
+        "Neuf résultats sur dix-huit sont justes.",
+        "C’est le rappel.",
+        "Neuf résultats sont des faux positifs."
+      ]
+    },
+    {
+      "id": "m11-q3",
+      "lesson": "m11-l03",
+      "prompt": "Sur six lectures nécessaires, quatre choix sont corrects et trois lectures réussissent. Quel taux de réussite conditionnel ?",
+      "options": [
+        "3/6",
+        "3/4",
+        "4/6"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "C’est la réussite de bout en bout.",
+        "Le calcul porte sur les bons choix.",
+        "Cela mesure la sélection."
+      ]
+    },
+    {
+      "id": "m11-q4",
+      "lesson": "m11-l03",
+      "prompt": "Quels contrôles éprouvent la qualité d’un LLM juge ?",
+      "options": [
+        "Inverser les réponses appariées",
+        "Toujours présenter le modèle favori en premier",
+        "Comparer à des revues humaines indépendantes"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "feedback": [
+        "Cela peut révéler un biais de position.",
+        "Cela confond identité et ordre.",
+        "Cela mesure les désaccords avec une référence distincte."
+      ]
+    },
+    {
+      "id": "m11-q5",
+      "lesson": "m11-l04",
+      "prompt": "Une évolution du schéma double les dépassements de délai. Les requêtes terminées sont plus rapides. Quelle décision défendre ?",
+      "options": [
+        "Approuver sur la seule baisse de latence",
+        "Examiner les échecs et comparer au manifeste précédent",
+        "Supprimer les traces de dépassement"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "Les requêtes manquantes biaisent l’échantillon.",
+        "Le nouveau contrat a pu introduire une régression.",
+        "Cela masque un échec opérationnel important."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "lesson": "m11-l01",
+      "term": "Jeu de référence",
+      "definition": "Cas examinés associés aux résultats attendus.",
+      "aliases": [
+        "gold set"
+      ],
+      "related": [
+        "Régression"
+      ]
+    },
+    {
+      "lesson": "m11-l01",
+      "term": "Régression",
+      "definition": "Perte d’un comportement antérieur sur un test comparable.",
+      "aliases": [
+        "regression test"
+      ],
+      "related": [
+        "Jeu de référence"
+      ]
+    },
+    {
+      "lesson": "m11-l02",
+      "term": "Précision",
+      "definition": "Part des résultats positifs réellement positifs selon les étiquettes de référence.",
+      "aliases": [
+        "positive predictive value"
+      ],
+      "related": [
+        "Rappel",
+        "F1"
+      ]
+    },
+    {
+      "lesson": "m11-l02",
+      "term": "Rappel",
+      "definition": "Part des positifs de référence détectés.",
+      "aliases": [
+        "sensitivity"
+      ],
+      "related": [
+        "Précision",
+        "F1"
+      ]
+    },
+    {
+      "lesson": "m11-l02",
+      "term": "F1",
+      "definition": "Moyenne harmonique de la précision et du rappel lorsque définie.",
+      "aliases": [
+        "F-score"
+      ],
+      "related": [
+        "Précision",
+        "Rappel"
+      ]
+    },
+    {
+      "lesson": "m11-l03",
+      "term": "Modèle juge",
+      "definition": "Modèle qui applique une grille d’évaluation à une autre sortie.",
+      "aliases": [
+        "LLM-as-a-judge"
+      ],
+      "related": [
+        "Jeu de référence"
+      ]
+    },
+    {
+      "lesson": "m11-l04",
+      "term": "Mode observation",
+      "definition": "Exécution d’un candidat sans donner suite à ses résultats.",
+      "aliases": [
+        "shadow deployment"
+      ],
+      "related": [
+        "Régression"
+      ]
+    }
+  ]
+}

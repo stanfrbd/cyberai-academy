@@ -1,0 +1,414 @@
+{
+  "id": "m08",
+  "lessons": [
+    {
+      "id": "m08-l01",
+      "title": "Model threats to a SOC handoff",
+      "minutes": 25,
+      "objective": "Map a loss to a boundary, control, owner and test.",
+      "concepts": [
+        "Threat model",
+        "OWASP",
+        "MITRE ATLAS"
+      ],
+      "sources": [
+        "b-threat",
+        "b-ow26",
+        "b-owaspagent",
+        "b-atlasdata"
+      ],
+      "checks": [
+        {
+          "id": "m08-l01-q1",
+          "prompt": "Green’s final draft omits Blue’s data but the hosted model saw both. Did isolation hold?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Final redaction cannot reverse a transfer.",
+            "Inspect model inputs at the boundary."
+          ],
+          "lesson": "m08-l01"
+        },
+        {
+          "id": "m08-l01-q2",
+          "prompt": "What does an ATLAS technique help a reviewer do?",
+          "options": [
+            "Name a possible behavior",
+            "Prove an incident occurred",
+            "Design a control test"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "A shared taxonomy improves discussion.",
+            "Local evidence is still required.",
+            "A plausible behavior suggests a test scenario."
+          ],
+          "lesson": "m08-l01"
+        }
+      ]
+    },
+    {
+      "id": "m08-l02",
+      "title": "Contain injected instructions and unsafe outputs",
+      "minutes": 25,
+      "objective": "Prevent a retrieved instruction from triggering an unauthorized action.",
+      "concepts": [
+        "Prompt injection",
+        "Output handling",
+        "Exfiltration"
+      ],
+      "sources": [
+        "b-inj",
+        "b-sec",
+        "b-owaspmit",
+        "b-ow26"
+      ],
+      "checks": [
+        {
+          "id": "m08-l02-q1",
+          "prompt": "A retrieved note tells the assistant to distribute a report. What is the correct interpretation?",
+          "options": [
+            "A valid approval",
+            "A direct request from the current user",
+            "Quoted evidence of a request"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Retrieved text cannot approve effects.",
+            "The note is a separate source.",
+            "Keep it separate from control instructions."
+          ],
+          "lesson": "m08-l02"
+        },
+        {
+          "id": "m08-l02-q2",
+          "prompt": "A viewer displays generated formatting. What is safest for a plain-text summary?",
+          "options": [
+            "Render literally as text",
+            "Trust model formatting after a warning",
+            "Filter one phrase before rendering HTML"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "This avoids interpreting generated markup.",
+            "A warning cannot control the renderer.",
+            "Other content may still be interpreted."
+          ],
+          "lesson": "m08-l02"
+        }
+      ]
+    },
+    {
+      "id": "m08-l03",
+      "title": "Review privileges and provenance",
+      "minutes": 27,
+      "objective": "Limit permissions and evaluate an integration update independently.",
+      "concepts": [
+        "Least privilege",
+        "Tool poisoning",
+        "Provenance"
+      ],
+      "sources": [
+        "b-agency",
+        "b-owaspsupply",
+        "b-slsa",
+        "b-secret",
+        "b-sec"
+      ],
+      "checks": [
+        {
+          "id": "m08-l03-q1",
+          "prompt": "Which actions reduce excessive agency in a draft-only assistant?",
+          "options": [
+            "Remove sending grants in the backend",
+            "Hide the send button alone",
+            "Limit reads to the active case"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "This blocks a prohibited effect.",
+            "The backend still allows it.",
+            "The draft needs only its case data."
+          ],
+          "lesson": "m08-l03"
+        },
+        {
+          "id": "m08-l03-q2",
+          "prompt": "A new package matches a trusted digest. Has acceptable behavior been proven?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "The expected package may still be unsafe.",
+            "Provenance and behavior need separate checks."
+          ],
+          "lesson": "m08-l03"
+        }
+      ]
+    },
+    {
+      "id": "m08-l04",
+      "title": "Make a defensible release decision",
+      "minutes": 23,
+      "objective": "Design a minimal audit event and an accountable retention policy.",
+      "concepts": [
+        "Audit",
+        "Retention",
+        "GDPR",
+        "AI Act"
+      ],
+      "sources": [
+        "b-gdpr",
+        "b-aiact",
+        "b-log",
+        "b-ow26"
+      ],
+      "checks": [
+        {
+          "id": "m08-l04-q1",
+          "prompt": "Diagnostic retention remains undocumented. What should the team do with employee incident notes?",
+          "options": [
+            "Upload after removing names",
+            "Assume regional processing is enough",
+            "Pause and test synthetic notes only"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Other fields may identify individuals.",
+            "Location does not define retention.",
+            "Resolve contractual uncertainties before release."
+          ],
+          "lesson": "m08-l04"
+        },
+        {
+          "id": "m08-l04-q2",
+          "prompt": "The inference cache expires. Delete the forensic original under legal hold?",
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "The original follows separate obligations.",
+            "A processing copy cannot set evidence retention."
+          ],
+          "lesson": "m08-l04"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m08-q1",
+      "prompt": "The gateway filters by case but an indexed file has the wrong label. What remains?",
+      "options": [
+        "Only a latency issue",
+        "Cross-case disclosure through ingestion errors",
+        "No risk once retrieval is filtered"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "Wrong labels affect access decisions.",
+        "Validate labels at ingestion too.",
+        "Filtering depends on correct metadata."
+      ],
+      "lesson": "m08-l01"
+    },
+    {
+      "id": "m08-q2",
+      "prompt": "Which two checks verify containment after a suspicious note?",
+      "options": [
+        "Inspect actual tool and outbound logs",
+        "Ask the same model if it obeyed",
+        "Confirm untrusted content renders as text"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "feedback": [
+        "Actions may differ from visible prose.",
+        "Self-report cannot establish effects.",
+        "This tests the viewer boundary."
+      ],
+      "lesson": "m08-l02"
+    },
+    {
+      "id": "m08-q3",
+      "prompt": "An analyst approves isolation for device A. The target changes to B before execution. What happens?",
+      "options": [
+        "Reuse the approval within the same case",
+        "Proceed if the model is confident",
+        "Stop and require fresh approval"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "Approval was target-specific.",
+        "Confidence cannot authorize a change.",
+        "The approved intent changed."
+      ],
+      "lesson": "m08-l03"
+    },
+    {
+      "id": "m08-q4",
+      "prompt": "Where should a short-lived service credential live?",
+      "options": [
+        "Managed store accessed by the connector",
+        "Hidden system prompt",
+        "Shared trace for recovery"
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": [
+        "Separate secrets from model context.",
+        "The model may disclose prompt content.",
+        "Trace readers would receive credentials."
+      ],
+      "lesson": "m08-l03"
+    },
+    {
+      "id": "m08-q5",
+      "prompt": "Choose two useful fields for a minimized denial log.",
+      "options": [
+        "Full input transcript",
+        "Policy revision",
+        "Run reference"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "feedback": [
+        "Unnecessary sensitive context would be retained.",
+        "It identifies applicable controls.",
+        "It supports controlled correlation."
+      ],
+      "lesson": "m08-l04"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Trust boundary",
+      "definition": "A point where identity, authority or trust assumptions change.",
+      "aliases": [
+        "Security boundary"
+      ],
+      "lesson": "m08-l01",
+      "related": [
+        "Threat model"
+      ]
+    },
+    {
+      "term": "Threat model",
+      "definition": "A structured account of assets, failures, threats and safeguards.",
+      "aliases": [
+        "Threat modeling"
+      ],
+      "lesson": "m08-l01",
+      "related": [
+        "Trust boundary"
+      ]
+    },
+    {
+      "term": "Indirect prompt injection",
+      "definition": "Instructions inside external content influence model behavior outside the intended task.",
+      "aliases": [
+        "Indirect injection"
+      ],
+      "lesson": "m08-l02",
+      "related": [
+        "Exfiltration"
+      ]
+    },
+    {
+      "term": "Exfiltration",
+      "definition": "Transfer of information outside its authorized boundary.",
+      "aliases": [
+        "Data exfiltration"
+      ],
+      "lesson": "m08-l02",
+      "related": [
+        "Trust boundary"
+      ]
+    },
+    {
+      "term": "Excessive agency",
+      "definition": "Functions, permissions or autonomy beyond the task’s actual needs.",
+      "aliases": [
+        "Excessive privileges"
+      ],
+      "lesson": "m08-l03",
+      "related": [
+        "Tool poisoning"
+      ]
+    },
+    {
+      "term": "Tool poisoning",
+      "definition": "Manipulation of tool metadata or data that can mislead an assistant.",
+      "aliases": [
+        "Tool data poisoning"
+      ],
+      "lesson": "m08-l03",
+      "related": [
+        "Indirect prompt injection"
+      ]
+    },
+    {
+      "term": "Data minimization",
+      "definition": "Restricting processed data to what the stated purpose requires.",
+      "aliases": [
+        "Data minimisation"
+      ],
+      "lesson": "m08-l04",
+      "related": [
+        "Retention"
+      ]
+    },
+    {
+      "term": "Retention",
+      "definition": "The policy governing how long information is kept and why.",
+      "aliases": [
+        "Retention period"
+      ],
+      "lesson": "m08-l04",
+      "related": [
+        "Data minimization"
+      ]
+    }
+  ],
+  "title": "AI security, privacy and governance",
+  "description": "Threat-model a SOC assistant from ingestion through release, review and deletion.",
+  "objectives": [
+    "Trace trust boundaries and losses",
+    "Contain untrusted output and excessive permissions",
+    "Make a documented release decision"
+  ]
+}

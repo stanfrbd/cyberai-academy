@@ -1,0 +1,222 @@
+[
+  {
+    "id": "c-attack",
+    "publisher": "MITRE ATT&CK",
+    "title": "Command and Scripting Interpreter: PowerShell (T1059.001)",
+    "url": "https://attack.mitre.org/techniques/T1059/001/",
+    "date": "2026-09-18",
+    "category": "standard",
+    "license": null,
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "c-defender",
+    "publisher": "Microsoft Learn",
+    "title": "DeviceProcessEvents table in the advanced hunting schema",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table",
+    "date": "2026-08-07",
+    "category": "docs",
+    "license": null,
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "c-sentinel",
+    "publisher": "Microsoft Learn",
+    "title": "Hunting capabilities in Microsoft Sentinel",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/hunting",
+    "date": "2026-07-01",
+    "category": "docs",
+    "license": null,
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "c-kql",
+    "publisher": "Microsoft Learn",
+    "title": "The case-insensitive =~ (equals) string operator",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/equals-operator?view=microsoft-fabric",
+    "date": "2025-05-25",
+    "category": "docs",
+    "license": null,
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "c-falcon",
+    "publisher": "CrowdStrike",
+    "title": "Query Language Syntax • Falcon LogScale",
+    "url": "https://library.humio.com/crowdstrike-query-language/syntax.html",
+    "date": "2026-12-06",
+    "category": "docs",
+    "license": null,
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "c-sigma",
+    "publisher": "SigmaHQ",
+    "title": "Rules • Sigma Detection Format",
+    "url": "https://sigmahq.io/docs/basics/rules.html",
+    "date": null,
+    "category": "docs",
+    "license": null,
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "c-yara",
+    "publisher": "YARA",
+    "title": "Writing YARA rules (4.4.0)",
+    "url": "https://yara.readthedocs.io/en/stable/writingrules.html",
+    "date": null,
+    "category": "docs",
+    "license": null,
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "c-artifacts",
+    "publisher": "Velociraptor",
+    "title": "Managing Artifacts",
+    "url": "https://docs.velociraptor.app/docs/gui/artifacts/",
+    "date": null,
+    "category": "docs",
+    "license": null,
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "c-plaso",
+    "publisher": "Plaso",
+    "title": "Plaso (log2timeline) documentation",
+    "url": "https://plaso.readthedocs.io/en/latest/",
+    "date": null,
+    "category": "docs",
+    "license": null,
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "c-forensic",
+    "publisher": "NIST",
+    "title": "SP 800-86 • Guide to Integrating Forensic Techniques into Incident Response",
+    "url": "https://csrc.nist.gov/pubs/sp/800/86/final",
+    "date": "2006-08",
+    "category": "standard",
+    "license": null,
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "c-ir",
+    "publisher": "NIST",
+    "title": "SP 800-61 Rev. 3 • Incident Response Recommendations and Considerations for Cybersecurity Risk Management",
+    "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+    "date": "2025-04",
+    "category": "standard",
+    "license": null,
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "c-custody",
+    "publisher": "NIST",
+    "title": "IR 8387 • Digital Evidence Preservation: Considerations for Evidence Handlers",
+    "url": "https://www.nist.gov/publications/digital-evidence-preservation-considerations-evidence-handlers",
+    "date": "2022-09-08",
+    "category": "standard",
+    "license": null,
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "c-cti",
+    "publisher": "NIST",
+    "title": "SP 800-150 • Guide to Cyber Threat Information Sharing",
+    "url": "https://csrc.nist.gov/pubs/sp/800/150/final",
+    "date": "2016-10",
+    "category": "standard",
+    "license": null,
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "c-eval",
+    "publisher": "OpenAI",
+    "title": "Evaluation best practices",
+    "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+    "date": null,
+    "category": "docs",
+    "license": null,
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "c-metrics",
+    "publisher": "scikit-learn",
+    "title": "precision_recall_fscore_support",
+    "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_recall_fscore_support.html",
+    "date": null,
+    "category": "docs",
+    "license": null,
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "c-judge",
+    "publisher": "arXiv • Zheng et al.",
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "url": "https://arxiv.org/abs/2306.05685",
+    "date": "2023-12-24",
+    "category": "paper",
+    "license": "arXiv non-exclusive distribution",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "c-ragas",
+    "publisher": "arXiv • Es et al.",
+    "title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+    "url": "https://arxiv.org/abs/2309.15217",
+    "date": "2025-04-28",
+    "category": "paper",
+    "license": "CC BY 4.0",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "c-tools",
+    "publisher": "OpenAI",
+    "title": "Function calling",
+    "url": "https://developers.openai.com/api/docs/guides/function-calling",
+    "date": null,
+    "category": "docs",
+    "license": null,
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "c-monitor",
+    "publisher": "NIST",
+    "title": "AI RMF Playbook • Measure",
+    "url": "https://airc.nist.gov/airmf-resources/playbook/measure/",
+    "date": null,
+    "category": "standard",
+    "license": null,
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "c-logging",
+    "publisher": "OWASP",
+    "title": "Logging Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+    "date": null,
+    "category": "docs",
+    "license": null,
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "c-security",
+    "publisher": "OWASP",
+    "title": "LLM Prompt Injection Prevention Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+    "date": null,
+    "category": "docs",
+    "license": null,
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "c-json",
+    "publisher": "JSON Schema",
+    "title": "Understanding JSON Schema • object",
+    "url": "https://json-schema.org/understanding-json-schema/reference/object",
+    "date": null,
+    "category": "docs",
+    "license": null,
+    "accessed": "2027-01-01"
+  }
+]

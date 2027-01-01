@@ -1,0 +1,472 @@
+[
+  {
+    "id": "a-ml",
+    "publisher": "Google",
+    "title": "What is Machine Learning?",
+    "url": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+    "category": "course",
+    "date": "2026-01-27",
+    "accessed": "2027-01-01",
+    "license": "CC BY 4.0 / Apache 2.0 (code)"
+  },
+  {
+    "id": "a-clas",
+    "publisher": "Google",
+    "title": "Thresholds and the confusion matrix",
+    "url": "https://developers.google.com/machine-learning/crash-course/classification/thresholding",
+    "category": "course",
+    "date": "2026-01-12",
+    "accessed": "2027-01-01",
+    "license": "CC BY 4.0 / Apache 2.0 (code)"
+  },
+  {
+    "id": "a-nn",
+    "publisher": "Google",
+    "title": "Neural networks: Nodes and hidden layers",
+    "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers",
+    "category": "course",
+    "date": "2025-12-03",
+    "accessed": "2027-01-01",
+    "license": "CC BY 4.0 / Apache 2.0 (code)"
+  },
+  {
+    "id": "a-over",
+    "publisher": "Google",
+    "title": "Datasets: Dividing the original dataset",
+    "url": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets",
+    "category": "course",
+    "date": "2025-12-03",
+    "accessed": "2027-01-01",
+    "license": "CC BY 4.0 / Apache 2.0 (code)"
+  },
+  {
+    "id": "a-ms",
+    "publisher": "Microsoft Learn",
+    "title": "Introduction to Machine Learning Concepts",
+    "url": "https://learn.microsoft.com/en-us/training/modules/fundamentals-machine-learning/",
+    "category": "course",
+    "date": "2026-03-27",
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-harvard",
+    "publisher": "Harvard University",
+    "title": "CS50 AI · Lecture 4 · Learning",
+    "url": "https://cs50.harvard.edu/ai/notes/4/",
+    "category": "course",
+    "date": null,
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-sk",
+    "publisher": "scikit-learn",
+    "title": "Common pitfalls and recommended practices",
+    "url": "https://scikit-learn.org/stable/common_pitfalls.html",
+    "category": "docs",
+    "date": null,
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-anomaly",
+    "publisher": "scikit-learn",
+    "title": "Novelty and Outlier Detection",
+    "url": "https://scikit-learn.org/stable/modules/outlier_detection.html",
+    "category": "docs",
+    "date": null,
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-tok",
+    "publisher": "Hugging Face",
+    "title": "LLM Course · Tokenizers",
+    "url": "https://huggingface.co/learn/llm-course/chapter2/4",
+    "category": "course",
+    "date": null,
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-hf",
+    "publisher": "Hugging Face",
+    "title": "LLM Course · How do Transformers work?",
+    "url": "https://huggingface.co/learn/llm-course/chapter1/4",
+    "category": "course",
+    "date": null,
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-oac",
+    "publisher": "OpenAI",
+    "title": "How to count tokens with Tiktoken",
+    "url": "https://developers.openai.com/cookbook/examples/how_to_count_tokens_with_tiktoken",
+    "category": "docs",
+    "date": "2022-12-16",
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-gem",
+    "publisher": "Google",
+    "title": "Understand and count tokens",
+    "url": "https://aistudio.google.com/docs/tokens",
+    "category": "docs",
+    "date": null,
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-attention",
+    "publisher": "Vaswani et al.",
+    "title": "Attention Is All You Need",
+    "url": "https://arxiv.org/abs/1706.03762",
+    "category": "paper",
+    "date": "2023-08-02",
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-preference",
+    "publisher": "Ouyang et al.",
+    "title": "Training language models to follow instructions with human feedback",
+    "url": "https://arxiv.org/abs/2203.02155",
+    "category": "paper",
+    "date": "2022-03-04",
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-dpo",
+    "publisher": "Rafailov et al.",
+    "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+    "url": "https://arxiv.org/abs/2305.18290",
+    "category": "paper",
+    "date": "2024-07-29",
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-gen",
+    "publisher": "Hugging Face",
+    "title": "Transformers · Generation",
+    "url": "https://huggingface.co/docs/transformers/main_classes/text_generation",
+    "category": "docs",
+    "date": null,
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-hallu",
+    "publisher": "OpenAI",
+    "title": "Why language models hallucinate",
+    "url": "https://openai.com/index/why-language-models-hallucinate",
+    "category": "docs",
+    "date": "2025-09-05",
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-cache",
+    "publisher": "Hugging Face",
+    "title": "How caching works",
+    "url": "https://huggingface.co/docs/transformers/cache_explanation",
+    "category": "docs",
+    "date": null,
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-oaca",
+    "publisher": "OpenAI",
+    "title": "Prompt caching",
+    "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+    "category": "docs",
+    "date": null,
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-oar",
+    "publisher": "OpenAI",
+    "title": "Reasoning models",
+    "url": "https://developers.openai.com/api/docs/guides/reasoning",
+    "category": "docs",
+    "date": null,
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-nvidia",
+    "publisher": "NVIDIA",
+    "title": "NIM Benchmarking · Metrics",
+    "url": "https://docs.nvidia.com/nim/benchmarking/llm/metrics",
+    "category": "docs",
+    "date": "2026-10-05",
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-osi",
+    "publisher": "Open Source Initiative",
+    "title": "The Open Source AI Definition 1.0",
+    "url": "https://opensource.org/ai/open-source-ai-definition",
+    "category": "standard",
+    "date": null,
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-oap",
+    "publisher": "OpenAI",
+    "title": "Prompt engineering",
+    "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+    "category": "docs",
+    "date": null,
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-anthp",
+    "publisher": "Anthropic",
+    "title": "Prompt engineering overview",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+    "category": "docs",
+    "date": null,
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-anthc",
+    "publisher": "Anthropic",
+    "title": "Effective context engineering for AI agents",
+    "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+    "category": "docs",
+    "date": "2025-09-29",
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-injection",
+    "publisher": "OWASP",
+    "title": "LLM01:2025 Prompt Injection",
+    "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+    "category": "standard",
+    "date": "2025-04-17",
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-json",
+    "publisher": "JSON Schema",
+    "title": "Understanding JSON Schema · Objects",
+    "url": "https://json-schema.org/understanding-json-schema/reference/object",
+    "category": "docs",
+    "date": null,
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-oas",
+    "publisher": "OpenAI",
+    "title": "Structured model outputs",
+    "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+    "category": "docs",
+    "date": null,
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-lost",
+    "publisher": "Liu et al.",
+    "title": "Lost in the Middle: How Language Models Use Long Contexts",
+    "url": "https://arxiv.org/abs/2307.03172",
+    "category": "paper",
+    "date": "2023-11-20",
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-eval",
+    "publisher": "OpenAI",
+    "title": "Evaluation best practices",
+    "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+    "category": "docs",
+    "date": null,
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-query",
+    "publisher": "Microsoft Learn",
+    "title": "Kusto · where operator",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/where-operator?view=microsoft-fabric",
+    "category": "docs",
+    "date": "2024-08-20",
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-rag",
+    "publisher": "Lewis et al.",
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "url": "https://arxiv.org/abs/2005.11401",
+    "category": "paper",
+    "date": "2021-04-12",
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-anthr",
+    "publisher": "Anthropic",
+    "title": "Contextual retrieval in AI systems",
+    "url": "https://www.anthropic.com/research/contextual-retrieval",
+    "category": "docs",
+    "date": "2024-09-19",
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-ragsec",
+    "publisher": "OWASP",
+    "title": "Retrieval-Augmented Generation (RAG) Security Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html",
+    "category": "standard",
+    "date": null,
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-bm2",
+    "publisher": "Apache Lucene",
+    "title": "BM25Similarity · 9.12.1",
+    "url": "https://lucene.apache.org/core/9_12_1/core/org/apache/lucene/search/similarities/BM25Similarity.html",
+    "category": "docs",
+    "date": null,
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-search",
+    "publisher": "Sentence Transformers",
+    "title": "Semantic Search",
+    "url": "https://sbert.net/examples/sentence_transformer/applications/semantic-search/README.html",
+    "category": "docs",
+    "date": null,
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-hybrid",
+    "publisher": "Microsoft Learn",
+    "title": "Hybrid Search Overview · Azure AI Search",
+    "url": "https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview",
+    "category": "docs",
+    "date": "2026-11-17",
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-rg",
+    "publisher": "BurntSushi",
+    "title": "ripgrep · User Guide",
+    "url": "https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md",
+    "category": "repo",
+    "date": null,
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-relu",
+    "publisher": "Google",
+    "title": "Neural networks: Activation functions",
+    "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/activation-functions",
+    "category": "course",
+    "date": "2025-08-25",
+    "accessed": "2027-01-01",
+    "license": "CC BY 4.0 / Apache 2.0 (code)"
+  },
+  {
+    "id": "a-back",
+    "publisher": "Google",
+    "title": "Neural Networks: Training using backpropagation",
+    "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation",
+    "category": "course",
+    "date": "2025-12-15",
+    "accessed": "2027-01-01",
+    "license": "CC BY 4.0 / Apache 2.0 (code)"
+  },
+  {
+    "id": "a-equality",
+    "publisher": "Microsoft Learn",
+    "title": "Kusto · The case-sensitive == (equals) string operator",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/equals-cs-operator?view=microsoft-fabric",
+    "category": "docs",
+    "date": "2025-05-25",
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-neq",
+    "publisher": "Microsoft Learn",
+    "title": "Kusto · The case-sensitive != (not equals) string operator",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/not-equals-cs-operator?view=microsoft-fabric",
+    "category": "docs",
+    "date": "2024-08-20",
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-grep",
+    "publisher": "GNU Project",
+    "title": "GNU Grep 3.12",
+    "url": "https://www.gnu.org/software/grep/manual/grep.html",
+    "category": "docs",
+    "date": null,
+    "accessed": "2027-01-01",
+    "license": "GFDL-1.3-or-later"
+  },
+  {
+    "id": "a-chunk",
+    "publisher": "Microsoft Learn",
+    "title": "Chunk Documents · Azure AI Search",
+    "url": "https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-chunk-documents",
+    "category": "docs",
+    "date": "2026-11-17",
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-vec",
+    "publisher": "Microsoft Learn",
+    "title": "Vector Search Overview · Azure AI Search",
+    "url": "https://learn.microsoft.com/en-us/azure/search/vector-search-overview",
+    "category": "docs",
+    "date": "2026-11-17",
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-rrf",
+    "publisher": "Microsoft Learn",
+    "title": "Relevance scoring in hybrid search using Reciprocal Rank Fusion (RRF)",
+    "url": "https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking",
+    "category": "docs",
+    "date": "2026-11-17",
+    "accessed": "2027-01-01",
+    "license": null
+  },
+  {
+    "id": "a-filter",
+    "publisher": "Microsoft Learn",
+    "title": "Vector Query Filters · Azure AI Search",
+    "url": "https://learn.microsoft.com/en-us/azure/search/vector-search-filters",
+    "category": "docs",
+    "date": "2026-04-27",
+    "accessed": "2027-01-01",
+    "license": null
+  }
+]

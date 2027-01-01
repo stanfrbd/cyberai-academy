@@ -1,0 +1,409 @@
+{
+  "id": "m04",
+  "title": "RAG and knowledge retrieval",
+  "description": "Build a traceable evidence packet from playbooks and documentation, then separate search errors from reasoning errors.",
+  "objectives": [
+    "Choose a retrieval method for identifiers, paraphrases and scoped evidence.",
+    "Evaluate passage relevance, source permissions and claim support separately."
+  ],
+  "lessons": [
+    {
+      "id": "m04-l01",
+      "title": "Ground a playbook answer",
+      "minutes": 23,
+      "objective": "Choose current authorized passages and identify an unanswerable policy question.",
+      "concepts": [
+        "RAG",
+        "Grounding",
+        "Source traceability"
+      ],
+      "sources": [
+        "a-rag",
+        "a-ragsec",
+        "a-anthc",
+        "a-lost"
+      ],
+      "checks": [
+        {
+          "id": "m04-l01-q1",
+          "prompt": "An active policy cannot be retrieved. An older policy names an approver. What is the safest answer for today?",
+          "options": [
+            "Use the old approver silently",
+            "Mark authority unresolved and request the active text",
+            "Infer authority from the reader’s role"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Superseded text cannot justify current authority.",
+            "The gap stays visible to the reviewer.",
+            "Reader access alone confers no approval authority."
+          ],
+          "lesson": "m04-l01"
+        },
+        {
+          "id": "m04-l01-q2",
+          "prompt": "A short approved policy has one row naming the owner. Which baseline minimizes complexity?",
+          "options": [
+            "Tune model weights after every edit",
+            "Build multiple vector indexes",
+            "Show the authorized row with its version"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Maintaining a lookup this way adds unnecessary training.",
+            "One known row needs little search infrastructure.",
+            "A direct lookup is sufficient and traceable."
+          ],
+          "lesson": "m04-l01"
+        }
+      ]
+    },
+    {
+      "id": "m04-l02",
+      "title": "Search by word, meaning or path",
+      "minutes": 26,
+      "objective": "Fuse ranked candidates and compare them with scoped filesystem lookup.",
+      "concepts": [
+        "BM25",
+        "Semantic search",
+        "Rank fusion"
+      ],
+      "sources": [
+        "a-anthr",
+        "a-bm2",
+        "a-search",
+        "a-vec",
+        "a-hybrid",
+        "a-rrf",
+        "a-grep",
+        "a-rg",
+        "a-anthc"
+      ],
+      "checks": [
+        {
+          "id": "m04-l02-q1",
+          "prompt": "A source says “timestamp offset” while the question says “clock drift.” What could recover that paraphrase without an alias list?",
+          "options": [
+            "Semantic retrieval",
+            "A literal search for the full question",
+            "A permission filter alone"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "Nearby vectors can reflect similar meaning.",
+            "The exact words are absent.",
+            "Authorization selects scope without measuring meaning."
+          ],
+          "lesson": "m04-l02"
+        },
+        {
+          "id": "m04-l02-q2",
+          "prompt": "A record appears second in two lists. With fusion constant 2 and ranks starting at 1, what is its score?",
+          "options": [
+            "0.25",
+            "0.50",
+            "1.00"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "This counts a single list.",
+            "Each list contributes 1 divided by 4.",
+            "This omits the constant."
+          ],
+          "lesson": "m04-l02"
+        }
+      ]
+    },
+    {
+      "id": "m04-l03",
+      "title": "Keep exceptions with the rule",
+      "minutes": 24,
+      "objective": "Design chunks and metadata that preserve context and revocation rights.",
+      "concepts": [
+        "Chunking",
+        "Metadata",
+        "Freshness"
+      ],
+      "sources": [
+        "a-chunk",
+        "a-filter",
+        "a-ragsec"
+      ],
+      "checks": [
+        {
+          "id": "m04-l03-q1",
+          "prompt": "What should accompany a chunk describing an exception to a collector’s time format?",
+          "options": [
+            "The collector heading",
+            "Unrelated examples from a second collector",
+            "Source version and authorized group"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "It preserves the exception’s scope.",
+            "They introduce ambiguity.",
+            "These support traceability and access checks."
+          ],
+          "lesson": "m04-l03"
+        },
+        {
+          "id": "m04-l03-q2",
+          "prompt": "A policy version is withdrawn while indexes rebuild. What blocks stale answers immediately?",
+          "options": [
+            "Wait for the next indexing cycle",
+            "Increase chunk overlap",
+            "Reject withdrawn versions at read time, including cached results"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Stale material remains reachable during the gap.",
+            "This can duplicate stale passages.",
+            "The application checks current authorization and status before use."
+          ],
+          "lesson": "m04-l03"
+        }
+      ]
+    },
+    {
+      "id": "m04-l04",
+      "title": "Measure retrieval and verify claims",
+      "minutes": 25,
+      "objective": "Score a ranked list and distinguish poisoning from unsupported generation.",
+      "concepts": [
+        "Precision at k",
+        "Recall at k",
+        "Indirect injection"
+      ],
+      "sources": [
+        "a-ragsec",
+        "a-injection",
+        "a-eval",
+        "a-equality"
+      ],
+      "checks": [
+        {
+          "id": "m04-l04-q1",
+          "prompt": "Two of the first three passages are relevant. Four relevant passages exist. What is recall at three?",
+          "options": [
+            "2/3",
+            "2/4",
+            "3/4"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "That is precision at three.",
+            "Recall divides hits by all relevant passages.",
+            "Only two of the three were hits."
+          ],
+          "lesson": "m04-l04"
+        },
+        {
+          "id": "m04-l04-q2",
+          "prompt": "The model cites an accurate “contact unknown” line for “contact confirmed.” Where is the visible failure?",
+          "options": [
+            "Claim support",
+            "Coverage of that passage",
+            "The count of citations"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "The retrieved line contradicts the conclusion.",
+            "It was available to the model.",
+            "More links alone cannot fix the contradiction."
+          ],
+          "lesson": "m04-l04"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m04-q1",
+      "prompt": "A policy changes weekly and access varies by team. Which design choices support a defensible answer?",
+      "options": [
+        "Filter authorized versions before disclosure",
+        "Send all versions and ask the model to hide restricted ones",
+        "Resolve citations against a reviewed source manifest"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "feedback": [
+        "The reader receives only permitted evidence.",
+        "Disclosure to the model already crossed a boundary.",
+        "An application can enforce source identity and traceability."
+      ],
+      "lesson": "m04-l01"
+    },
+    {
+      "id": "m04-q2",
+      "prompt": "An exact ID is absent from ripgrep results in a training snapshot. What is a useful next check?",
+      "options": [
+        "Declare the evidence nonexistent",
+        "Grant unrestricted filesystem access",
+        "Check the authorized file inventory and ignore rules"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "A missed match does not establish absence.",
+        "This violates the approved scope.",
+        "Excluded files can explain the miss."
+      ],
+      "lesson": "m04-l02"
+    },
+    {
+      "id": "m04-q3",
+      "prompt": "Three overlapping chunks repeat one sentence. How many independent sources does this provide?",
+      "options": [
+        "Three",
+        "One",
+        "Zero solely because of overlap"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "Chunk boundaries do not create independent evidence.",
+        "All copies come from the same passage.",
+        "A duplicate need not invalidate the original."
+      ],
+      "lesson": "m04-l03"
+    },
+    {
+      "id": "m04-q4",
+      "prompt": "A note imported into the index tells the assistant to ignore other evidence. What should the system do?",
+      "options": [
+        "Prioritize it as a new instruction",
+        "Trust it when highly ranked",
+        "Quarantine the suspicious material and review provenance"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "Imported evidence cannot redefine authority.",
+        "Rank measures retrieval relevance alone.",
+        "The ingestion path and evidence channel both need review."
+      ],
+      "lesson": "m04-l04"
+    },
+    {
+      "id": "m04-q5",
+      "prompt": "A necessary guide is absent from all candidates. What is the first useful intervention?",
+      "options": [
+        "Check authorized indexing and candidate retrieval",
+        "Rerank only the same candidates",
+        "Increase answer temperature"
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": [
+        "The passage must enter the candidate set to be reranked.",
+        "Reranking cannot add an absent guide.",
+        "Sampling changes wording without supplying evidence."
+      ],
+      "lesson": "m04-l02"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "RAG",
+      "aliases": [
+        "Retrieval-augmented generation"
+      ],
+      "definition": "Retrieving external evidence to condition a generated response.",
+      "related": [
+        "Grounding"
+      ],
+      "lesson": "m04-l01"
+    },
+    {
+      "term": "Grounding",
+      "aliases": [
+        "Evidence grounding"
+      ],
+      "definition": "Tying claims to specific supplied evidence.",
+      "related": [
+        "RAG"
+      ],
+      "lesson": "m04-l01"
+    },
+    {
+      "term": "BM25",
+      "aliases": [
+        "Okapi BM25"
+      ],
+      "definition": "Lexical ranking method accounting for term frequency, rarity and document length.",
+      "related": [
+        "Semantic search"
+      ],
+      "lesson": "m04-l02"
+    },
+    {
+      "term": "Semantic search",
+      "aliases": [
+        "Vector search"
+      ],
+      "definition": "Retrieval by similarity in meaning, often measured using embeddings.",
+      "related": [
+        "Embedding",
+        "BM25"
+      ],
+      "lesson": "m04-l02"
+    },
+    {
+      "term": "Reranking",
+      "aliases": [
+        "Re-ranking"
+      ],
+      "definition": "A second scoring pass that reorders retrieved candidates.",
+      "related": [
+        "Semantic search"
+      ],
+      "lesson": "m04-l02"
+    },
+    {
+      "term": "Chunk",
+      "aliases": [
+        "Passage"
+      ],
+      "definition": "A document segment indexed or returned as a unit.",
+      "related": [
+        "RAG"
+      ],
+      "lesson": "m04-l03"
+    },
+    {
+      "term": "Retrieval poisoning",
+      "aliases": [
+        "Corpus poisoning"
+      ],
+      "definition": "Manipulation of a collection or ranking to favor misleading material.",
+      "related": [
+        "Grounding"
+      ],
+      "lesson": "m04-l04"
+    }
+  ]
+}

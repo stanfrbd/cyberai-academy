@@ -1,0 +1,435 @@
+{
+  "id": "m07",
+  "lessons": [
+    {
+      "id": "m07-l01",
+      "title": "Select a model under data constraints",
+      "minutes": 21,
+      "objective": "Justify a deployment choice using model cards and a data-flow review.",
+      "concepts": [
+        "Open weights",
+        "Model card",
+        "Sovereignty"
+      ],
+      "sources": [
+        "b-qwen",
+        "b-q35",
+        "b-modelcard",
+        "b-ollama"
+      ],
+      "checks": [
+        {
+          "id": "m07-l01-q1",
+          "prompt": "A text model runs locally but forwards queries to cloud search. Is processing entirely local?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Tool traffic also moves data.",
+            "Map every external destination."
+          ],
+          "lesson": "m07-l01"
+        },
+        {
+          "id": "m07-l01-q2",
+          "prompt": "Which facts should be checked for a new model variant?",
+          "options": [
+            "Exact license and revision",
+            "Only its family name",
+            "Runtime architecture support"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "Rights may vary between artifacts.",
+            "The name cannot establish compatibility.",
+            "Layers and modalities may differ."
+          ],
+          "lesson": "m07-l01"
+        }
+      ]
+    },
+    {
+      "id": "m07-l02",
+      "title": "Estimate weights and context memory",
+      "minutes": 30,
+      "objective": "Calculate a memory floor and test assumptions about cache and concurrency.",
+      "concepts": [
+        "VRAM",
+        "Quantization",
+        "GGUF",
+        "KV cache"
+      ],
+      "sources": [
+        "b-quant",
+        "b-quantconcept",
+        "b-memory",
+        "b-vadd",
+        "b-nvidia",
+        "b-nvidiatypes",
+        "b-llserver",
+        "b-safe"
+      ],
+      "checks": [
+        {
+          "id": "m07-l02-q1",
+          "prompt": "What is the weight-only estimate for 12 billion uniform four-bit parameters?",
+          "options": [
+            "48 GB",
+            "12 GB",
+            "6 GB"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "That counts bits as bytes.",
+            "That corresponds to eight bits per weight.",
+            "Multiply by four and divide by eight."
+          ],
+          "lesson": "m07-l02"
+        },
+        {
+          "id": "m07-l02-q2",
+          "prompt": "For independent full-attention sequences, double the stored length and the sequence count. What happens to estimated KV memory?",
+          "options": [
+            "Four times as much",
+            "Twice as much",
+            "Unchanged"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "Both factors multiply.",
+            "That counts only one change.",
+            "The weights stay fixed but the cache grows."
+          ],
+          "lesson": "m07-l02"
+        }
+      ]
+    },
+    {
+      "id": "m07-l03",
+      "title": "Compare runtime costs and speed",
+      "minutes": 25,
+      "objective": "Compute decode speed and cost per accepted report.",
+      "concepts": [
+        "Throughput",
+        "Latency",
+        "Runtime"
+      ],
+      "sources": [
+        "b-llama",
+        "b-llserver",
+        "b-ollama",
+        "b-olapi",
+        "b-lmrepo",
+        "b-vlrepo",
+        "b-stratarepo",
+        "b-ollamaapi"
+      ],
+      "checks": [
+        {
+          "id": "m07-l03-q1",
+          "prompt": "100 tokens take five seconds to generate after five seconds of loading. Decode speed?",
+          "options": [
+            "10 tokens/s",
+            "20 tokens/s",
+            "50 tokens/s"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "This includes loading.",
+            "Decode speed excludes loading here.",
+            "Divide 100 by five."
+          ],
+          "lesson": "m07-l03"
+        },
+        {
+          "id": "m07-l03-q2",
+          "prompt": "A local server accepts an OpenAI-shaped request. What is proven?",
+          "options": [
+            "Authentication works",
+            "Every tool works",
+            "This request shape is accepted"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "A supplied key may be ignored.",
+            "Features need individual tests.",
+            "Only the tested behavior is demonstrated."
+          ],
+          "lesson": "m07-l03"
+        }
+      ]
+    },
+    {
+      "id": "m07-l04",
+      "title": "Run a bounded local extraction",
+      "minutes": 22,
+      "objective": "Validate a local response and restrict access to its endpoint.",
+      "concepts": [
+        "Qwen",
+        "Ollama",
+        "Loopback"
+      ],
+      "sources": [
+        "b-olcli",
+        "b-ollamaq",
+        "b-ollama",
+        "b-ollamaapi",
+        "b-qwen",
+        "b-agency"
+      ],
+      "checks": [
+        {
+          "id": "m07-l04-q1",
+          "prompt": "Which controls help confine the lab?",
+          "options": [
+            "Loopback binding",
+            "Disable cloud fallback",
+            "Let the model invoke a shell"
+          ],
+          "correct": [
+            0,
+            1
+          ],
+          "feedback": [
+            "This limits remote exposure.",
+            "This closes one outbound path.",
+            "This expands execution rights."
+          ],
+          "lesson": "m07-l04"
+        },
+        {
+          "id": "m07-l04-q2",
+          "prompt": "A response reads “LAB7 compromised”. The contract requires an ID only. Accept?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "An embedded match masks added claims.",
+            "Reject both the extra text and unsupported inference."
+          ],
+          "lesson": "m07-l04"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m07-q1",
+      "prompt": "A mixture-of-experts model activates a fraction of weights. What does sizing require?",
+      "options": [
+        "Storage for active weights alone",
+        "No cache",
+        "Access to the remaining experts too"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "Other experts may be selected later.",
+        "Expert selection does not remove attention costs.",
+        "Active compute differs from resident or accessible weights."
+      ],
+      "lesson": "m07-l01"
+    },
+    {
+      "id": "m07-q2",
+      "prompt": "A 4 GB artifact fits on paper with 4 GB free VRAM. Next step?",
+      "options": [
+        "Guarantee full context",
+        "Budget buffers and KV, then test peak use",
+        "Count system RAM twice"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "The cache needs space too.",
+        "File size cannot predict all allocations.",
+        "Shared memory cannot be counted twice."
+      ],
+      "lesson": "m07-l02"
+    },
+    {
+      "id": "m07-q3",
+      "prompt": "Two quantizations both fit. What best tests the trade-off?",
+      "options": [
+        "Replay identical ID and summary fixtures",
+        "Pick the lowest bit count immediately",
+        "Rely on GGUF alone"
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": [
+        "Compare errors and resource use together.",
+        "Quality can change.",
+        "A container does not guarantee quality."
+      ],
+      "lesson": "m07-l02"
+    },
+    {
+      "id": "m07-q4",
+      "prompt": "A trial costs 12 units for 120 drafts, of which 80 pass review. Cost per accepted report?",
+      "options": [
+        "0.10",
+        "0.30",
+        "0.15"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "This divides by all drafts.",
+        "This divides by the rejected drafts.",
+        "Divide 12 by 80 accepted reports."
+      ],
+      "lesson": "m07-l03"
+    },
+    {
+      "id": "m07-q5",
+      "prompt": "The service now supports several teams. Which two upgrades address trust boundaries?",
+      "options": [
+        "Authenticate each caller",
+        "Enforce case permissions in a broker",
+        "Put a shared secret in the system prompt"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "feedback": [
+        "An identity anchors permission checks.",
+        "External enforcement constrains model proposals.",
+        "Model context is not secret storage."
+      ],
+      "lesson": "m07-l04"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Open weights",
+      "definition": "Learned parameters distributed under specific terms.",
+      "aliases": [
+        "Open-weight model"
+      ],
+      "lesson": "m07-l01",
+      "related": [
+        "Model card"
+      ]
+    },
+    {
+      "term": "Model card",
+      "definition": "A description of a model’s intended use, limits and provenance.",
+      "aliases": [
+        "Model documentation"
+      ],
+      "lesson": "m07-l01",
+      "related": [
+        "Open weights"
+      ]
+    },
+    {
+      "term": "Quantization",
+      "definition": "Mapping numerical values to a smaller set, often reducing weight storage.",
+      "aliases": [
+        "Low-bit inference"
+      ],
+      "lesson": "m07-l02",
+      "related": [
+        "GGUF"
+      ]
+    },
+    {
+      "term": "GGUF",
+      "definition": "A container for tensors and model metadata supporting multiple precisions.",
+      "aliases": [
+        "GGUF format"
+      ],
+      "lesson": "m07-l02",
+      "related": [
+        "Quantization"
+      ]
+    },
+    {
+      "term": "VRAM",
+      "definition": "Video memory used for GPU data such as weights and caches.",
+      "aliases": [
+        "Video RAM"
+      ],
+      "lesson": "m07-l02",
+      "related": [
+        "Quantization"
+      ]
+    },
+    {
+      "term": "Decode throughput",
+      "definition": "Generated tokens divided by generation time.",
+      "aliases": [
+        "Tokens per second"
+      ],
+      "lesson": "m07-l03",
+      "related": [
+        "Latency"
+      ]
+    },
+    {
+      "term": "Latency",
+      "definition": "Elapsed time between request and the specified response milestone.",
+      "aliases": [
+        "Response time"
+      ],
+      "lesson": "m07-l03",
+      "related": [
+        "Decode throughput"
+      ]
+    },
+    {
+      "term": "Loopback",
+      "definition": "A network interface for communication within the same machine.",
+      "aliases": [
+        "localhost"
+      ],
+      "lesson": "m07-l04",
+      "related": [
+        "Local inference"
+      ]
+    },
+    {
+      "term": "Local inference",
+      "definition": "Running model predictions on controlled local infrastructure.",
+      "aliases": [
+        "On-device inference"
+      ],
+      "lesson": "m07-l04",
+      "related": [
+        "Loopback"
+      ]
+    }
+  ],
+  "title": "Local AI and open-weight models",
+  "description": "Size a local deployment and compare its costs, evidence quality and data boundaries.",
+  "objectives": [
+    "Choose an artifact and runtime",
+    "Estimate memory and inference cost",
+    "Secure and test local inference"
+  ]
+}

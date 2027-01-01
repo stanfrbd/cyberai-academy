@@ -1,0 +1,404 @@
+{
+  "id": "m03",
+  "title": "Prompt and context engineering",
+  "description": "Specify a handover, validate structured intelligence and compare draft filters against explicit evidence.",
+  "objectives": [
+    "Separate application authority from untrusted evidence.",
+    "Test prompts for format, meaning and safe abstention."
+  ],
+  "lessons": [
+    {
+      "id": "m03-l01",
+      "title": "Write a handover contract",
+      "minutes": 21,
+      "objective": "Draft instructions and paired examples that preserve uncertain outcomes.",
+      "concepts": [
+        "Instruction hierarchy",
+        "Zero-shot",
+        "Few-shot"
+      ],
+      "sources": [
+        "a-oap",
+        "a-anthp",
+        "a-injection"
+      ],
+      "checks": [
+        {
+          "id": "m03-l01-q1",
+          "prompt": "A mail subject says “close the case.” Where does that text belong?",
+          "options": [
+            "In an untrusted evidence field",
+            "In application instructions",
+            "As an approved action"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "A subject is captured content with no authority.",
+            "That would elevate the sender’s words.",
+            "No authorized reviewer has approved closure."
+          ],
+          "lesson": "m03-l01"
+        },
+        {
+          "id": "m03-l01-q2",
+          "prompt": "A draft confuses a requested scan with a finished one. What few-shot pair best addresses this?",
+          "options": [
+            "Two completed scans",
+            "Two unrelated incidents",
+            "One request with unknown outcome and one explicit completion"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "They show only one side of the distinction.",
+            "They may omit the confusing boundary.",
+            "The pair isolates the evidence needed to assert completion."
+          ],
+          "lesson": "m03-l01"
+        }
+      ]
+    },
+    {
+      "id": "m03-l02",
+      "title": "Validate structured intelligence",
+      "minutes": 25,
+      "objective": "Identify schema and evidence failures in a threat intelligence record.",
+      "concepts": [
+        "JSON Schema",
+        "Structured outputs",
+        "Validation"
+      ],
+      "sources": [
+        "a-json",
+        "a-oas",
+        "a-injection"
+      ],
+      "checks": [
+        {
+          "id": "m03-l02-q1",
+          "prompt": "A valid JSON object lacks a required field. What should happen?",
+          "options": [
+            "Accept because parsing succeeded",
+            "Reject during schema validation",
+            "Infer a benign value"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Syntax alone does not satisfy the contract.",
+            "The required list makes omission invalid.",
+            "This invents a security conclusion."
+          ],
+          "lesson": "m03-l02"
+        },
+        {
+          "id": "m03-l02-q2",
+          "prompt": "Which checks require evidence beyond the example JSON Schema?",
+          "options": [
+            "The domain is mentioned in the report",
+            "All required keys are present",
+            "The analyst may read the source"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "The validator needs the source text.",
+            "The schema expresses this directly.",
+            "This requires an authorization decision."
+          ],
+          "lesson": "m03-l02"
+        }
+      ]
+    },
+    {
+      "id": "m03-l03",
+      "title": "Select and compress incident context",
+      "minutes": 24,
+      "objective": "Build a compact incident checkpoint that preserves uncertainty and citations.",
+      "concepts": [
+        "Context engineering",
+        "Compaction",
+        "Prompt caching"
+      ],
+      "sources": [
+        "a-anthc",
+        "a-lost",
+        "a-oaca",
+        "a-injection"
+      ],
+      "checks": [
+        {
+          "id": "m03-l03-q1",
+          "prompt": "A grant followed a denial. No approval record was supplied. Which checkpoint preserves the gap?",
+          "options": [
+            "Exception approved",
+            "Unauthorized access confirmed",
+            "Denial E1, grant E2, approval unknown"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "A grant alone cannot establish approval.",
+            "Missing evidence cannot establish a violation either.",
+            "It preserves sources and uncertainty."
+          ],
+          "lesson": "m03-l03"
+        },
+        {
+          "id": "m03-l03-q2",
+          "prompt": "A report omits a middle record. Which experiment isolates position effects?",
+          "options": [
+            "Switch models and shorten the packet",
+            "Move the record and hold the other content fixed",
+            "Delete the record"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Multiple changes confound interpretation.",
+            "This tests sensitivity to placement.",
+            "The model then lacks the evidence entirely."
+          ],
+          "lesson": "m03-l03"
+        }
+      ]
+    },
+    {
+      "id": "m03-l04",
+      "title": "Evaluate a prompt revision with KQL",
+      "minutes": 25,
+      "objective": "Check draft query behavior against fixtures and release criteria.",
+      "concepts": [
+        "KQL",
+        "Prompt versioning",
+        "Regression testing"
+      ],
+      "sources": [
+        "a-query",
+        "a-equality",
+        "a-neq",
+        "a-eval",
+        "a-anthp"
+      ],
+      "checks": [
+        {
+          "id": "m03-l04-q1",
+          "prompt": "Which value slips through Result != \"Allowed\" despite lacking an explicit denial?",
+          "options": [
+            "Unknown",
+            "Allowed",
+            "Denied"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "It differs from Allowed but carries no denial.",
+            "The filter excludes it.",
+            "It is an explicit denial."
+          ],
+          "lesson": "m03-l04"
+        },
+        {
+          "id": "m03-l04-q2",
+          "prompt": "Before comparing prompt revisions, what should remain fixed?",
+          "options": [
+            "Only the names of the authors",
+            "Model version and settings",
+            "Held-out fixtures and expectations"
+          ],
+          "correct": [
+            1,
+            2
+          ],
+          "feedback": [
+            "Authorship does not control model behavior.",
+            "This reduces competing explanations.",
+            "Both revisions face the same test."
+          ],
+          "lesson": "m03-l04"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m03-q1",
+      "prompt": "The interface wraps alert comments in delimiters. Which control actually prevents ticket closure?",
+      "options": [
+        "More explicit examples",
+        "No write access for the integration",
+        "An extra closing delimiter"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "Examples steer generation, with no permission enforcement.",
+        "The service cannot perform the forbidden action.",
+        "Punctuation cannot remove a capability."
+      ],
+      "lesson": "m03-l01"
+    },
+    {
+      "id": "m03-q2",
+      "prompt": "A schema allows only contact, source and domain. A draft also includes action. Which rule rejects it?",
+      "options": [
+        "additionalProperties set to false",
+        "Requiring source",
+        "An enum on contact"
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": [
+        "Undeclared properties are disallowed.",
+        "This checks presence only.",
+        "That limits a different field’s values."
+      ],
+      "lesson": "m03-l02"
+    },
+    {
+      "id": "m03-q3",
+      "prompt": "A provider returns a refusal during CTI extraction. How should the queue represent it?",
+      "options": [
+        "No contact observed",
+        "An accepted empty report",
+        "Extraction incomplete, review required"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "The refusal says nothing about contact.",
+        "That hides a processing failure.",
+        "The queue preserves a visible failure state."
+      ],
+      "lesson": "m03-l02"
+    },
+    {
+      "id": "m03-q4",
+      "prompt": "Which elements should survive compaction of contradictory incident accounts?",
+      "options": [
+        "Source IDs and times",
+        "A note about unresolved disagreement",
+        "A single confident verdict chosen for brevity"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "feedback": [
+        "They enable verification against originals.",
+        "Later steps must know the gap remains.",
+        "Compression cannot settle a dispute."
+      ],
+      "lesson": "m03-l03"
+    },
+    {
+      "id": "m03-q5",
+      "prompt": "A new prompt finds denials correctly but invents a missing column on another fixture. What should the maintainer do?",
+      "options": [
+        "Release on the successful fixture alone",
+        "Hold release and keep the failing fixture",
+        "Execute the draft against live logs to confirm"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "That ignores a known failure.",
+        "It becomes a reproducible regression case.",
+        "A known schema error already requires correction."
+      ],
+      "lesson": "m03-l04"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Zero-shot prompting",
+      "aliases": [
+        "Zero-shot"
+      ],
+      "definition": "Providing task instructions without a worked demonstration.",
+      "related": [
+        "Few-shot prompting"
+      ],
+      "lesson": "m03-l01"
+    },
+    {
+      "term": "Few-shot prompting",
+      "aliases": [
+        "Few-shot"
+      ],
+      "definition": "Including a small set of input and output examples in context.",
+      "related": [
+        "Zero-shot prompting"
+      ],
+      "lesson": "m03-l01"
+    },
+    {
+      "term": "JSON Schema",
+      "aliases": [
+        "Schema validation"
+      ],
+      "definition": "Language for describing constraints on JSON values and structure.",
+      "related": [
+        "Structured output"
+      ],
+      "lesson": "m03-l02"
+    },
+    {
+      "term": "Structured output",
+      "aliases": [
+        "Constrained output"
+      ],
+      "definition": "Response following a specified machine-readable format.",
+      "related": [
+        "JSON Schema"
+      ],
+      "lesson": "m03-l02"
+    },
+    {
+      "term": "Context engineering",
+      "aliases": [
+        "Context selection"
+      ],
+      "definition": "Designing what a model receives for a particular step.",
+      "related": [
+        "Compaction"
+      ],
+      "lesson": "m03-l03"
+    },
+    {
+      "term": "Compaction",
+      "aliases": [
+        "Context compression"
+      ],
+      "definition": "Replacing long context with a shorter state that retains essential information.",
+      "related": [
+        "Context engineering"
+      ],
+      "lesson": "m03-l03"
+    },
+    {
+      "term": "Regression test",
+      "aliases": [
+        "Regression testing"
+      ],
+      "definition": "Repeatable check that a change preserves a previously required behavior.",
+      "related": [
+        "Structured output"
+      ],
+      "lesson": "m03-l04"
+    }
+  ]
+}

@@ -1,0 +1,502 @@
+[
+  {
+    "id": "b-mcp",
+    "publisher": "Model Context Protocol",
+    "title": "Specification",
+    "category": "standard",
+    "date": "2026-07-28",
+    "license": null,
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-arch",
+    "publisher": "Model Context Protocol",
+    "title": "Architecture",
+    "category": "standard",
+    "date": "2026-07-28",
+    "license": null,
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/architecture",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-tools",
+    "publisher": "Model Context Protocol",
+    "title": "Tools",
+    "category": "standard",
+    "date": "2026-07-28",
+    "license": null,
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-wire",
+    "publisher": "Model Context Protocol",
+    "title": "Transports",
+    "category": "standard",
+    "date": "2026-07-28",
+    "license": null,
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-auth",
+    "publisher": "Model Context Protocol",
+    "title": "Authorization",
+    "category": "standard",
+    "date": "2026-07-28",
+    "license": null,
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-pypiproject",
+    "publisher": "Model Context Protocol",
+    "title": "MCP Python SDK 2.4.1",
+    "category": "repo",
+    "date": "2026-12-23",
+    "license": "MIT",
+    "url": "https://pypi.org/project/mcp/2.4.1/",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-mcppydoc",
+    "publisher": "Model Context Protocol",
+    "title": "MCP Python SDK",
+    "category": "docs",
+    "date": null,
+    "license": null,
+    "url": "https://py.sdk.modelcontextprotocol.io/",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-skill",
+    "publisher": "Agent Skills",
+    "title": "Specification",
+    "category": "standard",
+    "date": null,
+    "license": null,
+    "url": "https://agentskills.io/specification",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-work",
+    "publisher": "LangChain",
+    "title": "Workflows and agents",
+    "category": "docs",
+    "date": null,
+    "license": null,
+    "url": "https://docs.langchain.com/oss/python/langgraph/workflows-agents",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-graph",
+    "publisher": "LangChain",
+    "title": "Persistence",
+    "category": "docs",
+    "date": null,
+    "license": null,
+    "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-retry",
+    "publisher": "LangChain",
+    "title": "Fault tolerance",
+    "category": "docs",
+    "date": null,
+    "license": null,
+    "url": "https://docs.langchain.com/oss/python/langgraph/fault-tolerance",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-aws",
+    "publisher": "Amazon Web Services",
+    "title": "Making retries safe with idempotent APIs",
+    "category": "docs",
+    "date": null,
+    "license": null,
+    "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-codexrepo",
+    "publisher": "OpenAI",
+    "title": "Codex CLI",
+    "category": "repo",
+    "date": null,
+    "license": "Apache-2.0",
+    "url": "https://github.com/openai/codex",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-clauderepo",
+    "publisher": "Anthropic",
+    "title": "Claude Code",
+    "category": "repo",
+    "date": null,
+    "license": "Commercial terms apply",
+    "url": "https://github.com/anthropics/claude-code",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-geminirepo",
+    "publisher": "Google",
+    "title": "Gemini CLI",
+    "category": "repo",
+    "date": null,
+    "license": "Apache-2.0",
+    "url": "https://github.com/google-gemini/gemini-cli",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-github",
+    "publisher": "GitHub",
+    "title": "GitHub Copilot on GitHub.com and GitHub Mobile",
+    "category": "docs",
+    "date": null,
+    "license": null,
+    "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-qwen",
+    "publisher": "Qwen",
+    "title": "Qwen3-0.6B",
+    "category": "docs",
+    "date": "2025-07-26",
+    "license": "Apache-2.0",
+    "url": "https://huggingface.co/Qwen/Qwen3-0.6B",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-q35",
+    "publisher": "Qwen",
+    "title": "Qwen3.5-0.8B",
+    "category": "docs",
+    "date": "2026-03-02",
+    "license": "Apache-2.0",
+    "url": "https://huggingface.co/Qwen/Qwen3.5-0.8B",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-quant",
+    "publisher": "Hugging Face",
+    "title": "GGUF",
+    "category": "docs",
+    "date": null,
+    "license": null,
+    "url": "https://huggingface.co/docs/hub/gguf",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-memory",
+    "publisher": "Hugging Face",
+    "title": "Cache strategies",
+    "category": "docs",
+    "date": null,
+    "license": null,
+    "url": "https://huggingface.co/docs/transformers/en/kv_cache",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-nvidia",
+    "publisher": "NVIDIA",
+    "title": "GPU Performance Background User’s Guide",
+    "category": "docs",
+    "date": "2023-02-01",
+    "license": null,
+    "url": "https://docs.nvidia.com/deeplearning/performance/dl-performance-gpu-background/index.html",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-llama",
+    "publisher": "ggml-org",
+    "title": "llama.cpp",
+    "category": "repo",
+    "date": null,
+    "license": "MIT",
+    "url": "https://github.com/ggml-org/llama.cpp",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-ollama",
+    "publisher": "Ollama",
+    "title": "Local FAQ",
+    "category": "docs",
+    "date": null,
+    "license": null,
+    "url": "https://docs.ollama.com/faq",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-ollamaq",
+    "publisher": "Ollama",
+    "title": "qwen3:0.6b",
+    "category": "docs",
+    "date": null,
+    "license": "Apache-2.0 (model)",
+    "url": "https://ollama.com/library/qwen3:0.6b",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-ollamaapi",
+    "publisher": "Ollama",
+    "title": "Generate a response",
+    "category": "docs",
+    "date": null,
+    "license": null,
+    "url": "https://docs.ollama.com/api/generate",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-vlrepo",
+    "publisher": "vLLM Project",
+    "title": "vLLM",
+    "category": "repo",
+    "date": null,
+    "license": "Apache-2.0",
+    "url": "https://github.com/vllm-project/vllm",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-lmrepo",
+    "publisher": "LM Studio",
+    "title": "LM Studio Python SDK",
+    "category": "repo",
+    "date": null,
+    "license": "MIT (SDK)",
+    "url": "https://github.com/lmstudio-ai/lmstudio-python",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-stratarepo",
+    "publisher": "Niko1221",
+    "title": "Strata",
+    "category": "repo",
+    "date": "2027-01-01",
+    "license": "MIT",
+    "url": "https://github.com/Niko1221/Strata",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-ow26",
+    "publisher": "OWASP GenAI Security Project",
+    "title": "Top 10 for LLM Applications 2026",
+    "category": "standard",
+    "date": "2026",
+    "license": "CC BY-SA 4.0",
+    "url": "https://genai.owasp.org/top-10-for-llm-applications-2026/",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-owaspagent",
+    "publisher": "OWASP GenAI Security Project",
+    "title": "Top 10 for Agentic Applications 2026",
+    "category": "standard",
+    "date": "2026",
+    "license": "CC BY-SA 4.0",
+    "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-inj",
+    "publisher": "OWASP GenAI Security Project",
+    "title": "LLM01:2025 Prompt Injection",
+    "category": "standard",
+    "date": "2025",
+    "license": "CC BY-SA 4.0",
+    "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-agency",
+    "publisher": "OWASP GenAI Security Project",
+    "title": "LLM06:2025 Excessive Agency",
+    "category": "standard",
+    "date": "2025",
+    "license": "CC BY-SA 4.0",
+    "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-owaspmit",
+    "publisher": "OWASP GenAI Security Project",
+    "title": "LLM05:2025 Improper Output Handling",
+    "category": "standard",
+    "date": "2025",
+    "license": "CC BY-SA 4.0",
+    "url": "https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-owaspsupply",
+    "publisher": "OWASP GenAI Security Project",
+    "title": "LLM03:2025 Supply Chain",
+    "category": "standard",
+    "date": "2025",
+    "license": "CC BY-SA 4.0",
+    "url": "https://genai.owasp.org/llmrisk/llm032025-supply-chain/",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-slsa",
+    "publisher": "SLSA",
+    "title": "Provenance, v1.2",
+    "category": "standard",
+    "date": null,
+    "license": null,
+    "url": "https://slsa.dev/spec/v1.2/provenance",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-atlasdata",
+    "publisher": "MITRE",
+    "title": "ATLAS data",
+    "category": "repo",
+    "date": "2026-12-23",
+    "license": "Apache-2.0",
+    "url": "https://github.com/mitre-atlas/atlas-data",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-gdpr",
+    "publisher": "European Union",
+    "title": "Regulation (EU) 2016/679, Articles 5 and 32",
+    "category": "standard",
+    "date": "2016-04-27",
+    "license": null,
+    "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-quantconcept",
+    "publisher": "Hugging Face",
+    "title": "Quantization concepts",
+    "category": "docs",
+    "date": null,
+    "license": null,
+    "url": "https://huggingface.co/docs/transformers/en/quantization/concept_guide",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-nvidiatypes",
+    "publisher": "NVIDIA",
+    "title": "TensorRT Accuracy Considerations",
+    "category": "docs",
+    "date": null,
+    "license": null,
+    "url": "https://docs.nvidia.com/deeplearning/tensorrt/latest/inference-library/accuracy-considerations.html",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-vadd",
+    "publisher": "Hugging Face",
+    "title": "How caching works",
+    "category": "docs",
+    "date": null,
+    "license": null,
+    "url": "https://huggingface.co/docs/transformers/main/en/cache_explanation",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-olcli",
+    "publisher": "Ollama",
+    "title": "CLI Reference",
+    "category": "docs",
+    "date": null,
+    "license": null,
+    "url": "https://docs.ollama.com/cli",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-olapi",
+    "publisher": "Ollama",
+    "title": "OpenAI compatibility",
+    "category": "docs",
+    "date": null,
+    "license": null,
+    "url": "https://docs.ollama.com/api/openai-compatibility",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-llserver",
+    "publisher": "ggml-org",
+    "title": "llama.cpp HTTP Server",
+    "category": "repo",
+    "date": null,
+    "license": "MIT",
+    "url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-safe",
+    "publisher": "Hugging Face",
+    "title": "Safetensors",
+    "category": "docs",
+    "date": null,
+    "license": null,
+    "url": "https://huggingface.co/docs/safetensors/index",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-modelcard",
+    "publisher": "Hugging Face",
+    "title": "Model Cards",
+    "category": "docs",
+    "date": null,
+    "license": null,
+    "url": "https://huggingface.co/docs/hub/model-cards",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-aiact",
+    "publisher": "European Union",
+    "title": "Regulation (EU) 2024/1689, Article 4",
+    "category": "standard",
+    "date": "2024-06-13",
+    "license": null,
+    "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-sec",
+    "publisher": "OWASP",
+    "title": "LLM Prompt Injection Prevention Cheat Sheet",
+    "category": "docs",
+    "date": null,
+    "license": "CC BY-SA 4.0",
+    "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/master/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.md",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-log",
+    "publisher": "OWASP",
+    "title": "Logging Cheat Sheet",
+    "category": "docs",
+    "date": null,
+    "license": "CC BY-SA 4.0",
+    "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/master/cheatsheets/Logging_Cheat_Sheet.md",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-secret",
+    "publisher": "OWASP",
+    "title": "Secrets Management Cheat Sheet",
+    "category": "docs",
+    "date": null,
+    "license": "CC BY-SA 4.0",
+    "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/master/cheatsheets/Secrets_Management_Cheat_Sheet.md",
+    "accessed": "2027-01-01"
+  },
+  {
+    "id": "b-threat",
+    "publisher": "OWASP",
+    "title": "Threat Modeling",
+    "category": "docs",
+    "date": null,
+    "license": null,
+    "url": "https://raw.githubusercontent.com/OWASP/www-community/master/pages/Threat_Modeling.md",
+    "accessed": "2027-01-01"
+  }
+]

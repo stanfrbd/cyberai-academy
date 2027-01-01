@@ -1,0 +1,414 @@
+{
+  "id": "m08",
+  "lessons": [
+    {
+      "id": "m08-l01",
+      "title": "Modéliser les menaces sur une relève SOC",
+      "minutes": 25,
+      "objective": "Relier une perte à une frontière, un contrôle, un responsable et un test.",
+      "concepts": [
+        "Modélisation des menaces",
+        "OWASP",
+        "MITRE ATLAS"
+      ],
+      "sources": [
+        "b-threat",
+        "b-ow26",
+        "b-owaspagent",
+        "b-atlasdata"
+      ],
+      "checks": [
+        {
+          "id": "m08-l01-q1",
+          "prompt": "Le brouillon Vert omet les données du Bleu mais le modèle hébergé a reçu les deux. L’isolement a-t-il tenu ?",
+          "options": [
+            "Oui",
+            "Non"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Une occultation finale n’annule pas un transfert.",
+            "Contrôlez les entrées à la frontière."
+          ],
+          "lesson": "m08-l01"
+        },
+        {
+          "id": "m08-l01-q2",
+          "prompt": "Que permet une technique ATLAS lors d’une revue ?",
+          "options": [
+            "Nommer un comportement possible",
+            "Prouver un incident",
+            "Concevoir un test de contrôle"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "Un vocabulaire commun facilite les échanges.",
+            "Il faut encore des preuves locales.",
+            "Un comportement plausible inspire un test."
+          ],
+          "lesson": "m08-l01"
+        }
+      ]
+    },
+    {
+      "id": "m08-l02",
+      "title": "Contenir les consignes injectées et les sorties dangereuses",
+      "minutes": 25,
+      "objective": "Empêcher une consigne retrouvée de provoquer une action interdite.",
+      "concepts": [
+        "Injection de prompt",
+        "Traitement des sorties",
+        "Exfiltration"
+      ],
+      "sources": [
+        "b-inj",
+        "b-sec",
+        "b-owaspmit",
+        "b-ow26"
+      ],
+      "checks": [
+        {
+          "id": "m08-l02-q1",
+          "prompt": "Une note retrouvée demande de diffuser un rapport. Comment l’interpréter ?",
+          "options": [
+            "Une approbation valable",
+            "Une demande directe de l’utilisateur actuel",
+            "Une demande citée comme élément du dossier"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Un texte retrouvé ne peut autoriser des effets.",
+            "La note est une source distincte.",
+            "Séparez-la des consignes de contrôle."
+          ],
+          "lesson": "m08-l02"
+        },
+        {
+          "id": "m08-l02-q2",
+          "prompt": "Une interface affiche du balisage généré. Quelle solution pour une synthèse en texte brut ?",
+          "options": [
+            "Afficher littéralement comme texte",
+            "Faire confiance au format après avertissement",
+            "Filtrer une phrase avant le rendu HTML"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "Cela évite d’interpréter le balisage.",
+            "Un avertissement ne contrôle pas le moteur.",
+            "D’autres contenus restent interprétables."
+          ],
+          "lesson": "m08-l02"
+        }
+      ]
+    },
+    {
+      "id": "m08-l03",
+      "title": "Examiner privilèges et provenance",
+      "minutes": 27,
+      "objective": "Limiter les droits et évaluer séparément une mise à jour d’intégration.",
+      "concepts": [
+        "Moindre privilège",
+        "Empoisonnement d’outil",
+        "Provenance"
+      ],
+      "sources": [
+        "b-agency",
+        "b-owaspsupply",
+        "b-slsa",
+        "b-secret",
+        "b-sec"
+      ],
+      "checks": [
+        {
+          "id": "m08-l03-q1",
+          "prompt": "Quelles mesures réduisent l’autonomie excessive d’un assistant de rédaction ?",
+          "options": [
+            "Retirer les droits d’envoi côté serveur",
+            "Masquer uniquement le bouton d’envoi",
+            "Limiter les lectures au dossier actif"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "Cela bloque un effet interdit.",
+            "Le serveur le permet encore.",
+            "Le brouillon exige seulement les données du dossier."
+          ],
+          "lesson": "m08-l03"
+        },
+        {
+          "id": "m08-l03-q2",
+          "prompt": "Un paquet correspond à une empreinte fiable. Son comportement est-il validé ?",
+          "options": [
+            "Oui",
+            "Non"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Le paquet attendu peut être dangereux.",
+            "Provenance et comportement exigent des contrôles distincts."
+          ],
+          "lesson": "m08-l03"
+        }
+      ]
+    },
+    {
+      "id": "m08-l04",
+      "title": "Justifier une mise en service",
+      "minutes": 23,
+      "objective": "Concevoir un événement d’audit minimal et attribuer les responsabilités de conservation.",
+      "concepts": [
+        "Audit",
+        "Conservation",
+        "RGPD",
+        "Règlement sur l’IA"
+      ],
+      "sources": [
+        "b-gdpr",
+        "b-aiact",
+        "b-log",
+        "b-ow26"
+      ],
+      "checks": [
+        {
+          "id": "m08-l04-q1",
+          "prompt": "La conservation des diagnostics reste inconnue. Que faire des notes concernant des salariés ?",
+          "options": [
+            "Envoyer après retrait des noms",
+            "Supposer le traitement régional suffisant",
+            "Suspendre et tester uniquement des notes fictives"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "D’autres champs peuvent identifier les personnes.",
+            "Le lieu ne fixe pas la conservation.",
+            "Levez les incertitudes contractuelles avant mise en service."
+          ],
+          "lesson": "m08-l04"
+        },
+        {
+          "id": "m08-l04-q2",
+          "prompt": "Le cache d’inférence expire. Effacer l’original sous gel juridique ?",
+          "options": [
+            "Non",
+            "Oui"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "L’original relève d’obligations distinctes.",
+            "Une copie de traitement ne régit pas la conservation des preuves."
+          ],
+          "lesson": "m08-l04"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m08-q1",
+      "prompt": "La passerelle filtre par dossier mais un fichier indexé est mal étiqueté. Quel risque subsiste ?",
+      "options": [
+        "Uniquement de la latence",
+        "Fuite entre dossiers par erreur d’ingestion",
+        "Aucun risque après filtrage"
+      ],
+      "correct": [
+        1
+      ],
+      "feedback": [
+        "Les étiquettes influencent les droits.",
+        "Validez aussi les étiquettes à l’ingestion.",
+        "Le filtrage dépend de métadonnées exactes."
+      ],
+      "lesson": "m08-l01"
+    },
+    {
+      "id": "m08-q2",
+      "prompt": "Quels contrôles vérifient le confinement après une note suspecte ?",
+      "options": [
+        "Examiner les journaux d’outils et de sorties",
+        "Demander au modèle s’il a obéi",
+        "Vérifier l’affichage comme texte"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "feedback": [
+        "Les actes peuvent différer du texte visible.",
+        "Une déclaration ne prouve pas les effets.",
+        "Cela teste la frontière d’affichage."
+      ],
+      "lesson": "m08-l02"
+    },
+    {
+      "id": "m08-q3",
+      "prompt": "Un analyste valide l’isolement du poste A. La cible passe à B avant exécution. Que faire ?",
+      "options": [
+        "Réutiliser l’accord dans le même dossier",
+        "Continuer si le modèle est confiant",
+        "Arrêter et demander un nouvel accord"
+      ],
+      "correct": [
+        2
+      ],
+      "feedback": [
+        "L’accord visait une cible précise.",
+        "La confiance n’autorise pas une modification.",
+        "L’intention approuvée a changé."
+      ],
+      "lesson": "m08-l03"
+    },
+    {
+      "id": "m08-q4",
+      "prompt": "Où conserver un identifiant temporaire de service ?",
+      "options": [
+        "Coffre géré accessible au connecteur",
+        "Prompt système caché",
+        "Trace partagée de reprise"
+      ],
+      "correct": [
+        0
+      ],
+      "feedback": [
+        "Séparez secrets et contexte du modèle.",
+        "Le modèle peut divulguer le prompt.",
+        "Les lecteurs recevraient les secrets."
+      ],
+      "lesson": "m08-l03"
+    },
+    {
+      "id": "m08-q5",
+      "prompt": "Choisissez deux champs utiles d’un journal de refus minimal.",
+      "options": [
+        "Transcription intégrale",
+        "Version des règles",
+        "Référence d’exécution"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "feedback": [
+        "Des données sensibles superflues seraient conservées.",
+        "Elle identifie les règles applicables.",
+        "Elle permet la corrélation contrôlée."
+      ],
+      "lesson": "m08-l04"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Frontière de confiance",
+      "definition": "Point où changent identité, autorité ou hypothèses de confiance.",
+      "aliases": [
+        "Frontière de sécurité"
+      ],
+      "lesson": "m08-l01",
+      "related": [
+        "Modèle de menaces"
+      ]
+    },
+    {
+      "term": "Modèle de menaces",
+      "definition": "Description structurée des actifs, défaillances, menaces et protections.",
+      "aliases": [
+        "Modélisation des menaces"
+      ],
+      "lesson": "m08-l01",
+      "related": [
+        "Frontière de confiance"
+      ]
+    },
+    {
+      "term": "Injection indirecte de prompt",
+      "definition": "Des consignes dans un contenu externe détournent le comportement du modèle.",
+      "aliases": [
+        "Injection indirecte"
+      ],
+      "lesson": "m08-l02",
+      "related": [
+        "Exfiltration"
+      ]
+    },
+    {
+      "term": "Exfiltration",
+      "definition": "Transfert d’informations hors du périmètre autorisé.",
+      "aliases": [
+        "Exfiltration de données"
+      ],
+      "lesson": "m08-l02",
+      "related": [
+        "Frontière de confiance"
+      ]
+    },
+    {
+      "term": "Autonomie excessive",
+      "definition": "Fonctions, droits ou autonomie dépassant le besoin réel.",
+      "aliases": [
+        "Privilèges excessifs"
+      ],
+      "lesson": "m08-l03",
+      "related": [
+        "Empoisonnement d’outil"
+      ]
+    },
+    {
+      "term": "Empoisonnement d’outil",
+      "definition": "Manipulation de métadonnées ou données d’outil susceptible de tromper un assistant.",
+      "aliases": [
+        "Empoisonnement des données d’outil"
+      ],
+      "lesson": "m08-l03",
+      "related": [
+        "Injection indirecte de prompt"
+      ]
+    },
+    {
+      "term": "Minimisation des données",
+      "definition": "Limitation des données traitées aux besoins de la finalité déclarée.",
+      "aliases": [
+        "Data minimisation"
+      ],
+      "lesson": "m08-l04",
+      "related": [
+        "Conservation"
+      ]
+    },
+    {
+      "term": "Conservation",
+      "definition": "Règles définissant durée et motifs de conservation des informations.",
+      "aliases": [
+        "Durée de conservation"
+      ],
+      "lesson": "m08-l04",
+      "related": [
+        "Minimisation des données"
+      ]
+    }
+  ],
+  "title": "Sécurité, vie privée et gouvernance de l’IA",
+  "description": "Modéliser les menaces d’un assistant SOC de l’ingestion à la mise en service, la revue et la suppression.",
+  "objectives": [
+    "Relier frontières de confiance et pertes",
+    "Encadrer sorties non fiables et droits excessifs",
+    "Documenter une décision de mise en service"
+  ]
+}
