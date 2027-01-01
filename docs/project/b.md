@@ -18,3 +18,7 @@ M08 authored in EN/FR. OWASP rendered cheat sheet pages returned 403. Reviewed r
 Author checks passed for 16 lessons per language, 52 questions per language, option and feedback lengths, answer bounds, all 50 references used, Python and shell syntax, and JSON code blocks. The combined 393 lesson minutes include worked exercises and checks. Four 10-minute assessments bring the strand to 433 minutes. Optional lab estimates add 45 minutes. These are design budgets, with no learner pilot or runtime installation verification.
 
 Peer review tightened shift and failure semantics, standalone question context and French wording. Added a quick weight conversion before the selection simulation. The consolidated bibliography now reuses a-injection for m08.
+
+## Integrated workshops
+
+Added m05–m08-l05 in both languages as four 30-minute transfer exercises covering restore-test authorization, bounded bulletin generation, a bilingual hardware decision and customer isolation. Each includes preparation, independent work, a comparison and time for self-review and checks. The final strand comprises 20 lessons and 60 questions per language, 513 lesson minutes plus 40 assessment minutes, with 45 optional local minutes separate. Verified the five timed blocks per workshop total 30 minutes, parsed JSON snippets, recomputed the two weight and cache tables, and loaded the shared validated data module. Independent review caught the missing copy field and policy version in the initial fixtures. Both are now explicit in English and French.

@@ -251,7 +251,7 @@
       "checks": [
         {
           "id": "m04-l05-q1",
-          "prompt": "Which records apply on April 1 when D1 ends and D2 starts, with D3 still active?",
+          "prompt": "Start dates are inclusive and end dates exclusive. Which records apply on April 1 when D1 ends and D2 starts, with D3 still active?",
           "options": [
             "D2 and D3",
             "D1 and D3",

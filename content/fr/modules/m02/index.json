@@ -267,7 +267,7 @@
         },
         {
           "id": "m02-l05-q2",
-          "prompt": "La voie T exige désormais 2 secondes supplémentaires de transcription. À paramètres constants, que se passe-t-il ?",
+          "prompt": "La voie T prend 5 secondes pour un délai de 6 secondes. Préparer une transcription ajoute désormais 2 secondes. À paramètres constants, que se passe-t-il ?",
           "options": [
             "Le total atteint 7 secondes et dépasse le délai",
             "Le total reste de 5 secondes",

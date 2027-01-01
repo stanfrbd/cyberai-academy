@@ -26,3 +26,14 @@ The strand budgets 367 minutes for lessons and checks plus 40 minutes for four q
 | 04 | 108 | 78 | 76 |
 
 This is a generous budget for reconstructing examples, working through alternatives, simulations and review. Reading straight through takes much less time. Observe learners solving the exercises independently in both languages before treating these estimates as typical durations.
+
+## Follow-up after workshop integration
+
+Read the four additional bilingual workshops and eight paired checks. The first 16 lessons and assessments above are unchanged in duration. The final strand has 20 lessons, 60 questions and 527 minutes including four timed 30-minute workshops. The independent review found the following.
+
+- **m01-l05** gives a cost of 10 for B and C, versus 4 for D and A, with a tie at 4 under equal penalties. This prioritization problem complements the later m05 restore-receipt lookup, where the deliverable is an authorization contract.
+- **m02-l05** leaves 808 and 48 tokens for T and C after the extra packet. Completion takes 5 and 7.5 seconds respectively. The unsupported timestamp also fails independent of latency.
+- **m03-l05** keeps provisional dates distinct from conflicts and excludes the unverified instruction. Checked that both language versions preserve the four status codes.
+- **m04-l05** makes the inclusive start and exclusive end explicit. Both failed retrievals score 0.5 for precision and recall while only one crosses the permission boundary. Confirmed the earlier m04-l04-q2 feedback correction in English.
+
+Requested additional standalone context in checks m01-l05-q1, m02-l05-q2 and m04-l05-q1 so a learner opening the quiz separately can recover the relevant assumptions.

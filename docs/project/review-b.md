@@ -17,3 +17,22 @@ Reopened both Qwen model cards, Ollama model listing, FAQ, generate and compatib
 ## Time
 
 The metadata totals 433 minutes including four module assessments, excluding the two optional local labs of 20 and 25 minutes. Approximately 6,000 English and 6,400 French whitespace-separated items including code precede optional sections or appear in other required lessons. A planning check at 100 items per minute plus 15 minutes per worked exercise, two minutes per lesson question and the four 10-minute assessments gives about 408 minutes in French, leaving about 25 minutes for additional interaction and navigation. These are assumptions, not timed learner observations. Pilot testing should measure independent design work and the difference between novice and experienced readers.
+
+## Workshop addendum
+
+Reviewed four additional EN/FR workshops and eight question pairs with feedback. This brings the reviewed systems strand to 20 lessons, 60 questions and 553 required minutes including the original assessments. Each workshop allocates 30 minutes including five for self-review and checks.
+
+- m05-l05 separates a completed backup from a successful restore test. Requested copy status in the example result fields, so the assistant can substantiate both parts of the answer.
+- m06-l05 leaves three credits and two seconds after retry, insufficient for a four-second draft. Requested the policy version be stated in the brief, since the solution records v2.
+- m07-l05 yields 6.01 and 8.34 GiB for three sequences, 0.20 and 0.30 per accepted case. Neither candidate meets both requirements. The language and capacity trade-off is clear.
+- m08-l05 separates a confirmed input violation from an unknown downstream disclosure. The exercise requires positive and negative tests of model input and logs, with named owners.
+
+These workshops repeat themes such as recovery and language-specific performance with different deliverables. m05 designs a read-only interface and m10 preserves a correction trail. m07 compares memory and cost while m11 diagnoses a hidden language regression.
+
+Workshop follow-up. Verified the author added the copy status and named policy v2 in both languages.
+
+## Optional comprehensive assessment
+
+Read both versions of the 11 questions, alternatives and explanations against their lesson references. A separate data check confirmed one matching lesson per required module in order, stable IDs, equal answer keys and equal option and feedback counts. The intended decisions align with the teaching examples. For instance, adding false positives while holding eight true positives and two misses fixed leaves recall at 8/10 and reduces precision.
+
+The initial binary format makes a short recall exercise with limited diagnostic depth. Recommended adding several scenario choices, clarifying the French timeout and HTML safety wording, and making the shared source error conditional in English. A repeated log entry need not be wrong to lack independent corroboration. Keep the assessment optional and interpret it alongside evidence of practical work.

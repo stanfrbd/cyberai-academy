@@ -242,7 +242,7 @@
       "checks": [
         {
           "id": "m01-l05-q1",
-          "prompt": "Both policies find one gap. Why does one cost less?",
+          "prompt": "Two policies each inspect two jobs and find one of two gaps with different penalties. Why does one policy cost less?",
           "options": [
             "It inspects fewer jobs",
             "It misses the less costly gap",

@@ -242,7 +242,7 @@
       "checks": [
         {
           "id": "m01-l05-q1",
-          "prompt": "Les deux règles trouvent une lacune. Pourquoi le coût diffère-t-il ?",
+          "prompt": "Deux règles inspectent chacune deux tâches et détectent une des deux lacunes dont les pénalités diffèrent. Pourquoi l’une coûte-t-elle moins cher ?",
           "options": [
             "Elle inspecte moins de tâches",
             "Elle manque la lacune la moins coûteuse",

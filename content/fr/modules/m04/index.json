@@ -251,7 +251,7 @@
       "checks": [
         {
           "id": "m04-l05-q1",
-          "prompt": "Quelles pièces s’appliquent au 1er avril si D1 se termine et D2 commence, D3 restant actif ?",
+          "prompt": "Les dates de début sont incluses et les dates de fin exclues. Quelles pièces s’appliquent au 1er avril si D1 se termine et D2 commence, D3 restant actif ?",
           "options": [
             "D2 et D3",
             "D1 et D3",

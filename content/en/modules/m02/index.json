@@ -267,7 +267,7 @@
         },
         {
           "id": "m02-l05-q2",
-          "prompt": "Route T now needs 2 extra seconds to prepare a transcription. If all else stays fixed, what happens?",
+          "prompt": "Route T takes 5 seconds with a 6-second deadline. Preparing a transcription now adds 2 seconds. If all else stays fixed, what happens?",
           "options": [
             "Total reaches 7 seconds and misses the deadline",
             "The total stays at 5 seconds",
