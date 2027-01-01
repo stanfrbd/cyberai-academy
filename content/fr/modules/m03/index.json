@@ -227,6 +227,62 @@
           "lesson": "m03-l04"
         }
       ]
+    },
+    {
+      "id": "m03-l05",
+      "title": "Atelier · Examiner des annonces de support",
+      "minutes": 30,
+      "objective": "Écrire et tester un contrat qui préserve les prévisions et les dates contradictoires.",
+      "concepts": [
+        "Autorité des sources",
+        "Contrat de sortie",
+        "Cas de non-régression"
+      ],
+      "sources": [
+        "a-oap",
+        "a-anthp",
+        "a-json",
+        "a-oas",
+        "a-injection"
+      ],
+      "checks": [
+        {
+          "id": "m03-l05-q1",
+          "prompt": "Une annonce officielle prévoit un support jusqu’en juin. Quelle réponse respecte le contrat ?",
+          "options": [
+            "confirmed avec le 30 juin",
+            "tentative avec null",
+            "unknown sans source"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Cela invente une certitude et un jour.",
+            "Seule une prévision est étayée.",
+            "Il existe une prévision pertinente."
+          ],
+          "lesson": "m03-l05"
+        },
+        {
+          "id": "m03-l05-q2",
+          "prompt": "Une fiche valide selon le schéma cite un autre produit de la gamme. Quel contrôle le détecte ?",
+          "options": [
+            "Format de date",
+            "Présence de la liste des sources",
+            "Comparer chaque source à la cible exacte"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "L’autre produit peut avoir une date valide.",
+            "Une référence erronée remplit aussi la liste.",
+            "Produit et version doivent tous deux correspondre."
+          ],
+          "lesson": "m03-l05"
+        }
+      ]
     }
   ],
   "quiz": [

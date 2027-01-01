@@ -228,6 +228,62 @@
           "lesson": "m02-l04"
         }
       ]
+    },
+    {
+      "id": "m02-l05",
+      "title": "Atelier · Dimensionner une description accessible",
+      "minutes": 30,
+      "objective": "Comparer deux traitements multimodaux selon les contraintes de preuve, de contexte et de délai.",
+      "concepts": [
+        "Multimodalité",
+        "Latence",
+        "Abstention"
+      ],
+      "sources": [
+        "a-gem",
+        "a-gen",
+        "a-hallu",
+        "a-nvidia",
+        "a-oar"
+      ],
+      "checks": [
+        {
+          "id": "m02-l05-q1",
+          "prompt": "La voie C termine en 4 secondes mais invente toujours UTC. Que faire ?",
+          "options": [
+            "Accepter car le délai est respecté",
+            "Activer le cache pour vérifier le fuseau",
+            "Rejeter le fuseau sans preuve"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Le contrôle des preuves reste distinct.",
+            "Le cache réutilise des calculs sans établir les faits absents.",
+            "Seule l’heure locale visible est disponible."
+          ],
+          "lesson": "m02-l05"
+        },
+        {
+          "id": "m02-l05-q2",
+          "prompt": "La voie T exige désormais 2 secondes supplémentaires de transcription. À paramètres constants, que se passe-t-il ?",
+          "options": [
+            "Le total atteint 7 secondes et dépasse le délai",
+            "Le total reste de 5 secondes",
+            "Le brouillon utilise plus de jetons de sortie"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "La préparation s’ajoute aux cinq secondes initiales.",
+            "Cela exclut la préparation ajoutée.",
+            "Seul le temps de préparation change."
+          ],
+          "lesson": "m02-l05"
+        }
+      ]
     }
   ],
   "quiz": [

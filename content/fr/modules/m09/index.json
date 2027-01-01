@@ -218,6 +218,60 @@
           ]
         }
       ]
+    },
+    {
+      "id": "m09-l05",
+      "title": "Atelier • examiner une correspondance de domaine",
+      "minutes": 30,
+      "objective": "Rédiger une fiche de chasse délimitée avec résultats attendus, fausses alertes et décision de revue.",
+      "concepts": [
+        "validité d’un indicateur",
+        "témoin négatif",
+        "couverture"
+      ],
+      "sources": [
+        "c-sentinel",
+        "c-cti",
+        "c-security"
+      ],
+      "checks": [
+        {
+          "id": "m09-l05-q1",
+          "lesson": "m09-l05",
+          "prompt": "Un résolveur DNS a renvoyé une adresse. Que permet d’établir cette seule trace ?",
+          "options": [
+            "Une session web a commencé",
+            "Un poste a été compromis",
+            "Le résolveur a fourni une réponse"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Cela exige une trace de connexion.",
+            "Un exercice peut produire les mêmes traces.",
+            "C’est le résultat observé."
+          ]
+        },
+        {
+          "id": "m09-l05-q2",
+          "lesson": "m09-l05",
+          "prompt": "Une affectation de sonde relevée à 13 h 45 n’a pas d’heure de début. Quel effet sur un résultat de 13 h 42 ?",
+          "options": [
+            "Conserver et vérifier l’affectation antérieure",
+            "Écarter tous les événements de ce poste",
+            "Augmenter automatiquement la gravité"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "L’inventaire offre une hypothèse dont la date reste incertaine.",
+            "Le rôle actuel ne suffit pas à expliquer le passé.",
+            "Une date manquante ne démontre aucun dommage."
+          ]
+        }
+      ]
     }
   ],
   "quiz": [

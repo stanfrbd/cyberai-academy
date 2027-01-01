@@ -231,6 +231,62 @@
           "lesson": "m04-l04"
         }
       ]
+    },
+    {
+      "id": "m04-l05",
+      "title": "Workshop · Reconstruct a retention policy",
+      "minutes": 30,
+      "objective": "Audit a historical lookup for date validity, access control and evidence coverage.",
+      "concepts": [
+        "Effective dates",
+        "Scoped retrieval",
+        "Recall"
+      ],
+      "sources": [
+        "a-ragsec",
+        "a-filter",
+        "a-chunk",
+        "a-eval"
+      ],
+      "checks": [
+        {
+          "id": "m04-l05-q1",
+          "prompt": "Which records apply on April 1 when D1 ends and D2 starts, with D3 still active?",
+          "options": [
+            "D2 and D3",
+            "D1 and D3",
+            "D1 and D2"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "The start is inclusive and the end exclusive.",
+            "D1 is no longer applicable.",
+            "This includes an expired rule and omits the clock definition."
+          ],
+          "lesson": "m04-l05"
+        },
+        {
+          "id": "m04-l05-q2",
+          "prompt": "A cached March answer cites D1. What must be checked before reuse?",
+          "options": [
+            "Whether the answer is short",
+            "Current permission to consult D1",
+            "The effective date of the question"
+          ],
+          "correct": [
+            1,
+            2
+          ],
+          "feedback": [
+            "Length proves nothing about authorization.",
+            "Historical access can be revoked.",
+            "The requested date determines the applicable version."
+          ],
+          "lesson": "m04-l05"
+        }
+      ]
     }
   ],
   "quiz": [

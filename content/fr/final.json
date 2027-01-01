@@ -1,0 +1,178 @@
+[
+  {
+    "id": "final-q01",
+    "lesson": "m01-l01",
+    "prompt": "Un classifieur déterministe donne toujours le même score au même message. Peut-il utiliser des paramètres appris ?",
+    "correct": [
+      0
+    ],
+    "options": [
+      "Oui",
+      "Non"
+    ],
+    "feedback": [
+      "La règle peut être apprise avant une inférence à paramètres fixes.",
+      "La répétabilité ne révèle pas comment la règle a été obtenue."
+    ]
+  },
+  {
+    "id": "final-q02",
+    "lesson": "m02-l03",
+    "prompt": "Une réponse à basse température est reproduite trois fois. L’accord établit-il son exactitude ?",
+    "correct": [
+      1
+    ],
+    "options": [
+      "Oui",
+      "Non"
+    ],
+    "feedback": [
+      "La même erreur plausible peut se répéter.",
+      "Vérifiez une source indépendante avant de vous y fier."
+    ]
+  },
+  {
+    "id": "final-q03",
+    "lesson": "m03-l02",
+    "prompt": "Un résumé respecte le schéma strict. Peut-on accepter ses identifiants sans vérifier le dossier ?",
+    "correct": [
+      1
+    ],
+    "options": [
+      "Oui",
+      "Non"
+    ],
+    "feedback": [
+      "La structure ne prouve pas l’appartenance au dossier.",
+      "Vérifiez chaque identifiant dans le dossier autorisé et contrôlez ce qu’il démontre."
+    ]
+  },
+  {
+    "id": "final-q04",
+    "lesson": "m04-l01",
+    "prompt": "Faut-il exclure les documents inaccessibles avant de fournir les preuves au modèle ?",
+    "correct": [
+      0
+    ],
+    "options": [
+      "Oui",
+      "Non"
+    ],
+    "feedback": [
+      "Appliquez les droits du lecteur avant toute divulgation.",
+      "Filtrer uniquement la réponse expose le modèle à des données réservées."
+    ]
+  },
+  {
+    "id": "final-q05",
+    "lesson": "m05-l02",
+    "prompt": "La découverte d’un outil distant autorise-t-elle son appel pour le dossier courant ?",
+    "correct": [
+      1
+    ],
+    "options": [
+      "Oui",
+      "Non"
+    ],
+    "feedback": [
+      "L’annonce d’une capacité ne donne aucun droit.",
+      "Vérifiez le périmètre et l’identité à l’exécution."
+    ]
+  },
+  {
+    "id": "final-q06",
+    "lesson": "m06-l03",
+    "prompt": "Une mise à jour expire. Faut-il vérifier son résultat avant une reprise non idempotente ?",
+    "correct": [
+      0
+    ],
+    "options": [
+      "Oui",
+      "Non"
+    ],
+    "feedback": [
+      "Un succès tardif pourrait entraîner un doublon.",
+      "Un délai dépassé ne prouve pas un échec."
+    ]
+  },
+  {
+    "id": "final-q07",
+    "lesson": "m07-l02",
+    "prompt": "Des poids sur quatre bits tiennent en mémoire GPU avec 100 Mio libres. Cela garantit-il le traitement d’un long contexte ?",
+    "correct": [
+      1
+    ],
+    "options": [
+      "Oui",
+      "Non"
+    ],
+    "feedback": [
+      "Les poids ne sont qu’une allocation parmi d’autres.",
+      "Prévoyez cache, tampons et moteur puis mesurez le pic."
+    ]
+  },
+  {
+    "id": "final-q08",
+    "lesson": "m08-l02",
+    "prompt": "Un modèle de page fiable peut-il afficher du HTML brut généré par IA puisque la source était interne ?",
+    "correct": [
+      1
+    ],
+    "options": [
+      "Oui",
+      "Non"
+    ],
+    "feedback": [
+      "Des données internes peuvent contenir des consignes non fiables.",
+      "Encodez selon le contexte de sortie et interdisez l’exécution."
+    ]
+  },
+  {
+    "id": "final-q09",
+    "lesson": "m09-l03",
+    "prompt": "Une détection sur l’image cible doit-elle inclure un test négatif où seul le processus parent porte ce nom ?",
+    "correct": [
+      0
+    ],
+    "options": [
+      "Oui",
+      "Non"
+    ],
+    "feedback": [
+      "Il révèle une confusion de champs malgré une syntaxe valide.",
+      "Des exemples positifs seuls peuvent masquer une confusion."
+    ]
+  },
+  {
+    "id": "final-q10",
+    "lesson": "m10-l03",
+    "prompt": "Deux synthèses reprennent la même entrée de journal. Apportent-elles une confirmation indépendante ?",
+    "correct": [
+      1
+    ],
+    "options": [
+      "Oui",
+      "Non"
+    ],
+    "feedback": [
+      "Toutes deux héritent de la même erreur éventuelle.",
+      "Remontez à l’unique observation d’origine."
+    ]
+  },
+  {
+    "id": "final-q11",
+    "lesson": "m11-l02",
+    "prompt": "Un détecteur repère 8 positifs sur 10. En ajoutant uniquement des fausses alertes, le rappel peut-il rester stable alors que la précision baisse ?",
+    "correct": [
+      0
+    ],
+    "options": [
+      "Oui",
+      "Non"
+    ],
+    "feedback": [
+      "Le rappel reste à 8/10. Plus de prédictions positives réduisent la précision.",
+      "Les faux positifs modifient le dénominateur de la précision, sans effet sur le rappel."
+    ]
+  }
+]

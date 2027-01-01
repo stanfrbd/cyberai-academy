@@ -229,6 +229,62 @@
           "lesson": "m07-l04"
         }
       ]
+    },
+    {
+      "id": "m07-l05",
+      "title": "Workshop · Approve a bilingual local service",
+      "minutes": 30,
+      "objective": "Combine per-language acceptance, hardware and cost gates in a release memo.",
+      "concepts": [
+        "Memory budget",
+        "Concurrency",
+        "Acceptance testing"
+      ],
+      "sources": [
+        "b-quantconcept",
+        "b-memory",
+        "b-vadd",
+        "b-modelcard"
+      ],
+      "checks": [
+        {
+          "id": "m07-l05-q1",
+          "prompt": "We require 23 acceptable titles per language. A trial gives 25 English and 22 French. Does the total of 47 qualify?",
+          "options": [
+            "Yes, it exceeds 46",
+            "No, French is below the gate",
+            "Yes, if the model fits memory"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "The gate applies separately to each language.",
+            "The aggregate hides the shortfall.",
+            "Memory cannot waive quality requirements."
+          ],
+          "lesson": "m07-l05"
+        },
+        {
+          "id": "m07-l05-q2",
+          "prompt": "A smaller quantization is proposed after a failed capacity test. What must be checked again?",
+          "options": [
+            "Quality in both languages",
+            "Only the original file size",
+            "Peak memory with required concurrency"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "Rounding can change the outputs.",
+            "The new artifact and its runtime costs matter.",
+            "One sequence alone cannot demonstrate the service target."
+          ],
+          "lesson": "m07-l05"
+        }
+      ]
     }
   ],
   "quiz": [

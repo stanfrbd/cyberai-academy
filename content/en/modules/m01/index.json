@@ -222,6 +222,62 @@
           "lesson": "m01-l04"
         }
       ]
+    },
+    {
+      "id": "m01-l05",
+      "title": "Workshop · Set backup review priorities",
+      "minutes": 30,
+      "objective": "Compare a model with a criticality rule using explicit costs and independent labels.",
+      "concepts": [
+        "Decision costs",
+        "Selection bias",
+        "Supervision"
+      ],
+      "sources": [
+        "a-ml",
+        "a-clas",
+        "a-sk",
+        "a-over"
+      ],
+      "checks": [
+        {
+          "id": "m01-l05-q1",
+          "prompt": "Both policies find one gap. Why does one cost less?",
+          "options": [
+            "It inspects fewer jobs",
+            "It misses the less costly gap",
+            "It never inspects usable data"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Both spend two inspection slots.",
+            "The missed tiers incur different penalties.",
+            "Each selects one usable job."
+          ],
+          "lesson": "m01-l05"
+        },
+        {
+          "id": "m01-l05-q2",
+          "prompt": "Which choices improve the next evaluation?",
+          "options": [
+            "Audit some unselected jobs",
+            "Use future drill results as input features",
+            "Replay on later cases"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "This can reveal hidden misses.",
+            "This leaks the target.",
+            "Fresh cases reduce dependence on this sample."
+          ],
+          "lesson": "m01-l05"
+        }
+      ]
     }
   ],
   "quiz": [

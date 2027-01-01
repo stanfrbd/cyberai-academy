@@ -228,6 +228,62 @@
           "lesson": "m02-l04"
         }
       ]
+    },
+    {
+      "id": "m02-l05",
+      "title": "Workshop · Budget an accessible caption",
+      "minutes": 30,
+      "objective": "Compare two multimodal processing routes against evidence, context and latency constraints.",
+      "concepts": [
+        "Multimodality",
+        "Latency",
+        "Abstention"
+      ],
+      "sources": [
+        "a-gem",
+        "a-gen",
+        "a-hallu",
+        "a-nvidia",
+        "a-oar"
+      ],
+      "checks": [
+        {
+          "id": "m02-l05-q1",
+          "prompt": "Route C now finishes in 4 seconds but still invents UTC. What follows?",
+          "options": [
+            "Accept because latency passes",
+            "Enable caching to verify the zone",
+            "Reject the unsupported zone"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "The evidence test is separate.",
+            "Caching reuses computation without establishing missing facts.",
+            "Only the visible local time is available."
+          ],
+          "lesson": "m02-l05"
+        },
+        {
+          "id": "m02-l05-q2",
+          "prompt": "Route T now needs 2 extra seconds to prepare a transcription. If all else stays fixed, what happens?",
+          "options": [
+            "Total reaches 7 seconds and misses the deadline",
+            "The total stays at 5 seconds",
+            "The draft uses more output tokens"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "Preparation adds to the original five seconds.",
+            "This excludes the added preparation.",
+            "Only preparation time changed."
+          ],
+          "lesson": "m02-l05"
+        }
+      ]
     }
   ],
   "quiz": [

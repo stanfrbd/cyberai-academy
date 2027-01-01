@@ -222,6 +222,62 @@
           ]
         }
       ]
+    },
+    {
+      "id": "m10-l05",
+      "title": "Atelier • rectifier une note après réception de nouveaux éléments",
+      "minutes": 30,
+      "objective": "Préparer un rectificatif versionné qui conserve preuves, destinataires et questions ouvertes.",
+      "concepts": [
+        "conservation",
+        "rectificatif",
+        "indépendance des sources"
+      ],
+      "sources": [
+        "c-custody",
+        "c-forensic",
+        "c-ir",
+        "c-logging"
+      ],
+      "checks": [
+        {
+          "id": "m10-l05-q1",
+          "lesson": "m10-l05",
+          "prompt": "Un tableau de bord reprend l’événement de démarrage de l’ordonnanceur. Combien d’origines indépendantes ?",
+          "options": [
+            "Deux",
+            "Une",
+            "Aucune"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Deux interfaces peuvent reprendre un même événement.",
+            "Le tableau de bord dépend de la trace de l’ordonnanceur.",
+            "L’ordonnanceur fournit une observation."
+          ]
+        },
+        {
+          "id": "m10-l05-q2",
+          "lesson": "m10-l05",
+          "prompt": "Un nouvel export vérifié contredit une note approuvée. Quelles étapes renforcent la traçabilité ?",
+          "options": [
+            "Marquer l’ancienne note comme remplacée",
+            "Écraser l’approbation initiale",
+            "Suivre les accusés de réception du rectificatif validé"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "Cela préserve l’historique de décision.",
+            "Cela efface qui a approuvé quoi.",
+            "Cela aide à repérer les destinataires qui s’appuient encore sur l’ancienne conclusion."
+          ]
+        }
+      ]
     }
   ],
   "quiz": [

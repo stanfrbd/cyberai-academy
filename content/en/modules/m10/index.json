@@ -222,6 +222,62 @@
           ]
         }
       ]
+    },
+    {
+      "id": "m10-l05",
+      "title": "Workshop • correct a briefing after new evidence",
+      "minutes": 30,
+      "objective": "Prepare a versioned correction that preserves evidence, recipients and unresolved questions.",
+      "concepts": [
+        "custody",
+        "correction",
+        "source independence"
+      ],
+      "sources": [
+        "c-custody",
+        "c-forensic",
+        "c-ir",
+        "c-logging"
+      ],
+      "checks": [
+        {
+          "id": "m10-l05-q1",
+          "lesson": "m10-l05",
+          "prompt": "A dashboard repeats the scheduler’s start event. How many independent origins are there?",
+          "options": [
+            "Two",
+            "One",
+            "Zero"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Distinct interfaces can repeat one event.",
+            "The dashboard depends on the scheduler record.",
+            "The scheduler supplied an observation."
+          ]
+        },
+        {
+          "id": "m10-l05-q2",
+          "lesson": "m10-l05",
+          "prompt": "A new verified export contradicts an approved briefing. Which two steps support traceability?",
+          "options": [
+            "Mark the prior briefing superseded",
+            "Overwrite the original approval",
+            "Track acknowledgements of the approved correction"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "This preserves its decision history.",
+            "This erases who approved what.",
+            "This helps identify recipients still relying on the old conclusion."
+          ]
+        }
+      ]
     }
   ],
   "quiz": [

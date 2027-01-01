@@ -215,6 +215,61 @@
           "lesson": "m06-l04"
         }
       ]
+    },
+    {
+      "id": "m06-l05",
+      "title": "Atelier · Reprendre la rédaction d’un bulletin de maintenance",
+      "minutes": 30,
+      "objective": "Tracer l’exécution sous budget et organiser la relève après expiration d’un délai.",
+      "concepts": [
+        "Orchestration",
+        "Échéance",
+        "Point de reprise"
+      ],
+      "sources": [
+        "b-work",
+        "b-graph",
+        "b-retry",
+        "b-aws"
+      ],
+      "checks": [
+        {
+          "id": "m06-l05-q1",
+          "prompt": "La rédaction exige quatre secondes et trois crédits. À la septième seconde sur neuf, il reste trois crédits. Que faire ?",
+          "options": [
+            "Lancer car les fonds suffisent",
+            "Réinitialiser le délai à la reprise",
+            "Utiliser une fiche fixe validée"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Le temps est une contrainte distincte.",
+            "La reprise n’annule pas l’échéance.",
+            "Les deux secondes restantes ne couvrent pas la rédaction."
+          ],
+          "lesson": "m06-l05"
+        },
+        {
+          "id": "m06-l05-q2",
+          "prompt": "Le calendrier change après une comparaison enregistrée. Que faut-il revalider ?",
+          "options": [
+            "La comparaison avec le nouveau calendrier autorisé",
+            "Uniquement la formulation du brouillon",
+            "Rien si les avis sont inchangés"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "La conclusion conservée dépend de l’ancienne version.",
+            "Les preuves ont changé.",
+            "Le calendrier est aussi une dépendance."
+          ],
+          "lesson": "m06-l05"
+        }
+      ]
     }
   ],
   "quiz": [

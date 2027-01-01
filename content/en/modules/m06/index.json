@@ -215,6 +215,61 @@
           "lesson": "m06-l04"
         }
       ]
+    },
+    {
+      "id": "m06-l05",
+      "title": "Workshop · Recover a maintenance bulletin",
+      "minutes": 30,
+      "objective": "Produce a budgeted run trace and safe handoff after a timeout.",
+      "concepts": [
+        "Orchestration",
+        "Deadline",
+        "Checkpoint"
+      ],
+      "sources": [
+        "b-work",
+        "b-graph",
+        "b-retry",
+        "b-aws"
+      ],
+      "checks": [
+        {
+          "id": "m06-l05-q1",
+          "prompt": "Drafting needs four seconds and three credits. At second seven of nine, three credits remain. What is permitted?",
+          "options": [
+            "Dispatch because funds remain",
+            "Reset the clock on resume",
+            "Use a validated fixed handoff"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Time is a separate constraint.",
+            "Resumption cannot erase the deadline.",
+            "The two remaining seconds cannot cover drafting."
+          ],
+          "lesson": "m06-l05"
+        },
+        {
+          "id": "m06-l05-q2",
+          "prompt": "The calendar changed after a saved comparison. Which part needs revalidation?",
+          "options": [
+            "The comparison against the newly authorized calendar",
+            "Only the wording of the old draft",
+            "Nothing if the notices are unchanged"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "A saved conclusion depends on the old version.",
+            "The underlying evidence changed.",
+            "The calendar is another dependency."
+          ],
+          "lesson": "m06-l05"
+        }
+      ]
     }
   ],
   "quiz": [

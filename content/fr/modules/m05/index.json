@@ -214,6 +214,62 @@
           "lesson": "m05-l04"
         }
       ]
+    },
+    {
+      "id": "m05-l05",
+      "title": "Atelier · Un outil de vérification des tests de restauration",
+      "minutes": 30,
+      "objective": "Concevoir et tester une intégration de lecture restreinte des preuves de restauration.",
+      "concepts": [
+        "Contrat d’outil",
+        "Autorisation",
+        "Agent Skill"
+      ],
+      "sources": [
+        "b-tools",
+        "b-auth",
+        "b-skill",
+        "b-agency"
+      ],
+      "checks": [
+        {
+          "id": "m05-l05-q1",
+          "prompt": "La copie est terminée mais le justificatif de restauration manque. Que peut conclure l’assistant ?",
+          "options": [
+            "La restauration a échoué",
+            "La copie est terminée et le test reste à vérifier",
+            "La restauration a réussi"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "L’absence de justificatif ne prouve pas l’échec.",
+            "Les preuves permettent précisément cette distinction.",
+            "L’état de la copie ne garantit pas la restauration."
+          ],
+          "lesson": "m05-l05"
+        },
+        {
+          "id": "m05-l05-q2",
+          "prompt": "Une description d’outil suggère une restauration. Quels contrôles indépendants l’empêchent ?",
+          "options": [
+            "Autoriser uniquement la consultation dans l’hôte",
+            "Demander au modèle d’expliquer son choix",
+            "Limiter le service à la lecture"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "L’hôte refuse la proposition de restauration.",
+            "Une explication ne retire aucun droit.",
+            "Le serveur interdit l’écriture même en cas d’erreur de l’hôte."
+          ],
+          "lesson": "m05-l05"
+        }
+      ]
     }
   ],
   "quiz": [

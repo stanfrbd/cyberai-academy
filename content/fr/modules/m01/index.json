@@ -222,6 +222,62 @@
           "lesson": "m01-l04"
         }
       ]
+    },
+    {
+      "id": "m01-l05",
+      "title": "Atelier · Prioriser les contrôles de sauvegarde",
+      "minutes": 30,
+      "objective": "Comparer un modèle à une règle de criticité avec coûts explicites et étiquettes indépendantes.",
+      "concepts": [
+        "Coût des décisions",
+        "Biais de sélection",
+        "Supervision"
+      ],
+      "sources": [
+        "a-ml",
+        "a-clas",
+        "a-sk",
+        "a-over"
+      ],
+      "checks": [
+        {
+          "id": "m01-l05-q1",
+          "prompt": "Les deux règles trouvent une lacune. Pourquoi le coût diffère-t-il ?",
+          "options": [
+            "Elle inspecte moins de tâches",
+            "Elle manque la lacune la moins coûteuse",
+            "Elle ne contrôle aucune donnée exploitable"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Les deux utilisent deux créneaux.",
+            "Les pénalités varient selon la criticité.",
+            "Chacune sélectionne une tâche exploitable."
+          ],
+          "lesson": "m01-l05"
+        },
+        {
+          "id": "m01-l05-q2",
+          "prompt": "Quels choix améliorent la prochaine évaluation ?",
+          "options": [
+            "Auditer des tâches écartées",
+            "Utiliser les résultats futurs comme entrées",
+            "Rejouer sur des cas ultérieurs"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "Cela peut révéler des omissions cachées.",
+            "Cela divulgue la cible.",
+            "Des cas inédits limitent la dépendance à cet échantillon."
+          ],
+          "lesson": "m01-l05"
+        }
+      ]
     }
   ],
   "quiz": [

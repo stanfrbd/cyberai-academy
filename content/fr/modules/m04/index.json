@@ -231,6 +231,62 @@
           "lesson": "m04-l04"
         }
       ]
+    },
+    {
+      "id": "m04-l05",
+      "title": "Atelier · Reconstituer une règle de conservation",
+      "minutes": 30,
+      "objective": "Contrôler la validité temporelle, les habilitations et la couverture d’une recherche historique.",
+      "concepts": [
+        "Dates d’effet",
+        "Recherche ciblée",
+        "Rappel"
+      ],
+      "sources": [
+        "a-ragsec",
+        "a-filter",
+        "a-chunk",
+        "a-eval"
+      ],
+      "checks": [
+        {
+          "id": "m04-l05-q1",
+          "prompt": "Quelles pièces s’appliquent au 1er avril si D1 se termine et D2 commence, D3 restant actif ?",
+          "options": [
+            "D2 et D3",
+            "D1 et D3",
+            "D1 et D2"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "Le début est inclus et la fin exclue.",
+            "D1 n’est plus applicable.",
+            "Cela inclut une règle expirée et omet le début du délai."
+          ],
+          "lesson": "m04-l05"
+        },
+        {
+          "id": "m04-l05-q2",
+          "prompt": "Une réponse de mars en cache cite D1. Que vérifier avant réutilisation ?",
+          "options": [
+            "La brièveté de la réponse",
+            "Le droit actuel de consulter D1",
+            "La date d’effet de la question"
+          ],
+          "correct": [
+            1,
+            2
+          ],
+          "feedback": [
+            "La longueur ne démontre aucun droit.",
+            "L’accès à une archive peut être retiré.",
+            "La date visée détermine la version applicable."
+          ],
+          "lesson": "m04-l05"
+        }
+      ]
     }
   ],
   "quiz": [

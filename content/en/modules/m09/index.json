@@ -218,6 +218,60 @@
           ]
         }
       ]
+    },
+    {
+      "id": "m09-l05",
+      "title": "Workshop • a domain match under review",
+      "minutes": 30,
+      "objective": "Produce a scoped hunt record with expected matches, false alarms and a review decision.",
+      "concepts": [
+        "indicator validity",
+        "negative control",
+        "coverage"
+      ],
+      "sources": [
+        "c-sentinel",
+        "c-cti",
+        "c-security"
+      ],
+      "checks": [
+        {
+          "id": "m09-l05-q1",
+          "lesson": "m09-l05",
+          "prompt": "A DNS resolver returned an address. What can this record alone establish?",
+          "options": [
+            "A web session began",
+            "A device was compromised",
+            "The resolver supplied an answer"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "That requires connection evidence.",
+            "An exercise can produce identical records.",
+            "That is the observed result."
+          ]
+        },
+        {
+          "id": "m09-l05-q2",
+          "lesson": "m09-l05",
+          "prompt": "A monitor assignment recorded at 13:45 has no start time. How should it affect a 13:42 match?",
+          "options": [
+            "Retain and verify the earlier assignment",
+            "Discard every event from that device",
+            "Increase severity automatically"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "The inventory offers a hypothesis with uncertain timing.",
+            "The current role does not settle historical activity.",
+            "Missing dates do not demonstrate harm."
+          ]
+        }
+      ]
     }
   ],
   "quiz": [

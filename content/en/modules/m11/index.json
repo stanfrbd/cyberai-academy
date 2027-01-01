@@ -223,6 +223,61 @@
           ]
         }
       ]
+    },
+    {
+      "id": "m11-l05",
+      "title": "Workshop • a bilingual release gate",
+      "minutes": 30,
+      "objective": "Write a release memo that exposes a language-specific regression hidden by aggregate scores.",
+      "concepts": [
+        "paired evaluation",
+        "subgroup recall",
+        "judge disagreement"
+      ],
+      "sources": [
+        "c-metrics",
+        "c-monitor",
+        "c-judge",
+        "a-eval"
+      ],
+      "checks": [
+        {
+          "id": "m11-l05-q1",
+          "lesson": "m11-l05",
+          "prompt": "Recall is unchanged overall but drops in French. The gate requires no drop in either language. Which decision follows?",
+          "options": [
+            "Hold the candidate",
+            "Approve if precision improves",
+            "Average the language scores again"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "The French slice fails the rule.",
+            "Precision cannot override this recall requirement.",
+            "An average still hides the affected group."
+          ]
+        },
+        {
+          "id": "m11-l05-q2",
+          "lesson": "m11-l05",
+          "prompt": "A judge accepts a missed urgent case. What should the evaluator compare first?",
+          "options": [
+            "Only the judge’s confidence",
+            "The lengths of the two answers",
+            "The routing decision and reviewed label"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Confidence cannot replace the reference.",
+            "Length cannot establish routing correctness.",
+            "This tests the judge against independent evidence."
+          ]
+        }
+      ]
     }
   ],
   "quiz": [

@@ -229,6 +229,62 @@
           "lesson": "m07-l04"
         }
       ]
+    },
+    {
+      "id": "m07-l05",
+      "title": "Atelier · Évaluer un service local bilingue",
+      "minutes": 30,
+      "objective": "Combiner seuils par langue, capacité matérielle et coût dans une note de décision.",
+      "concepts": [
+        "Budget mémoire",
+        "Parallélisme",
+        "Tests d’acceptation"
+      ],
+      "sources": [
+        "b-quantconcept",
+        "b-memory",
+        "b-vadd",
+        "b-modelcard"
+      ],
+      "checks": [
+        {
+          "id": "m07-l05-q1",
+          "prompt": "Il faut 23 titres acceptés par langue. L’essai donne 25 en anglais et 22 en français. Le total de 47 suffit-il ?",
+          "options": [
+            "Oui, il dépasse 46",
+            "Non, le français est sous le seuil",
+            "Oui, si le modèle tient en mémoire"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "Le seuil vaut séparément pour chaque langue.",
+            "Le total masque le déficit.",
+            "La mémoire ne dispense pas de satisfaire la qualité."
+          ],
+          "lesson": "m07-l05"
+        },
+        {
+          "id": "m07-l05-q2",
+          "prompt": "Une quantification plus compacte est proposée après un échec de capacité. Que revérifier ?",
+          "options": [
+            "Qualité dans les deux langues",
+            "Uniquement la taille du fichier d’origine",
+            "Pic mémoire au parallélisme exigé"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "Les arrondis peuvent modifier les sorties.",
+            "L’artefact actuel et ses coûts d’exécution comptent.",
+            "Une seule séquence ne démontre pas la capacité requise."
+          ],
+          "lesson": "m07-l05"
+        }
+      ]
     }
   ],
   "quiz": [

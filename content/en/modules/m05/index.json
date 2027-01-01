@@ -214,6 +214,62 @@
           "lesson": "m05-l04"
         }
       ]
+    },
+    {
+      "id": "m05-l05",
+      "title": "Workshop · A restore-test evidence tool",
+      "minutes": 30,
+      "objective": "Design and test a scoped read-only integration for backup evidence.",
+      "concepts": [
+        "Tool contract",
+        "Authorization",
+        "Agent Skill"
+      ],
+      "sources": [
+        "b-tools",
+        "b-auth",
+        "b-skill",
+        "b-agency"
+      ],
+      "checks": [
+        {
+          "id": "m05-l05-q1",
+          "prompt": "A backup completed, but its restore receipt is missing. What can the assistant report?",
+          "options": [
+            "A restore failed",
+            "The copy completed and the test remains unverified",
+            "A restore passed"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "A missing receipt cannot establish failure.",
+            "The available evidence supports exactly this distinction.",
+            "Copy status alone cannot establish recoverability."
+          ],
+          "lesson": "m05-l05"
+        },
+        {
+          "id": "m05-l05-q2",
+          "prompt": "A tool description suggests starting a restore. Which independent controls prevent it?",
+          "options": [
+            "Allow only status lookups in the host",
+            "Ask the model to explain the choice",
+            "Give the service only read rights"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "feedback": [
+            "The host rejects a restore proposal.",
+            "An explanation cannot remove permission.",
+            "The backend denies writes even if the host errs."
+          ],
+          "lesson": "m05-l05"
+        }
+      ]
     }
   ],
   "quiz": [

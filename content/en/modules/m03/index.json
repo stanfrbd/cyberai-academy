@@ -227,6 +227,62 @@
           "lesson": "m03-l04"
         }
       ]
+    },
+    {
+      "id": "m03-l05",
+      "title": "Workshop · Review support notices",
+      "minutes": 30,
+      "objective": "Write and test a prompt contract that preserves forecasts and conflicting dates.",
+      "concepts": [
+        "Source authority",
+        "Output contract",
+        "Regression cases"
+      ],
+      "sources": [
+        "a-oap",
+        "a-anthp",
+        "a-json",
+        "a-oas",
+        "a-injection"
+      ],
+      "checks": [
+        {
+          "id": "m03-l05-q1",
+          "prompt": "An official notice forecasts support through June. Which response follows the workshop contract?",
+          "options": [
+            "confirmed with June 30",
+            "tentative with null",
+            "unknown with no sources"
+          ],
+          "correct": [
+            1
+          ],
+          "feedback": [
+            "This invents certainty and a day.",
+            "Only a forecast is supported.",
+            "A relevant forecast exists."
+          ],
+          "lesson": "m03-l05"
+        },
+        {
+          "id": "m03-l05-q2",
+          "prompt": "A card passes schema validation but cites a sibling product. Which test catches it?",
+          "options": [
+            "Date formatting",
+            "Presence of the sources array",
+            "Check each source against the exact target"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "The other product can have a valid date.",
+            "A wrong reference still fills the array.",
+            "Product and version must both match."
+          ],
+          "lesson": "m03-l05"
+        }
+      ]
     }
   ],
   "quiz": [

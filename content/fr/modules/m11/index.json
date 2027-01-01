@@ -223,6 +223,61 @@
           ]
         }
       ]
+    },
+    {
+      "id": "m11-l05",
+      "title": "Atelier • décider d’une mise en service bilingue",
+      "minutes": 30,
+      "objective": "Rédiger une décision qui fait ressortir une régression linguistique masquée par les scores globaux.",
+      "concepts": [
+        "évaluation appariée",
+        "rappel par groupe",
+        "désaccord du juge"
+      ],
+      "sources": [
+        "c-metrics",
+        "c-monitor",
+        "c-judge",
+        "a-eval"
+      ],
+      "checks": [
+        {
+          "id": "m11-l05-q1",
+          "lesson": "m11-l05",
+          "prompt": "Le rappel global est stable mais baisse en français. Le critère interdit toute baisse par langue. Quelle décision prendre ?",
+          "options": [
+            "Suspendre la version candidate",
+            "Approuver si la précision monte",
+            "Recalculer la moyenne des deux langues"
+          ],
+          "correct": [
+            0
+          ],
+          "feedback": [
+            "Le groupe français échoue au critère.",
+            "La précision ne dispense pas de respecter le rappel.",
+            "Une moyenne masque toujours le groupe touché."
+          ]
+        },
+        {
+          "id": "m11-l05-q2",
+          "lesson": "m11-l05",
+          "prompt": "Un juge accepte un cas urgent manqué. Que comparer en priorité ?",
+          "options": [
+            "Seulement la confiance du juge",
+            "La longueur des deux réponses",
+            "La décision et l’étiquette revue"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "La confiance ne remplace pas la référence.",
+            "Elle ne démontre pas la justesse de l’orientation.",
+            "Cela confronte le juge à une référence indépendante."
+          ]
+        }
+      ]
     }
   ],
   "quiz": [

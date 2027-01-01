@@ -218,6 +218,62 @@
           "lesson": "m08-l04"
         }
       ]
+    },
+    {
+      "id": "m08-l05",
+      "title": "Workshop · Investigate a customer isolation failure",
+      "minutes": 30,
+      "objective": "Decide how to contain a scope violation and prove controls before restart.",
+      "concepts": [
+        "Incident review",
+        "Isolation",
+        "Logging"
+      ],
+      "sources": [
+        "b-threat",
+        "b-log",
+        "b-ow26",
+        "b-gdpr"
+      ],
+      "checks": [
+        {
+          "id": "m08-l05-q1",
+          "prompt": "A mixed-customer input violates policy. The viewer shows only the intended customer. What is established?",
+          "options": [
+            "The user definitely read the other customer’s data",
+            "No violation occurred",
+            "A scope breach with downstream exposure to investigate"
+          ],
+          "correct": [
+            2
+          ],
+          "feedback": [
+            "Model input does not establish user access.",
+            "Presentation cannot reverse earlier processing.",
+            "This separates confirmed processing from unknown access."
+          ],
+          "lesson": "m08-l05"
+        },
+        {
+          "id": "m08-l05-q2",
+          "prompt": "Raw inputs entered diagnostic logs. Which two actions belong in initial containment?",
+          "options": [
+            "Restrict access and preserve authorized evidence",
+            "Stop further raw input logging",
+            "Delete every record immediately"
+          ],
+          "correct": [
+            0,
+            1
+          ],
+          "feedback": [
+            "Protect records needed for investigation.",
+            "This limits further collection.",
+            "That may destroy required incident evidence."
+          ],
+          "lesson": "m08-l05"
+        }
+      ]
     }
   ],
   "quiz": [
